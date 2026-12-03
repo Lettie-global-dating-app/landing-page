@@ -72,9 +72,11 @@ $(tail -60 "$STATE/actions.md" 2>/dev/null || echo '(아직 없음)')
 $(ls -1 "$STATE/reports/"*.md 2>/dev/null | grep -v "$DATE" | tail -1 | xargs cat 2>/dev/null || echo '(없음)')
 "
 
+# node scripts/ 는 「node scripts/*」 꼴이어야 한다 — 「node scripts/:*」 는 낱말 경계 규칙이라 node scripts/seo/… 를 한 번도
+# 허용하지 않았다(11/13~12/3 점검이 gsc.mjs 필터 조회를 매일 「승인 대기」로 못 돌림). indexnow 는 아래 DENY 가 이긴다.
 ALLOW=(Read Glob Grep Edit Write
   "Bash(git:*)" "Bash(gh pr:*)" "Bash(npm run build:*)" "Bash(npx next:*)" "Bash(npx tsc:*)"
-  "Bash(node scripts/:*)" "Bash(curl:*)" "Bash(pkill:*)" "Bash(sleep:*)"
+  "Bash(node scripts/*)" "Bash(curl:*)" "Bash(pkill:*)" "Bash(sleep:*)"
   "Bash(cat:*)" "Bash(grep:*)" "Bash(sed -n:*)" "Bash(ls:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)"
   "Bash(sort:*)" "Bash(uniq:*)" "Bash(awk:*)" "Bash(cut:*)" "Bash(diff:*)" "Bash(comm:*)" "Bash(jq:*)" "Bash(date:*)" "Bash(python3:*)")
 DENY=(WebFetch WebSearch "Bash(git push --force:*)" "Bash(git push -f:*)" "Bash(git reset --hard:*)" "Bash(git checkout main:*)"
