@@ -29,14 +29,16 @@ export const BLOG_NOINDEX: ReadonlySet<string> = new Set([
   'pen-pal-safety-guide',
   'self-growth-through-penpal',
   // 10/18~20 일괄 기념일 편지 글
-  'christmas-letter-to-a-pen-pal',
+  // 12/3 크리스마스·새해 두 편은 되돌렸다(색인): noindex 를 구글이 아직 안 읽어 구글 「외국 친구 크리스마스 편지」 2위·
+  // 「외국 친구 새해 편지」 1위로 남아 있었고, 같이 뺀 추수감사절 글도 억제 중에 「추수감사절 감사 문구」 1위·평균 3.8위였다
+  // (기념일 글은 눌린 게 아니라 사이트에서 유일하게 1쪽에 뜨는 쪽이었다). 철이 오기 전에 다시 긁혀 빠지지 않게 미리 푼다.
+  // 남은 기념일 글은 철이 다가올 때 하나씩(손글씨의 날 1/23·설날 2/6·밸런타인 2/14 → 1월 초 판단).
   'halloween-letter-to-pen-pal',
   'thanksgiving-letter-to-a-friend',
   'diwali-wishes-for-friends',
   'cat-day-letter',
   'handwriting-day-letter',
   'lunar-new-year-letter',
-  'new-year-letter-to-a-pen-pal',
   'valentines-letter-to-a-friend',
   'world-hello-day-letter',
 ]);
