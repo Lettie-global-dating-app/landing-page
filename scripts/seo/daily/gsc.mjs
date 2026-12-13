@@ -4,7 +4,8 @@
 //   node scripts/seo/daily/gsc.mjs queries [일수] [필터]   검색어별 클릭·노출
 //   node scripts/seo/daily/gsc.mjs index                   색인 생성됨·안 됨 수와 이유
 //   node scripts/seo/daily/gsc.mjs issues                  수동 조치·보안 문제
-// 함정: 성과 보고서 URL 의 날짜 파라미터는 안 먹고 늘 3개월이다(num_of_days 는 기본값 보기용). 기간을 나누려면 days 로 날짜별을 받는다.
+// 함정: 성과 보고서 URL 의 num_of_days 는 화면 보기 값(7·28·90)만 먹고, 그 밖의 값(35 등)은 3개월이다. 기간을 나누려면 days 로 날짜별을 받는다.
+// CTR·순위까지 받으려면 표를 읽지 말고 gsc-export.mjs(내보내기 CSV)를 쓴다.
 // 「최근 24시간」 보기는 잠정치라 쓰지 않는다 — 확정치는 2~3일 늦다.
 import { withTab, sleep } from './cdp.mjs';
 
@@ -14,7 +15,7 @@ const PERF = (breakdown, days, filter = '') =>
 
 async function readTable(url, rowRe, maxPages = 60) {
   return withTab(url, async ({ ev, click }) => {
-    for (let i = 0; i < 30; i++) { await sleep(1000); if (i > 8 && /총 노출수|Total impressions/.test((await ev('document.body.innerText')) || '')) break; }
+    for (let i = 0; i < 30; i++) { await sleep(1000); if (i > 8 && /총 ?노출수|Total impressions/.test((await ev('document.body.innerText')) || '')) break; }
     const rows = new Map();
     for (let pg = 0; pg < maxPages; pg++) {
       const txt = (await ev('document.body.innerText')) || '';

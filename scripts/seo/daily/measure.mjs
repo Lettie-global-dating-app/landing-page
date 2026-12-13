@@ -2,12 +2,14 @@
 //   node scripts/seo/daily/measure.mjs [--no-serp] [--pages]
 // 재는 것: 서치 콘솔 날짜별 확정치·색인 수·수동 조치/보안, 구글·빙 고정 검색어 순위, 사이트맵 전 쪽과 핵심 쪽의 크롤러 시점 점검,
 // robots.txt, 구글 검색 상태 대시보드(코어·스팸 업데이트). 월요일(또는 --pages)엔 3개월 쪽별 표도 저장한다.
+// 12/14~ 매일 서치 콘솔 내보내기(CSV, 28일·3개월·상위 쪽별 검색어)를 measure/gsc/<날짜>/ 에 받고 개선 후보를 뽑아 요약 끝에 붙인다(gsc-analyze.mjs).
 import { mkdirSync, writeFileSync, appendFileSync, existsSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { gscDays, gscIndex, gscIssues, gscPages } from './gsc.mjs';
 import { serp } from './serp.mjs';
 import { sleep } from './cdp.mjs';
+import { collect as gscCollect, analyze as gscAnalyze } from './gsc-analyze.mjs';
 
 const SITE = 'https://lettie-dating.com';
 const STATE = join(homedir(), '.lettie-seo-daily');
@@ -137,6 +139,12 @@ if (args.has('--pages') || weekday === 1 || !lastPages || (Date.parse(today) - D
   }
 }
 
+// 4b) 서치 콘솔 내보내기 — 매일 받는다(12/14 대표 「매일 서치콘솔 다운로드받아서 그 데이터 보고 개선」). --no-export 로 건너뛴다
+if (!args.has('--no-export')) {
+  const gx = await safe('gsc export', () => gscCollect(today));
+  if (gx) { m.gscExport = { pages: gx.pages, errors: gx.errors }; for (const e of gx.errors) errors.push(`gsc export ${e}`); }
+}
+
 // 5) 검색 결과 순위 — 자동화 크롬이 막히면(캡차) 그날 구글 나머지는 건너뛴다
 if (!args.has('--no-serp')) {
   m.serp = { google: [], bing: [] };
@@ -184,3 +192,12 @@ if (m.serp) {
 }
 if (m.pagesTable) console.log(`쪽별 표 저장: ${m.pagesTable}`);
 if (errors.length) console.log(`측정 오류: ${errors.join(' | ')}`);
+
+// 서치 콘솔 내보내기 분석 — 점검 Claude 가 「데이터로 고르는 개선」에서 고를 후보 (전체는 measure/gsc/<날짜>/analysis.md)
+if (!args.has('--no-export')) {
+  let md;
+  try { md = gscAnalyze(today); } catch (e) { md = `서치 콘솔 내보내기 분석 실패: ${e.message}`; }
+  mkdirSync(join(STATE, 'measure', 'gsc', today), { recursive: true });
+  writeFileSync(join(STATE, 'measure', 'gsc', today, 'analysis.md'), md + '\n');
+  console.log('\n' + md);
+}
