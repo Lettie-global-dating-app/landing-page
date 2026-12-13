@@ -9,7 +9,7 @@ await new Promise((r) => (ws.onopen = r));
 ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && p.has(d.id)) { p.get(d.id)(d.result); p.delete(d.id); } };
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; p.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async (js) => (await send('Runtime.evaluate', { expression: js, returnByValue: true }))?.result?.value;
-for (let i = 0; i < 30; i++) { await sleep(1000); if (/총 노출수/.test(await ev('document.body.innerText')) && i > 8) break; }
+for (let i = 0; i < 30; i++) { await sleep(1000); if (/총 ?노출수/.test(await ev('document.body.innerText')) && i > 8) break; }
 const rows = new Map();
 for (let pg = 0; pg < 20; pg++) {
   const txt = await ev('document.body.innerText');
