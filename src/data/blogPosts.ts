@@ -7081,11 +7081,11 @@ The same holiday goes by different names. Call it what your friend calls it: "Se
     },
     'how-to-end-a-letter-to-a-pen-pal': {
         id: 'how-to-end-a-letter-to-a-pen-pal',
-        title: '편지 끝인사·맺음말 쓰는 법 — 상황별 한국어 예시와 영어 맺음말 25개',
+        title: '맺음말·끝인사 쓰는 법 — 편지 끝맺음 상황별 예시와 영어 맺음말 25개',
         titleEn: 'How to end a letter to a pen pal: 25 sign-offs and how real letters end',
-        seoTitle: '편지 끝인사·맺음말 예시: 상황별 문장과 서명, 영어 25개',
+        seoTitle: '맺음말·끝인사 예시: 편지 끝맺음 문장과 서명, 영어 25개',
         seoTitleEn: 'How to End a Letter to a Pen Pal: 25 Sign-offs',
-        description: `친구·부모님·선생님·펜팔에게 쓰는 편지 끝인사와 맺음말 예시, 이름 뒤 올림·드림·씀 쓰는 법, 영어 맺음말 25개. 레티 한글 편지 ${LETTER_ENDINGS.ko.n}통의 ${LETTER_ENDINGS.ko.none}%는 끝인사 없이 끝났습니다.`,
+        description: `맺음말은 편지를 끝맺는 마지막 인사와 이름입니다. 친구에겐 "또 편지할게! 민지가", 부모님께는 "늘 건강하세요. 딸 민지 올림"처럼 받는 사람에 맞춰 씁니다. 상황별 예시, 올림·드림·씀 쓰는 법, 메일 맺음말, 영어 맺음말 25개. 레티 한글 편지 ${LETTER_ENDINGS.ko.n}통의 ${LETTER_ENDINGS.ko.none}%는 끝인사 없이 끝났습니다.`,
         descriptionEn: `${LETTER_ENDINGS.en.none}% of ${LETTER_ENDINGS.en.n} English letters on Lettie ended with no sign-off at all. How to close with three lines (a question, a warm line, a sign-off), 25 sign-offs by tone, and what to avoid.`,
         date: '2026-10-20',
         readTime: '5분',
@@ -7110,7 +7110,7 @@ The same holiday goes by different names. Call it what your friend calls it: "Se
         content: `
 # 편지 끝인사·맺음말 쓰는 법
 
-편지는 **질문 하나 → 따뜻한 한 줄 → 맺음말과 이름**, 이 세 줄로 닫으면 됩니다. 받는 사람에 따라 말만 바꾸면 됩니다. 친구에게는 "또 편지할게! 민지가", 부모님께는 "늘 건강하세요. 딸 민지 올림"처럼 씁니다. 레티(Lettie) 편지를 세어 보니 끝인사를 쓰는 사람은 생각보다 적었습니다. 마지막 세 줄만 챙겨도 편지가 눈에 띄게 편지다워집니다.
+편지 끝맺음은 **질문 하나 → 따뜻한 한 줄 → 맺음말과 이름**, 이 세 줄이면 됩니다. 받는 사람에 따라 말만 바꾸면 됩니다. 친구에게는 "또 편지할게! 민지가", 부모님께는 "늘 건강하세요. 딸 민지 올림"처럼 씁니다. 레티(Lettie) 편지를 세어 보니 끝인사를 쓰는 사람은 생각보다 적었습니다. 마지막 세 줄만 챙겨도 편지가 눈에 띄게 편지다워집니다.
 
 ## 상황별 한국어 끝인사 예시
 
@@ -7120,6 +7120,7 @@ The same holiday goes by different names. Call it what your friend calls it: "Se
 | 처음 편지하는 펜팔 | "천천히 답장해 주셔도 괜찮아요", "다음 편지에서 또 이야기 들려주세요" | 서울에서 민지 드림 |
 | 부모님 | "늘 건강하세요", "사랑해요, 곧 찾아뵐게요" | 딸 민지 올림 |
 | 선생님·윗사람 | "늘 건강하시고 행복하시길 바랍니다", "가르쳐 주셔서 감사합니다" | 제자 민지 올림 |
+| 메일·격식 있는 편지 | "읽어 주셔서 감사합니다", "좋은 하루 보내시기 바랍니다" | 김민지 드림 |
 | 감사 편지 | "다시 한번 진심으로 감사드립니다" | 민지 드림 |
 | 생일 편지 | "다시 한번 생일 축하해!", "올해는 좋은 일만 가득하길" | 너의 친구 민지가 |
 | 연인 | "오늘도 고마워", "보고 싶어" | 너의 민지가 |
