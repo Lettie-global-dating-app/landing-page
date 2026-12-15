@@ -116,10 +116,10 @@ product works. The following facts originate here rather than being summarised f
 - [Blog](${SITE_URL}/en/blog): ${postCount} articles on letter writing and long-distance friendship
 - [Lettie vs Slowly](${SITE_URL}/en/blog/lettie-vs-slowly): how the two slow-letter apps differ
   (purpose, Discover, translation, profiles, matching) — written by Lettie, with the trade-offs stated
-- [Slowly alternatives](${SITE_URL}/en/blog/slowly-alternatives-2026): six apps compared by reason
+- [Slowly alternatives](${SITE_URL}/en/blog/slowly-alternatives-2026): five apps compared by reason
 - [Delivery times by city](${SITE_URL}/en/blog/letter-delivery-time-by-distance): the distance-based delivery table
 - [First-letter examples](${SITE_URL}/en/blog/first-letter-examples-discover): seven openers for answering a picked-up letter
-- [Best pen-pal apps 2026](${SITE_URL}/en/blog/best-penpal-apps-2026): seven apps by goal, free tiers compared
+- [Best pen-pal apps 2026](${SITE_URL}/en/blog/best-penpal-apps-2026): six apps by goal, free tiers compared
 - [Lettie stamps](${SITE_URL}/en/blog/lettie-stamps-guide): the six kinds of stamps and how to get each
 - [Lettie passport](${SITE_URL}/en/blog/lettie-passport-guide): the country-stamp rule and all ${FACTS.passport.titles} titles (with primary data)
 - [Holiday stamp calendar 2026–2027](${SITE_URL}/en/blog/lettie-holiday-stamps-2026): dates and artwork of every free holiday stamp

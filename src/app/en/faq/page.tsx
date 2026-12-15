@@ -42,7 +42,7 @@ const faqCategories = [
       },
       {
         q: 'What other pen pal apps are there?',
-        a: 'The best-known are Slowly, InterPals, HelloTalk, Tandem, Ablo and Penpal World. Our 2026 pen pal app comparison sets out what each free tier gives you, Lettie included.'
+        a: 'The best-known are Slowly, InterPals, HelloTalk, Tandem and Penpal World. Our 2026 pen pal app comparison sets out what each free tier gives you, Lettie included.'
       }
     ]
   },
