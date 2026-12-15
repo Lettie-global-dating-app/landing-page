@@ -8,6 +8,8 @@ const OURS = /(^|\.)lettie-dating\.com/;
 const STORE = /apps\.apple\.com\/.*id6746454876|play\.google\.com/;
 
 export async function serp(engine, q, hl = 'en', gl = 'us') {
+  // 구글은 순위 확인용 자동 검색을 스팸 정책으로 금지한다(12/16 멈춤). 사람이 일부러 볼 때만 SERP_GOOGLE_OK=1.
+  if (engine !== 'bing' && process.env.SERP_GOOGLE_OK !== '1') throw new Error('구글 검색 결과 자동 조회는 멈췄다 — 서치 콘솔 게재 순위를 본다');
   const url = engine === 'bing'
     ? `https://www.bing.com/search?q=${encodeURIComponent(q)}&setlang=${hl}&cc=${gl}`
     : `https://www.google.com/search?q=${encodeURIComponent(q)}&hl=${hl}&gl=${gl}&pws=0`;
