@@ -5,6 +5,8 @@
 //   90d/  사이트 전체 최근 3개월
 //   pages/<쪽>/  28일 노출 상위 쪽과 changes.tsv 의 최근 변경 쪽, 쪽마다 「그 쪽으로 들어온 검색어」(필터 &page=!<주소>)
 // 분석: 같은 폴더 analysis.md (측정 요약에 그대로 붙는다). 비교 기준은 5~9일 전 내보내기(가장 7일에 가까운 것).
+// 12/16 고침(astra 교차 점검): 홈 필터 주소 끝 「/」, CSV 는 클릭순이라 노출순으로 다시 정렬, 최근 변경 쪽을 먼저 받기,
+//   겹치지 않는 주별 노출, 급락 전 성과 쪽(lost-pages.tsv)·품질 감사(audit.tsv), 변경 효과는 14일 반영 확인·28일+ 겹치지 않는 비교.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -14,10 +16,21 @@ const SITE = 'https://lettie-dating.com';
 const STATE = join(homedir(), '.lettie-seo-daily');
 const ROOT = join(STATE, 'measure', 'gsc');
 const TOP_PAGES = 8; // 쪽별 검색어를 받을 28일 노출 상위 쪽 수
-const MAX_PAGES = 14; // 변경 쪽을 더해도 이만큼까지
+const MAX_PAGES = 16; // 변경 쪽(최근 것부터)을 먼저, 그다음 노출 상위 쪽 — 이만큼까지
 const slug = (path) => (path.replace(/^\//, '').replace(/\//g, '_') || '_home');
 const pathOf = (url) => url.replace(SITE, '') || '/';
 const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const byImpr = (rows) => [...rows].sort((a, b) => b.impressions - a.impressions || b.clicks - a.clicks);
+const NOISE_PAGE = '/en/blog/what-is-a-pen-pal'; // 노출 절반·데스크톱 ~50위·클릭 0 — 회복 판단에서 따로 뺀다
+
+/** 탭 구분 상태 파일(첫 줄 머리) */
+function readTsv(name) {
+  const f = join(STATE, name);
+  if (!existsSync(f)) return [];
+  const [head, ...rows] = readFileSync(f, 'utf8').split('\n').filter(Boolean);
+  const keys = head.split('\t');
+  return rows.map((l) => Object.fromEntries(l.split('\t').map((v, i) => [keys[i], v])));
+}
 
 /** changes.tsv — 점검이 바꾼 쪽 기록(날짜·PR·쪽·종류·기준·메모) */
 export function readChanges() {
@@ -41,11 +54,11 @@ export async function collect(date) {
   };
   await tryExport('28일', 28, join(dir, '28d'));
   await tryExport('3개월', 90, join(dir, '90d'));
-  const top = readGscCsv(join(dir, '28d', '페이지.csv')).slice(0, TOP_PAGES).map((r) => pathOf(r.key));
-  const changed = readChanges().filter((c) => c.page && daysBetween(c.date, date) <= 45).map((c) => c.page);
-  const pages = [...new Set([...top, ...changed])].slice(0, MAX_PAGES);
+  const top = byImpr(readGscCsv(join(dir, '28d', '페이지.csv'))).slice(0, TOP_PAGES).map((r) => pathOf(r.key));
+  const changed = readChanges().filter((c) => c.page && daysBetween(c.date, date) <= 45).sort((a, b) => b.date.localeCompare(a.date)).map((c) => c.page);
+  const pages = [...new Set([...changed, ...top])].slice(0, MAX_PAGES);
   for (const p of pages) {
-    const url = SITE + (p === '/' ? '' : p);
+    const url = SITE + p; // 홈도 「https://lettie-dating.com/」 — 끝 「/」 가 없으면 정확히 일치 필터가 0 을 준다
     await tryExport(`쪽 ${p}`, 28, join(dir, 'pages', slug(p)), `&page=!${encodeURIComponent(url)}`);
   }
   return { dir, pages, errors };
@@ -59,13 +72,13 @@ function load(date) {
   if (existsSync(pagesDir)) {
     for (const s of readdirSync(pagesDir)) {
       const pg = readGscCsv(join(pagesDir, s, '페이지.csv'))[0];
-      if (pg) perPage[pathOf(pg.key)] = { total: pg, queries: readGscCsv(join(pagesDir, s, '검색어 수.csv')) };
+      if (pg) perPage[pathOf(pg.key)] = { total: pg, queries: byImpr(readGscCsv(join(pagesDir, s, '검색어 수.csv'))), chart: readGscCsv(join(pagesDir, s, '차트.csv')) };
     }
   }
   return {
     date,
-    queries: readGscCsv(join(dir, '28d', '검색어 수.csv')),
-    pages: readGscCsv(join(dir, '28d', '페이지.csv')),
+    queries: byImpr(readGscCsv(join(dir, '28d', '검색어 수.csv'))),
+    pages: byImpr(readGscCsv(join(dir, '28d', '페이지.csv'))),
     countries: readGscCsv(join(dir, '28d', '국가.csv')),
     chart: readGscCsv(join(dir, '28d', '차트.csv')),
     pages90: readGscCsv(join(dir, '90d', '페이지.csv')),
@@ -103,7 +116,35 @@ export function analyze(date) {
   } else {
     out.push(`- 28일 합: ${t.clicks}클릭·${t.impressions}노출·CTR ${f1(t.ctr)}%·평균 ${f1(t.position)}위 | 비교할 5~9일 전 내보내기 없음(${earlier[0] || date}부터 쌓는 중)`);
   }
-  out.push(`- 검색어가 보이는 행 ${cur.queries.length}개(노출 ${cur.queries.reduce((s, r) => s + r.impressions, 0)}) — 나머지는 구글이 익명 처리. 노출 있는 쪽 ${cur.pages.length}개(3개월 ${cur.pages90.length}개).`);
+  const qShown = cur.queries.reduce((s, r) => s + r.impressions, 0);
+  const qClicks = cur.queries.reduce((s, r) => s + r.clicks, 0);
+  out.push(`- 검색어가 보이는 행 ${cur.queries.length}개(노출 ${qShown}/${t.impressions}·클릭 ${qClicks}/${t.clicks}) — 나머지는 구글이 익명 처리. 클릭 대부분이 검색어 없이 온다: 검색어 표만 보고 고르지 말 것. 노출 있는 쪽 ${cur.pages.length}개(3개월 ${cur.pages90.length}개), 클릭 낸 쪽 ${cur.pages.filter((r) => r.clicks > 0).length}개.`);
+
+  // 겹치지 않는 주별 — 「앞 7일의 N배」 한 쌍만 보면 들쭉날쭉한 주를 회복으로 읽는다(12/15 「1.6배」가 그랬다)
+  const noise = cur.perPage[NOISE_PAGE]?.chart || [];
+  const nmap = new Map(noise.map((r) => [r.key, r.impressions]));
+  const weeks = [];
+  for (let i = cur.chart.length; i >= 7; i -= 7) weeks.unshift(cur.chart.slice(i - 7, i));
+  if (weeks.length) {
+    const cell = (w) => { const im = w.reduce((s, r) => s + r.impressions, 0); const cl = w.reduce((s, r) => s + r.clicks, 0); const nz = w.reduce((s, r) => s + (nmap.get(r.key) || 0), 0); return `${w[0].key.slice(5)}~${w.at(-1).key.slice(5)} ${im}노출·${cl}클릭${noise.length ? `(${NOISE_PAGE.split('/').pop()} 뺀 노출 ${im - nz})` : ''}`; };
+    out.push(`- 겹치지 않는 주별: ${weeks.map(cell).join(' → ')}`);
+  }
+
+  // 급락 전 성과 쪽 — 지금 노출이 없어서 아래 후보 묶음에는 안 잡힌다. 품질 감사로 하루 한 쪽씩 본다
+  const lost = readTsv('lost-pages.tsv');
+  if (lost.length) {
+    const audits = readTsv('audit.tsv');
+    const recent = new Set(readChanges().filter((c) => daysBetween(c.date, date) < 14).map((c) => c.page));
+    out.push('', '#### 급락 전 성과 쪽 — 품질 감사 차례 (lost-pages.tsv, 클릭 많던 순)');
+    let next = null;
+    for (const l of lost) {
+      const now = cur.pages.find((r) => pathOf(r.key) === l.쪽);
+      const a = audits.filter((x) => x.쪽 === l.쪽).at(-1);
+      const busy = recent.has(l.쪽);
+      if (!a && !busy && !next) next = l.쪽;
+      out.push(`- ${l.쪽} 급락 전 ${l.클릭}클릭·${l.노출}노출 → 지금 28일 ${now ? `${now.clicks}클릭·${now.impressions}노출·${f1(now.position)}위` : '노출 0'} | ${a ? `감사 ${a.날짜}: ${a.결과}` : busy ? '14일 규칙(최근 변경)' : '감사 안 함'}${l.쪽 === next ? ' ← 다음 차례' : ''}`);
+    }
+  }
 
   // 검색어 → 들어온 쪽 (쪽별 내보내기에서)
   const landing = new Map();
@@ -153,14 +194,16 @@ export function analyze(date) {
   // 바꾼 쪽 효과 — changes.tsv 의 변경일(또는 그 직전) 내보내기와 오늘을 맞댄다
   const changes = readChanges().filter((c) => daysBetween(c.date, date) <= 60);
   if (changes.length) {
-    out.push('', '#### 바꾼 쪽 추적 (changes.tsv, 최근 60일 — 효과는 14일 뒤부터 판단)');
+    out.push('', '#### 바꾼 쪽 추적 (changes.tsv, 최근 60일) — 14일까지는 반영 확인만, 28일 창이 변경 뒤 날짜로만 채워지는 31일째부터 전후 비교, 전후 노출 합이 100 아래면 판단 유보');
     const all = earlier.concat(date);
     for (const c of changes) {
       const now = cur.perPage[c.page]?.total || cur.pages.find((r) => pathOf(r.key) === c.page);
       const bDate = all.filter((d) => d <= c.date).at(-1);
       const before = bDate ? (load(bDate)?.pages || []).find((r) => pathOf(r.key) === c.page) : null;
       const age = daysBetween(c.date, date);
-      out.push(`- ${c.date} ${c.pr} ${c.page} (${c.kind}, ${age}일째${age < 14 ? ' — 판단 전' : ''}): 지금 ${now ? row(now) : '28일 노출 0'}${before ? ` | ${bDate} 내보내기 ${row(before)}` : c.note ? ` | ${c.note}` : ''}`);
+      const n = (now?.impressions || 0) + (before?.impressions || 0);
+      const stage = age < 14 ? '반영 확인 전' : age < 31 ? '반영 확인만 — 28일 창에 변경 전 날짜가 섞여 효과 판정 안 함' : n < 100 ? '전후 안 겹침 — 노출이 적어 판단 유보' : '전후 안 겹침 — 비교 가능';
+      out.push(`- ${c.date} ${c.pr} ${c.page} (${c.kind}, ${age}일째 — ${stage}): 지금 ${now ? row(now) : '28일 노출 0'}${before ? ` | ${bDate} 내보내기 ${row(before)}` : c.note ? ` | ${c.note}` : ''}`);
     }
   }
   return out.join('\n');

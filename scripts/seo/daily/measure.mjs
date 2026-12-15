@@ -1,5 +1,5 @@
 // 매일 SEO 측정 — 정해진 방법으로만 잰다(판단은 하지 않는다). 결과는 ~/.lettie-seo-daily/measure/<날짜>.json, 요약은 history.tsv 한 줄.
-//   node scripts/seo/daily/measure.mjs [--no-serp] [--pages]
+//   node scripts/seo/daily/measure.mjs [--no-serp] [--google-serp] [--pages]
 // 재는 것: 서치 콘솔 날짜별 확정치·색인 수·수동 조치/보안, 구글·빙 고정 검색어 순위, 사이트맵 전 쪽과 핵심 쪽의 크롤러 시점 점검,
 // robots.txt, 구글 검색 상태 대시보드(코어·스팸 업데이트). 월요일(또는 --pages)엔 3개월 쪽별 표도 저장한다.
 // 12/14~ 매일 서치 콘솔 내보내기(CSV, 28일·3개월·상위 쪽별 검색어)를 measure/gsc/<날짜>/ 에 받고 개선 후보를 뽑아 요약 끝에 붙인다(gsc-analyze.mjs).
@@ -145,11 +145,13 @@ if (!args.has('--no-export')) {
   if (gx) { m.gscExport = { pages: gx.pages, errors: gx.errors }; for (const e of gx.errors) errors.push(`gsc export ${e}`); }
 }
 
-// 5) 검색 결과 순위 — 자동화 크롬이 막히면(캡차) 그날 구글 나머지는 건너뛴다
+// 5) 검색 결과 순위 — 빙만. 구글 검색 결과 자동 조회는 12/16 멈췄다: 구글 스팸 정책(자동 생성 트래픽)이
+//    「순위 확인용 자동 검색」을 금지하고, 조회하는 크롬이 서치 콘솔과 같은 구글 계정이다. 구글 순위는 서치 콘솔 내보내기의 게재 순위로 본다.
+//    --google-serp 를 주면 예전처럼 돈다(사람이 일부러 켤 때만).
 if (!args.has('--no-serp')) {
   m.serp = { google: [], bing: [] };
-  let blocked = false;
-  for (const [q, hl, gl, kind] of GOOGLE_PANEL) {
+  let blocked = !args.has('--google-serp');
+  for (const [q, hl, gl, kind] of blocked ? [] : GOOGLE_PANEL) {
     if (blocked) { m.serp.google.push({ q, kind, skipped: true }); continue; }
     const r = await safe(`google ${q}`, () => serp('google', q, hl, gl));
     if (r?.blocked) blocked = true;
@@ -187,7 +189,7 @@ console.log(`크롤러: 사이트맵 ${m.crawl?.sitemapCount}쪽, 문제 ${m.cra
 for (const p of [...(m.crawl?.sitemapProblems || []), ...(m.crawl?.keyProblems || [])]) console.log(`  ! ${p.path || '/'} ${p.problems.join(', ')}`);
 console.log(`구글 업데이트: ${(m.googleUpdates || []).map((x) => `${x.name} ${x.begin}~${x.end ?? '진행 중'}`).join(' · ') || '없음'}`);
 if (m.serp) {
-  console.log('구글: ' + m.serp.google.map((x) => `「${x.q}」 ${x.skipped ? '건너뜀' : x.error ? '오류' : x.position ?? '없음'}`).join(' · '));
+  console.log(m.serp.google.length ? '구글: ' + m.serp.google.map((x) => `「${x.q}」 ${x.skipped ? '건너뜀' : x.error ? '오류' : x.position ?? '없음'}`).join(' · ') : '구글 검색 결과: 자동 조회 안 함(12/16~, 순위는 서치 콘솔 내보내기로)');
   console.log('빙: ' + m.serp.bing.map((x) => `「${x.q}」 ${x.error ? '오류' : x.position ?? '없음'}`).join(' · '));
 }
 if (m.pagesTable) console.log(`쪽별 표 저장: ${m.pagesTable}`);
