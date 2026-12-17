@@ -9,7 +9,7 @@ import { SITE_URL } from '@/i18n/config';
  *
  * sameAs 에는 **실제로 존재하는 공식 표면만** 넣는다. 없는 계정을 적으면
  * 엔티티 연결이 아니라 깨진 주장을 심는 것이다.
- * Product Hunt(products/lettie-2)는 본문이 「penpal dating app」·28개 언어·150+개국이고 태그가 Dating 이라 2026-12-17 뺐다.
+ * Product Hunt(products/lettie-2)는 본문이 「penpal dating app」이고 언어·나라 수가 낡았으며 태그가 Dating 이라 2026-12-17 뺐다.
  * 그쪽 소개를 지금 앱에 맞게 고치면 다시 넣는다.
  */
 
