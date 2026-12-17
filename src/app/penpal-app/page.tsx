@@ -5,14 +5,14 @@ import { koEnAlternates } from '@/i18n/config';
 import { localizedArticleAlternatesForPath } from '@/data/articles/lookup';
 import { APP_ID, SITE_ID } from '@/lib/schema';
 import { COMMUNITY } from '@/data/letterMap';
-import { koDate } from '@/data/facts';
+import { FACTS, koDate } from '@/data/facts';
 import GuideArticle, { GuideSection, GuideTable, GuideCallout } from '@/components/GuideArticle';
 
 /**
  * "펜팔 앱 / 펜팔 어플 / 펜팔 어플 추천" 질의의 랜딩 (2026-09-24 재작성).
  * 숫자는 운영 DB 기준일을 붙여서만 쓴다. 배달 시간은 서버 DeliveryTimeService 의 거리 구간 그대로.
  */
-const UPDATED = '2026-09-30';
+const UPDATED = '2026-12-17';
 const URL = 'https://lettie-dating.com/penpal-app';
 const APP_STORE = 'https://apps.apple.com/app/id6746454876';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.dearglobe.dearglobe';
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: 'Lettie 펜팔 앱은 무료인가요?',
-    a: '네. 편지 쓰기·읽기·답장, 번역, 기본 캐릭터 16종은 iOS와 안드로이드 모두 무료입니다. 기념일 우표·여권 도장과 우표도 무료로 모입니다. 젬과 Lettie Plus 구독으로 하루에 띄우는 편지 늘리기, 우표 뽑기·나라 우표, 사진·글로 내 캐릭터 그리기 같은 부가 기능을 쓸 수 있고, Plus는 답을 기다리지 않고 이어 쓸 수 있습니다.',
+    a: `네. 편지 쓰기·읽기·답장, 하루 ${FACTS.translateFreePerDay}번의 편지 번역, 기본 캐릭터 16종은 iOS와 안드로이드 모두 무료입니다. 기념일 우표·여권 도장과 우표도 무료로 모입니다. 젬과 Lettie Plus 구독으로 하루에 띄우는 편지 늘리기, 우표 뽑기·나라 우표, 사진·글로 내 캐릭터 그리기 같은 부가 기능을 쓸 수 있고, Plus는 번역이 무제한이며 답을 기다리지 않고 이어 쓸 수 있습니다.`,
   },
   {
     q: 'Lettie는 어디서 다운로드하나요?',
@@ -51,7 +51,7 @@ const FAQS = [
   },
   {
     q: '외국어를 못해도 펜팔을 할 수 있나요?',
-    a: '할 수 있습니다. 모든 편지에 번역 버튼이 있고 70개 넘는 언어를 지원하며, 원문이 번역 옆에 그대로 남습니다. 한국어로 쓰면 상대는 자기 언어로 읽습니다.',
+    a: `할 수 있습니다. 모든 편지에 번역 버튼이 있고 70개 넘는 언어를 지원합니다(무료 하루 ${FACTS.translateFreePerDay}번, Lettie Plus는 무제한). 누르면 그 자리에서 번역으로 바뀌고, 다시 누르면 원문으로 돌아옵니다. 한국어로 쓰면 상대는 자기 언어로 번역해 읽습니다.`,
   },
   {
     q: 'Lettie를 쓰는 사람은 얼마나 되나요?',
@@ -59,7 +59,7 @@ const FAQS = [
   },
   {
     q: 'Slowly와 무엇이 다른가요?',
-    a: '둘 다 거리만큼 걸려 도착하는 편지 앱입니다. Lettie는 남이 띄운 편지를 주워 답장하는 발견, 앱 안의 무료 번역(70개 넘는 언어), 사진이나 글로 그려 주는 픽셀 캐릭터가 다릅니다.',
+    a: `둘 다 거리만큼 걸려 도착하는 편지 앱입니다. Lettie에서는 남이 띄운 편지를 발견에서 주워 답장하며 시작하고, 편지 안에서 바로 번역합니다(70개 넘는 언어, 하루 ${FACTS.translateFreePerDay}번 무료). 프로필은 픽셀 캐릭터이고, 사진이나 글로 내 캐릭터를 그릴 수도 있습니다.`,
   },
 ];
 
@@ -107,7 +107,7 @@ export default function PenpalAppPage() {
         icon={<Mail className="w-8 h-8" />}
         accent="from-blue-500 to-indigo-500"
         updated={UPDATED}
-        published="2025-06-11"
+        published="2025-09-18"
         faqs={FAQS}
       >
         <GuideSection title="앱에서 할 수 있는 것">
@@ -116,7 +116,7 @@ export default function PenpalAppPage() {
             rows={[
               ['거리만큼 걸리는 편지', '편지가 지구본 위를 날아가 두 나라 사이 거리에 따라 1~24시간 뒤에 도착합니다.'],
               ['발견', '남이 하늘에 띄운 편지를 주워 읽고, 마음에 드는 편지에 답장합니다.'],
-              ['번역', '모든 편지에 번역 버튼, 70개 넘는 언어, 무료. 누르면 그 자리에서 번역으로 바뀌고, 쓰는 편지도 상대 언어로 바꿀 수 있습니다. 10만 자 편지도 끝까지.'],
+              ['번역', `모든 편지에 번역 버튼, 70개 넘는 언어, 하루 ${FACTS.translateFreePerDay}번 무료(Lettie Plus는 무제한). 누르면 그 자리에서 번역으로 바뀌고, 쓰는 편지도 상대 언어로 바꿀 수 있습니다. 10만 자 편지도 끝까지.`],
               ['프로필', '사진 대신 픽셀 캐릭터(기본 16종 무료)로 시작합니다. 사진 한 장이나 생김새 몇 줄로 내 캐릭터를 그려 줍니다(사진은 저장하지 않음).'],
               ['우표', '기본 우표, 우표 뽑기, 103개 나라 우표 가게, 편지 한 통이면 받는 기념일 우표를 모아 편지에 붙입니다.'],
               ['여권', '한 나라 사람들과 5통 이상(각자 2통 이상) 주고받으면 도장과 그 나라 우표, 칭호 20개.'],
@@ -133,7 +133,7 @@ export default function PenpalAppPage() {
 
         <GuideSection title="편지가 도착하는 시간">
           <p>
-            배달 시간은 두 나라 중심점 사이 거리로 정해집니다. {UPDATED} 기준 앱이 쓰는 구간입니다. 도시별 예시는{' '}
+            배달 시간은 두 나라 중심점 사이 거리로 정해집니다. {FACTS.asOf} 기준 앱이 쓰는 구간입니다. 도시별 예시는{' '}
             <Link href="/blog/letter-delivery-time-by-distance" className="text-blue-600 underline">거리별 편지 배달 시간표</Link>에 있습니다.
           </p>
           <GuideTable
@@ -152,10 +152,10 @@ export default function PenpalAppPage() {
             head={['무료', '선택 (젬 또는 Lettie Plus)']}
             rows={[
               ['편지 쓰기·읽기·답장', '하루에 띄우는 편지 늘리기'],
-              ['모든 편지 70개 넘는 언어 번역', '답을 기다리지 않고 이어 쓰기 (Plus)'],
+              [`편지 번역 하루 ${FACTS.translateFreePerDay}번, 70개 넘는 언어`, '번역 무제한 (Plus)'],
               ['기본 픽셀 캐릭터 16종', '사진·글로 나만의 캐릭터 그리기'],
               ['발견: 하루 한 번 새 봉투 3장', '우표 뽑기(젬 10)·나라 우표(젬 15), 봉투 더 받기'],
-              ['기념일 우표·여권 도장과 칭호', ''],
+              ['기념일 우표·여권 도장과 칭호', '답을 기다리지 않고 이어 쓰기 (Plus)'],
             ]}
           />
           <GuideCallout title="규모를 솔직하게">
