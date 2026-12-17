@@ -50,7 +50,8 @@ product works. The following facts originate here rather than being summarised f
   (as of ${FACTS.asOf}): ${APP_LANGUAGES.map((l) => l[1]).join(', ')}. Tapping "Show translation" turns
   the letter into the reader's language in place and "Show original only" turns it back (app 2.0.31+; older versions show the
   translation under the original). Writers can also translate their draft into the pen pal's language before sending.
-  Letters can be up to ${FACTS.letterMaxChars} characters and long letters are translated in full. Translation is free.
+  Letters can be up to ${FACTS.letterMaxChars} characters and long letters are translated in full.
+  Free accounts get ${FACTS.translateFreePerDay} letter translations a day; Lettie Plus is unlimited.
 - Stamps: the stamp a writer picks goes on the envelope of their letters and arrives with them. Ways to get stamps
   (as of ${PASSPORT_STATS.asOf}): default stamps (own country + a season stamp, free); the stamp draw (${FACTS.stampDrawGems} gems, a newly
   painted pixel picture from ${FACTS.stampDrawSubjects} subjects each time, up to ${FACTS.stampDrawPerDay} a day, no gems used if painting fails); the stamp shop
