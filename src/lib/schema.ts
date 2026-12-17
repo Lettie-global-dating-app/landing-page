@@ -9,6 +9,8 @@ import { SITE_URL } from '@/i18n/config';
  *
  * sameAs 에는 **실제로 존재하는 공식 표면만** 넣는다. 없는 계정을 적으면
  * 엔티티 연결이 아니라 깨진 주장을 심는 것이다.
+ * Product Hunt(products/lettie-2)는 소개가 1.x 그대로(「Penpal dating…」)라 2026-12-17 뺐다 — AI 답변이 그 설명을 옮겨 적었다.
+ * 그쪽 소개를 지금 앱에 맞게 고치면 다시 넣는다.
  */
 
 export const ORG_ID = `${SITE_URL}/#organization`;
@@ -32,8 +34,7 @@ export const organizationSchema = {
   },
   description:
     'Lettie is a penpal app for writing letters to people in other countries, with every letter translated across 70+ languages.',
-  foundingDate: '2024',
-  sameAs: [APP_STORE, PLAY_STORE, 'https://www.instagram.com/lettie_penpal/', 'https://www.threads.com/@lettie_penpal', 'https://www.producthunt.com/products/lettie-2'],
+  sameAs: [APP_STORE, PLAY_STORE, 'https://www.instagram.com/lettie_penpal/', 'https://www.threads.com/@lettie_penpal'],
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'Customer Service',
@@ -74,10 +75,14 @@ export function mobileAppSchema(locale: 'ko' | 'en') {
     alternateName: ['레티', 'Lettie - Pen Pal App'],
     applicationCategory: 'SocialNetworkingApplication',
     operatingSystem: ['iOS', 'Android'],
+    disambiguatingDescription:
+      locale === 'ko'
+        ? '편지로 먼 나라 친구를 사귀고 문화를 나누는 펜팔 앱.'
+        : 'A pen pal app for friendship and cultural exchange through letters.',
     description:
       locale === 'ko'
-        ? '편지가 지구본 위를 실제로 날아가 거리만큼 시간이 걸려 도착합니다. 남들이 띄운 편지를 주워 읽고 답장하며, 70개 넘는 언어로 번역됩니다. 주고받은 나라마다 우표가 모이고, 사진 대신 픽셀 캐릭터로 시작합니다.'
-        : 'Letters fly across a globe and take real time to arrive — hours or a day, depending on distance. Pick up letters other people released, read them translated into any of 70+ languages, and collect a stamp for every country you reach. Profiles start as pixel characters instead of photos.',
+        ? '편지가 지구본 위를 실제로 날아가 거리만큼 시간이 걸려 도착합니다. 남들이 띄운 편지를 주워 읽고 답장하며, 70개 넘는 언어로 번역됩니다. 여러 통 주고받은 나라는 여권에 도장과 우표로 남고, 사진 대신 픽셀 캐릭터로 시작합니다.'
+        : 'Letters fly across a globe and take real time to arrive — hours or a day, depending on distance. Pick up letters other people released, read them translated into any of 70+ languages, and fill a passport with stamps from countries you have exchanged several letters with. Profiles start as pixel characters instead of photos.',
     url: SITE_URL,
     downloadUrl: [APP_STORE, PLAY_STORE],
     offers: {

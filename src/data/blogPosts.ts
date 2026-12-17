@@ -5261,7 +5261,7 @@ After you send, the envelope lifts off the globe. It takes hours to land, and th
         description: '언어가 다른 사람과 편지를 주고받으려면 번역이 어디에 붙어 있느냐가 전부입니다. 앱 안 번역·외부 번역기·유료 번역의 차이, 번역이 잘 되게 쓰는 법, Lettie가 70개 넘는 언어를 처리하는 방식.',
         descriptionEn: 'Writing to a pen pal in another language? In-app, external and paid translation compared, how to write so it translates well, and Lettie\'s 70+ languages.',
         date: '2026-09-21',
-        updated: '2026-10-18',
+        updated: '2026-12-17',
         readTime: '6분',
         readTimeEn: '6 min',
         category: '가이드',
@@ -5270,18 +5270,52 @@ After you send, the envelope lifts off the globe. It takes hours to land, and th
         author: 'Lettie',
         keywords: ['번역 펜팔 앱', '자동 번역 펜팔', '외국인 친구 앱 번역', '편지 번역 앱', '70개 언어 번역', '언어 달라도 펜팔', 'Lettie 번역'],
         keywordsEn: ['pen pal app with translation', 'auto translate pen pal app', 'letter translation app', 'talk to foreigners without knowing language', 'pen pal app 70 languages', 'Lettie translation'],
+        faq: [
+            { q: 'Slowly처럼 느린 편지인데 번역도 되는 앱이 있나요?', a: `네. Lettie는 편지가 거리만큼 1~24시간 걸려 도착하고, 편지 안의 버튼으로 70개 넘는 언어를 번역합니다(하루 ${FACTS.translateFreePerDay}번 무료). Kindredly도 읽지 못하는 언어의 편지에 번역 키가 붙고, penfolk는 채팅 대신 느린 편지를 고를 수 있고 문법 설명이 붙는 스마트 번역은 월 $2.99 요금제에 들어 있습니다. 2026년 12월 17일 각 앱의 공개 안내로 확인했습니다.` },
+            { q: 'Lettie의 번역은 무료인가요?', a: `하루 ${FACTS.translateFreePerDay}번까지 무료이고, 한국 시간 오전 9시에 다시 채워집니다. 같은 날 같은 글을 다시 번역하는 것은 세지 않습니다. Lettie Plus(선택 구독)는 제한이 없습니다.` },
+            { q: '한국어만 할 줄 알아도 외국인 펜팔을 할 수 있나요?', a: '네. 한국어로 쓰면 상대는 번역 버튼을 눌러 자기 말로 읽고, 나도 상대의 편지를 한국어로 읽습니다. 보내기 전에 내 글을 상대의 언어로 바꿔 둘 수도 있습니다.' },
+            { q: 'Lettie에는 사람이 얼마나 있나요?', a: `${koDate(COMMUNITY.asOf)} 기준 ${COMMUNITY.countries}개국에서 ${COMMUNITY.users.toLocaleString('ko-KR')}명이 가입했습니다. Slowly나 HelloTalk보다 훨씬 작은 앱이라, 특정 나라나 취미로 상대를 골라 찾고 싶다면 큰 앱이 더 맞습니다.` },
+        ],
+        faqEn: [
+            { q: 'Is there an app like Slowly with built-in translation?', a: `Yes. On Lettie letters take 1 to 24 hours to arrive, by distance, and a button inside each letter translates it across 70+ languages (${FACTS.translateFreePerDay} a day free). Kindredly puts a translate key on letters in a language you don't read, and penfolk lets you send slow letters instead of chat, with smart translation in its $2.99-a-month plan. Checked against each app's public pages on December 17, 2026.` },
+            { q: 'Is translation free on Lettie?', a: `Up to ${FACTS.translateFreePerDay} translations a day are free, refilled at 00:00 UTC. Translating the same text again on the same day doesn't count. Lettie Plus, an optional subscription, has no limit.` },
+            { q: 'Can I have a pen pal if I only speak one language?', a: 'Yes. Write in your own language; your pen pal taps translate and reads it in theirs, and you read their letters in yours. You can also turn your draft into their language before sending.' },
+            { q: 'How many people use Lettie?', a: `${COMMUNITY.users.toLocaleString('en-US')} people in ${COMMUNITY.countries} countries had signed up as of ${enDate(COMMUNITY.asOf)}. That is far smaller than Slowly or HelloTalk, so if you want to search for someone by country or hobby, a bigger app fits better.` },
+        ],
         content: `
 # 번역되는 펜팔 앱 고르는 법
 
-"영어 못해도 외국인 펜팔 할 수 있나요?" 답은 앱마다 다릅니다. 번역이 **어디에** 붙어 있는지가 경험을 갈라놓습니다.
+"영어 못해도 외국인 펜팔 할 수 있나요?" **네, 앱 안에서 번역해 주는 펜팔 앱을 쓰면 됩니다.** 이 글을 쓴 Lettie는 편지마다 번역 버튼이 있고, 70개 넘는 언어를 하루 ${FACTS.translateFreePerDay}번까지 무료로 번역합니다(Lettie Plus는 제한 없음). 편지는 거리만큼 1~24시간 걸려 도착합니다. 대신 사람이 적습니다. ${koDate(COMMUNITY.asOf)} 기준 가입자는 ${COMMUNITY.countries}개국 ${COMMUNITY.users.toLocaleString('ko-KR')}명입니다.
+
+앱마다 번역이 **어디에** 붙어 있는지가 다르고, 그게 경험을 갈라놓습니다.
+
+## 번역되는 펜팔 앱 비교
+
+Lettie를 만드는 저희가 2026년 12월 17일에 각 앱의 공식 사이트와 App Store 설명을 읽고 정리했습니다. 직접 오래 써 본 후기가 아니라 공개 안내를 옮긴 것이고, 순서는 알파벳순입니다.
+
+| 앱 | 번역과 비용 | 주고받는 방식 |
+|---|---|---|
+| [HelloTalk](https://www.hellotalk.com) | 채팅에 내장. 무료 한도는 스토어 설명에 없음 | 실시간 채팅·음성방. iPhone, Android |
+| [Kindredly](https://kindredly.io) | 읽지 못하는 언어의 편지에 번역 키. 비용은 확인한 쪽에 없음 | 익명 편지, 성인만. iPhone, Android, 웹 |
+| **Lettie** (저희 앱) | 편지 안 버튼, 70개 넘는 언어. 하루 ${FACTS.translateFreePerDay}번 무료, Plus는 제한 없음 | 거리만큼 1~24시간 걸리는 편지. iPhone, Android |
+| [penfolk](https://penfolk.app) | 메시지에서 번역. 문법 설명이 붙는 스마트 번역은 월 $2.99 | 채팅 또는 느린 편지. iPhone, 웹, Android 베타 |
+| [Sea Pals](https://seapals.app) | 메시지 메뉴에서 번역, 무료. 채팅 첫 30개는 자동 | 편지·채팅·통화. iPhone, Android, 웹 |
+| [Slowly](https://slowly.app) | App Store 설명에 앱 안 번역 언급 없음 | 거리만큼 몇 시간~며칠 걸리는 편지. iPhone, Android, 데스크톱 웹 |
+
+**이렇게 고르세요.**
+
+- 말이 안 통하는 사람과 느린 편지를 쓰고 싶다 → Lettie, Kindredly
+- 채팅하며 외국어를 배우고 싶다 → HelloTalk, penfolk
+- 번역을 횟수 걱정 없이 무료로 쓰며 채팅과 통화도 하고 싶다 → Sea Pals
+- 같은 언어를 쓰는 사람을 큰 커뮤니티에서 찾고 싶다 → Slowly
 
 ## 세 가지 방식
 
-**① 앱 안, 편지 안에 번역 버튼이 있다.** 편지를 열고 「번역 보기」를 누르면 글자가 그 자리에서 번역으로 바뀌고, 「원문만 보기」로 되돌립니다. 왕복이 없습니다. [Lettie 펜팔 앱](/penpal-app)이 이 방식이고, 70개 넘는 언어를 무료로 처리합니다.
+**① 앱 안, 편지 안에 번역 버튼이 있다.** 편지를 열고 「번역 보기」를 누르면 글자가 그 자리에서 번역으로 바뀌고, 「원문만 보기」로 되돌립니다. 왕복이 없습니다. [Lettie 펜팔 앱](/penpal-app)이 이 방식이고, 70개 넘는 언어를 하루 ${FACTS.translateFreePerDay}번까지 무료로 번역합니다. Lettie Plus는 제한이 없습니다.
 
 **② 외부 번역기로 왕복한다.** 편지를 복사 → 번역기 → 답장을 쓰고 → 다시 번역 → 붙여넣기. 편지 한 통에 네 번 앱을 오갑니다. 처음엔 괜찮다가 세 통째부터 귀찮아지고, 귀찮음은 답장 지연으로, 지연은 관계 종료로 이어집니다.
 
-**③ 유료 번역.** 번역이 코인이나 구독에 묶여 있습니다. 언어가 다른 상대와 계속 쓰면 비용이 편지마다 붙습니다.
+**③ 유료 번역.** 번역이 코인이나 구독에 묶여 있습니다. 고르기 전에 무료로 하루 몇 번까지 되는지 보세요. Lettie도 하루 ${FACTS.translateFreePerDay}번을 넘기면 Plus가 필요합니다.
 
 ## "70개 넘는 언어"는 무엇을 뜻하나
 
@@ -5313,15 +5347,37 @@ Lettie 기준으로 두 가지를 뜻합니다.
         contentEn: `
 # How to choose a pen-pal app with translation
 
-"Can I have a pen pal abroad without speaking their language?" It depends on the app — specifically on **where** translation lives.
+"Can I have a pen pal abroad without speaking their language?" **Yes, if the app translates for you.** Lettie, the pen pal app we make, puts a translate button inside every letter: 70+ languages, ${FACTS.translateFreePerDay} translations a day free, no limit with Lettie Plus. Letters take 1 to 24 hours to arrive, depending on distance. The trade-off is size: ${COMMUNITY.users.toLocaleString('en-US')} people in ${COMMUNITY.countries} countries had signed up as of ${enDate(COMMUNITY.asOf)}.
+
+Apps differ in **where** translation lives, and that shapes the whole experience.
+
+## Pen pal apps with translation, compared
+
+We make Lettie, so read this as one vendor's comparison. On December 17, 2026 we read each app's own site and App Store description; this sums up what they say, not a long-term test. The order is alphabetical.
+
+| App | Translation and cost | How you write |
+|---|---|---|
+| [HelloTalk](https://www.hellotalk.com) | Built into the chat. Its store description states no free limit | Live chat and voice rooms. iPhone, Android |
+| [Kindredly](https://kindredly.io) | A translate key on letters in a language you don't read. Cost not stated on the pages we read | Anonymous letters, adults only. iPhone, Android, web |
+| **Lettie** (ours) | A button inside each letter, 70+ languages. ${FACTS.translateFreePerDay} a day free, no limit with Plus | Letters that take 1–24 hours, by distance. iPhone, Android |
+| [penfolk](https://penfolk.app) | In messages. Smart translation with grammar notes is $2.99 a month | Chat or slow letters. iPhone, web, Android beta |
+| [Sea Pals](https://seapals.app) | From a message's menu, free. A chat's first 30 messages translate by themselves | Letters, chat and calls. iPhone, Android, web |
+| [Slowly](https://slowly.app) | No in-app translation mentioned in its App Store description | Letters that take a few hours to a few days, by distance. iPhone, Android, desktop web |
+
+**Which one to pick**
+
+- Slow letters with someone who doesn't share your language: Lettie or Kindredly
+- Chatting to learn a language: HelloTalk or penfolk
+- Free translation without a daily count, plus chat and calls: Sea Pals
+- A large community of people who share a language with you: Slowly
 
 ## Three ways apps do it
 
-**① A translate button inside the letter.** Open the letter, tap "Show translation" and the text turns into your language right where it is; "Show original only" turns it back. No round trip. Lettie works this way, with 70+ languages, free.
+**① A translate button inside the letter.** Open the letter, tap "Show translation" and the text turns into your language right where it is; "Show original only" turns it back. No round trip. [Lettie](/en/penpal-app) works this way, with 70+ languages: ${FACTS.translateFreePerDay} translations a day are free, and Lettie Plus has no limit.
 
 **② Round-tripping through an external translator.** Copy the letter → translator → write a reply → translate again → paste. Four app switches per letter. Fine at first, tedious by the third letter, and tedium becomes late replies, and late replies become the end.
 
-**③ Paid translation.** Translation tied to coins or a subscription. If your pen pal speaks another language, the cost recurs with every letter.
+**③ Paid translation.** Translation tied to coins or a subscription. Before you choose, check how many translations a day are free. Lettie also needs Plus once you pass ${FACTS.translateFreePerDay} a day.
 
 ## What "70+ languages" means
 
