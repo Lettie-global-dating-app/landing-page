@@ -4722,7 +4722,7 @@ Get past letter three and the correspondence usually finds its own momentum.
         description: 'Slowly와 Lettie는 둘 다 편지가 거리만큼 걸려 도착하는 앱입니다. 목적, 첫 편지를 만나는 방식, 번역, 프로필, 매칭 — 다섯 가지 축으로 솔직하게 비교했습니다.',
         descriptionEn: 'Slowly and Lettie both deliver letters by distance. We compare them on purpose, first letters, translation, profiles and matching, and who each one suits.',
         date: '2026-09-20',
-        updated: '2026-10-03',
+        updated: '2026-12-18',
         readTime: '8분',
         readTimeEn: '8 min',
         category: '비교',
@@ -4732,15 +4732,15 @@ Get past letter three and the correspondence usually finds its own momentum.
         keywords: ['Slowly', '슬로울리', 'Slowly 대안', 'Slowly 비슷한 앱', '느린 편지 앱', '펜팔 앱 비교', '편지 펜팔 앱', 'Lettie', '레티', '편지 번역 앱', '지구본 편지'],
         keywordsEn: ['Slowly app', 'Slowly alternative', 'apps like Slowly', 'Slowly vs Lettie', 'slow letter app', 'pen pal app comparison', 'letter pen pal app', 'pen pal app with translation'],
         faq: [
-            { q: 'Lettie와 Slowly의 가장 큰 차이는 무엇인가요?', a: '첫 편지를 시작하는 방식입니다. Slowly는 관심사 매칭과 공개 편지로 상대를 찾고, Lettie는 남이 하늘에 띄운 편지를 발견에서 주워 답장하는 데서 시작합니다. 여기에 앱 안 무료 번역(70개 넘는 언어), 사진이나 글로 그려 주는 픽셀 캐릭터, 하루 몇 장의 소개 카드가 더해집니다.' },
+            { q: 'Lettie와 Slowly의 가장 큰 차이는 무엇인가요?', a: `첫 편지를 시작하는 방식입니다. Slowly는 관심사 매칭과 공개 편지로 상대를 찾고, Lettie는 남이 하늘에 띄운 편지를 발견에서 주워 답장하는 데서 시작합니다. 여기에 앱 안 번역(70개 넘는 언어, 하루 ${FACTS.translateFreePerDay}번 무료·Plus 무제한), 사진이나 글로 그려 주는 픽셀 캐릭터, 하루 몇 장의 소개 카드가 더해집니다.` },
             { q: 'Lettie에도 Slowly처럼 편지가 거리만큼 걸려 도착하나요?', a: '네. 두 나라 사이 거리로 구간을 정해 최소 1시간, 최대 24시간이 걸립니다. 서울에서 도쿄는 3~6시간, 뉴욕은 12~24시간입니다.' },
-            { q: 'Lettie의 번역은 유료인가요?', a: '아니요. 편지 안의 번역 버튼으로 70개 넘는 언어를 무료로 번역하며, 그 자리에서 번역으로 바뀌고 버튼 하나로 원문과 오갑니다.' },
+            { q: 'Lettie의 번역은 유료인가요?', a: `하루 ${FACTS.translateFreePerDay}번까지 무료이고, Lettie Plus(선택 구독)는 제한이 없습니다. 편지 안의 번역 버튼으로 70개 넘는 언어를 번역하며, 그 자리에서 번역으로 바뀌고 버튼 하나로 원문과 오갑니다.` },
             { q: 'Slowly에서 Lettie로 옮기면 무엇이 달라지나요?', a: '첫 편지를 매칭 카드로 받는 대신, 발견 탭에서 남이 하늘에 띄운 편지를 주워 읽고 답장할 수 있습니다. 프로필은 사진 대신 16종의 픽셀 캐릭터로 시작합니다.' },
         ],
         faqEn: [
-            { q: 'What is the biggest difference between Lettie and Slowly?', a: 'How the first letter starts. Slowly finds you a pen pal through interest matching and open letters; Lettie starts with picking up a letter a stranger released into the sky (Discover) and replying. On top of that: free in-app translation in 70+ languages, a pixel character drawn from your description, and a few introduction cards a day. Photo-free character profiles and turn-taking letters.' },
+            { q: 'What is the biggest difference between Lettie and Slowly?', a: `How the first letter starts. Slowly finds you a pen pal through interest matching and open letters; Lettie starts with picking up a letter a stranger released into the sky (Discover) and replying. On top of that: in-app translation in 70+ languages (${FACTS.translateFreePerDay} a day free, unlimited with Plus), a pixel character drawn from your description, and a few introduction cards a day. Photo-free character profiles and turn-taking letters.` },
             { q: 'Do letters in Lettie take time to arrive like in Slowly?', a: 'Yes. Delivery time comes from the distance between the two countries: at least 1 hour, at most 24 hours. Seoul to Tokyo takes 3–6 hours; Seoul to New York 12–24 hours.' },
-            { q: 'Is translation in Lettie paid?', a: 'No. A translate button inside each letter covers 70+ languages for free; the letter turns into your language in place and switches back to the original with one tap.' },
+            { q: 'Is translation in Lettie paid?', a: `Up to ${FACTS.translateFreePerDay} translations a day are free; Lettie Plus, an optional subscription, has no limit. A translate button inside each letter covers 70+ languages; the letter turns into your language in place and switches back to the original with one tap.` },
             { q: 'What changes if I move from Slowly to Lettie?', a: 'Instead of only receiving match cards, you can pick up letters strangers released into the sky in the Discover tab and reply. Profiles start as one of sixteen pixel characters instead of a photo.' },
         ],
         content: `
@@ -4760,7 +4760,7 @@ Get past letter three and the correspondence usually finds its own momentum.
 
 Slowly는 처음부터 끝까지 **펜팔** 앱입니다. 관심사 매칭과 공개 편지로 취미가 맞는 사람을 직접 찾아 오래 편지를 주고받습니다.
 
-Lettie도 **펜팔 앱**입니다. 다른 점은 첫 편지를 남이 띄운 편지를 주워서 시작한다는 것, 번역이 앱 안에서 무료라는 것, 그리고 하루 몇 장의 소개 카드가 온다는 것입니다. 스와이프와 점수는 없습니다. 검색해서 상대를 고르기보다 편지 한 통을 읽고 마음이 움직이면 답장하는 쪽을 원하는 사람을 위한 자리입니다.
+Lettie도 **펜팔 앱**입니다. 다른 점은 첫 편지를 남이 띄운 편지를 주워서 시작한다는 것, 번역이 앱 안에 있다는 것(하루 ${FACTS.translateFreePerDay}번 무료), 그리고 하루 몇 장의 소개 카드가 온다는 것입니다. 스와이프와 점수는 없습니다. 검색해서 상대를 고르기보다 편지 한 통을 읽고 마음이 움직이면 답장하는 쪽을 원하는 사람을 위한 자리입니다.
 
 ## 2. 첫 편지를 어떻게 만나나 — 매칭 vs 발견
 
@@ -4770,17 +4770,17 @@ Lettie의 첫 편지는 대부분 **발견**에서 시작합니다. 누구에게
 
 ## 3. 번역 — 언어의 벽을 어디서 넘느냐
 
-이 차이가 가장 큽니다. Lettie는 편지를 열면 **번역 버튼이 앱 안에 있고, 70개 넘는 언어**를 한 번에 번역해 그 자리에서 보여 주고, 버튼 하나로 원문과 오갑니다. 무료 사용자도 씁니다. 상대는 자기 말로 쓰고 나는 내 말로 읽는 것이 기본 경험입니다.
+Lettie는 편지를 열면 **번역 버튼이 앱 안에 있고, 70개 넘는 언어**를 한 번에 번역해 그 자리에서 보여 주고, 버튼 하나로 원문과 오갑니다. 무료 사용자는 하루 ${FACTS.translateFreePerDay}번, Lettie Plus는 제한 없이 씁니다. 상대는 자기 말로 쓰고 나는 내 말로 읽는 것이 기본 경험입니다.
 
-Slowly는 편지 번역이 기본 경험에 들어 있지 않습니다. 외부 번역기를 오가거나 유료 기능을 쓰게 됩니다. 같은 언어권 펜팔이라면 전혀 문제가 아니지만, "언어가 달라도 상관없이" 사람을 만나고 싶다면 체감 차이가 큽니다.
+Slowly가 편지 번역을 어떻게 하는지는 공개된 정보로 확인하지 못해 이 비교에서 뺐습니다. 같은 언어권 펜팔이라면 번역은 문제가 되지 않습니다. "언어가 달라도 상관없이" 사람을 만나고 싶다면 두 앱에서 편지 한 통씩 번역해 보고 고르세요.
 
 ## 4. 프로필 — 아바타 조합 vs 글로 그리는 캐릭터
 
 Slowly의 아바타는 부품을 조합해 만듭니다. Lettie는 기본 픽셀 캐릭터 16종을 무료로 쓰고, **사진 한 장이나 생김새 몇 줄로 같은 그림체의 나만의 캐릭터를 그려 줍니다**(사진은 그리는 데만 쓰고 저장하지 않음). 상대에게 보이는 프로필에 사진은 없습니다.
 
-## 5. 매칭 — 없음 vs 하루 몇 장
+## 5. 매칭 — 검색·자동 매칭 vs 하루 몇 장
 
-Slowly는 펜팔 검색으로 상대를 찾습니다. Lettie는 하루 몇 장의 소개 카드가 오고, 마음에 들면 편지를 씁니다. 무한 스와이프가 아니라 **하루치**라서, 고르는 데 쓰는 시간보다 쓰는 데 쓰는 시간이 깁니다.
+Slowly는 펜팔 검색과 자동 매칭으로 상대를 찾습니다. Lettie는 하루 몇 장의 소개 카드가 오고, 마음에 들면 편지를 씁니다. 무한 스와이프가 아니라 **하루치**라서, 고르는 데 쓰는 시간보다 쓰는 데 쓰는 시간이 깁니다.
 
 ## 표로 정리하면
 
@@ -4789,7 +4789,7 @@ Slowly는 펜팔 검색으로 상대를 찾습니다. Lettie는 하루 몇 장�
 | 시작 방식 | 편지가 찾아온다 (발견·소개 카드) | 직접 찾는다 (관심사 매칭·공개 편지) |
 | 첫 편지 | 남이 띄운 편지를 골라 줍는다 | 관심사 매칭·공개 편지 |
 | 배달 | 실제 거리 기준 1~24시간 | 실제 거리 기준 |
-| 번역 | 앱 안에서 한 번에, 70개 넘는 언어, 무료 | 외부 도구 또는 유료 |
+| 번역 | 앱 안에서 한 번에, 70개 넘는 언어, 하루 ${FACTS.translateFreePerDay}번 무료(Plus 무제한) | 공개 정보로 확인하지 못함 |
 | 프로필 | 픽셀 캐릭터, 사진이나 글로 내 캐릭터 | 아바타 조합 |
 | 소개 | 하루 몇 장의 소개 카드 | 없음 (펜팔 검색) |
 | 우표 | 나라별 우표 + 뽑을 때마다 새로 그리는 우표 + 우표 가게 103개 나라 | 나라별·기념 우표 |
@@ -4806,7 +4806,7 @@ Slowly는 펜팔 검색으로 상대를 찾습니다. Lettie는 하루 몇 장�
 
 Lettie는 Slowly보다 작습니다. 특정 나라의 특정 취미를 가진 사람을 오늘 밤 당장 찾는 일은 Slowly가 낫습니다. 저희가 가진 건 번역과 발견, 그리고 편지가 지구본 위를 실제로 날아가는 그림입니다. 그게 필요하다면 한 통 띄워 보세요. 내일 아침 누군가 읽습니다.
 
-*비교는 2026년 9월 기준 공개된 정보를 바탕으로 했습니다. Slowly의 기능이 바뀌었다면 알려 주세요 — 고치겠습니다.*
+*비교는 2026년 9월 기준 공개된 정보를 바탕으로 했습니다. 12월 18일에 Lettie 번역의 무료 범위(하루 ${FACTS.translateFreePerDay}번)를 바로잡고, 근거를 확인하지 못한 Slowly 번역 설명을 뺐습니다. Slowly의 기능이 바뀌었다면 알려 주세요 — 고치겠습니다.*
 `,
         contentEn: `
 # Lettie vs Slowly: two slow-letter apps, one real difference
@@ -4825,7 +4825,7 @@ From here they diverge on five things.
 
 Slowly is a **pen-pal** app end to end. The goal is a long correspondence with someone who shares your interests, found through interest matching and open letters.
 
-Lettie is a pen-pal app too. What differs is how it starts: you pick up a letter a stranger released into the sky and reply, translation is free inside the app, and a few introduction cards arrive each day. No swiping, no scores. It's for people who would rather read one letter and answer it than search a directory for someone to write to.
+Lettie is a pen-pal app too. What differs is how it starts: you pick up a letter a stranger released into the sky and reply, translation is built into the app (${FACTS.translateFreePerDay} a day free), and a few introduction cards arrive each day. No swiping, no scores. It's for people who would rather read one letter and answer it than search a directory for someone to write to.
 
 ## 2. How you meet your first letter — matching vs Discover
 
@@ -4835,15 +4835,15 @@ Most first letters on Lettie start in **Discover.** Letters released to no one i
 
 ## 3. Translation — where you cross the language line
 
-This is the biggest gap. On Lettie the **translate button is inside the letter, covers 70+ languages,** and shows the original next to the translation. Free users get it. The default experience is: they write in their language, you read in yours.
+On Lettie the **translate button is inside the letter and covers 70+ languages:** the letter turns into your language in place, and one tap switches back to the original. Free users get ${FACTS.translateFreePerDay} translations a day; Lettie Plus has no limit. The default experience is: they write in their language, you read in yours.
 
-Slowly doesn't put letter translation in the base experience; you go out to another tool or use a paid feature. That's a non-issue if your pen pal shares your language, and a big deal if you want to meet people regardless of language.
+We couldn't confirm from public information how Slowly handles letter translation, so we've left it out of this comparison. It's a non-issue if your pen pal shares your language. If you want to meet people regardless of language, translate one letter in each app before you choose.
 
 ## 4. Profiles — avatar builder vs a character drawn from words
 
 Slowly's avatars are assembled from parts. Lettie gives you sixteen pixel characters for free and **draws your own in the same style from a selfie or a few words about how you look** (the photo is used only for the drawing and isn't stored). No photo appears on the profile other people see.
 
-## 5. Matching — none vs a few a day
+## 5. Matching — search and auto-match vs a few a day
 
 Slowly finds pen pals through search and matching. Lettie sends a few introduction cards a day; if you like one, you write. It's a daily handful rather than an endless swipe, so you spend more time writing than choosing.
 
@@ -4854,7 +4854,7 @@ Slowly finds pen pals through search and matching. Lettie sends a few introducti
 | How it starts | Letters come to you (Discover, introduction cards) | You search (interest matching, open letters) |
 | First letter | Pick up letters strangers released | Interest matching · open letters |
 | Delivery | 1–24 h by real distance | By real distance |
-| Translation | In-app, one tap, 70+ languages, free | External tools or paid |
+| Translation | In-app, one tap, 70+ languages; ${FACTS.translateFreePerDay} a day free (unlimited with Plus) | Not confirmed from public information |
 | Profile | Pixel character; yours drawn from a photo or words | Avatar builder |
 | Introductions | A few introduction cards a day | None (pen-pal search) |
 | Stamps | Country stamps + stamps painted fresh for each draw + a 103-country stamp shop | Country & seasonal stamps |
@@ -4871,7 +4871,7 @@ Slowly finds pen pals through search and matching. Lettie sends a few introducti
 
 Lettie is smaller than Slowly. If you need to find someone in a specific small country with a specific hobby tonight, Slowly wins. What we have is translation, Discover, and a letter that really flies across a globe. If that's what you're after, release one tonight. Someone reads it tomorrow morning.
 
-*Based on public information as of September 2026. If Slowly has changed, tell us and we'll fix it.*
+*Based on public information as of September 2026. On December 18 we corrected Lettie's free translation limit (${FACTS.translateFreePerDay} a day) and removed a claim about Slowly's translation we couldn't confirm. If Slowly has changed, tell us and we'll fix it.*
 `,
     },
     'slowly-alternatives-2026': {
