@@ -7821,5 +7821,348 @@ Counting words in several languages across ${LETTER_PETS.letters.toLocaleString(
 
 *After Cat Day comes the White Day stamp. See also a [Valentine's letter to a friend](/en/blog/valentines-letter-to-a-friend) and the full [holiday stamp calendar](/en/blog/lettie-holiday-stamps-2026).*
 `,
+    },    'traditional-outfits-18-countries': {
+        id: 'traditional-outfits-18-countries',
+        title: '18개 나라 전통 의상 27벌: 갓·기모노·킬트·사리까지 이름과 이야기',
+        titleEn: 'Traditional outfits from 18 countries: 27 names and stories',
+        seoTitle: '세계 전통 의상 18개 나라 27벌 이름과 이야기',
+        seoTitleEn: 'Traditional Outfits by Country: 27 Names and Stories',
+        description: '한국의 갓과 도포, 일본 기모노, 인도 사리, 스코틀랜드 킬트, 나이지리아 아그바다까지. 18개 나라 전통 의상 27벌을 나라별 표와 한 줄 이야기로 정리했습니다.',
+        descriptionEn: 'From the Korean gat and dopo to the kimono, the sari, the Scottish kilt and the Nigerian agbada: 27 traditional outfits from 18 countries, with a country table and a short note on each.',
+        date: '2026-12-19',
+        readTime: '5분',
+        readTimeEn: '5 min',
+        category: '문화',
+        categoryEn: 'Culture',
+        image: '/v2/traditional-outfits-hero.png',
+        author: 'Lettie',
+        keywords: ['세계 전통 의상', '나라별 전통 의상', '전통 의상 이름', '기모노', '킬트', '사리', '아오자이'],
+        keywordsEn: ['traditional outfits by country', 'traditional clothing from around the world', 'names of traditional clothes', 'kimono', 'kilt', 'sari', 'ao dai', 'agbada'],
+        faq: [
+            { q: `몇 개 나라, 몇 벌인가요?`, a: `18개 나라, 전통 의상 27벌입니다.` },
+            { q: `바롱 타갈로그는 어떤 옷인가요?`, a: `파인애플 잎 섬유로 짠 얇은 셔츠로, 필리핀 남성의 예복이에요. 속이 비칠 만큼 얇아 더운 날씨에 잘 맞아요.` },
+            { q: `기모노는 무슨 뜻인가요?`, a: `"입는 것"이라는 뜻의 전통 옷이에요. 성인식이나 결혼식 같은 날 오비라는 넓은 띠를 매고 입어요.` },
+            { q: `킬트는 어떤 옷인가요?`, a: `하이랜드 남성의 전통 치마예요. 가문마다 고유한 타탄 체크무늬가 있어요.` },
+        ],
+        faqEn: [
+            { q: `How many countries and outfits are there?`, a: `18 countries and 27 traditional outfits.` },
+            { q: `What is a barong tagalog?`, a: `A sheer formal shirt woven from pineapple-leaf fiber, worn by Filipino men. It is light enough to see through, perfect for hot weather.` },
+            { q: `What does “kimono” mean?`, a: `Kimono means “thing to wear.” It is tied with a wide obi sash for days like Coming of Age Day and weddings.` },
+            { q: `What is a kilt?`, a: `The traditional skirt of Highland men. Each clan has its own tartan.` },
+        ],
+        content: `
+# 18개 나라 전통 의상 27벌: 이름과 이야기
+
+한국의 갓과 도포부터 스코틀랜드 킬트, 나이지리아 아그바다, 멕시코 차로 정장까지. 18개 나라 전통 의상 27벌을 한 벌씩 짧게 소개합니다. 펜팔 앱 레티(Lettie, iOS·Android)에서는 내 도트 캐릭터에 이 옷들을 입힐 수 있습니다.
+
+## 18개 나라
+
+| 나라 | 옷 |
+|---|---|
+| 한국 | 갓과 도포, 족두리와 당의 |
+| 일본 | 기모노 |
+| 중국 | 탕좡, 한푸 |
+| 베트남 | 아오자이와 논라 |
+| 태국 | 춧타이 |
+| 필리핀 | 바롱 타갈로그, 테르노 |
+| 인도네시아 | 바틱과 페치, 크바야 |
+| 말레이시아 | 바주 멀라유, 바주 쿠룽 |
+| 인도 | 사리, 셰르와니 |
+| 튀르키예 | 제이베크 |
+| 이집트 | 갈라베야 |
+| 모로코 | 젤라바와 페즈 |
+| 나이지리아 | 아그바다와 필라, 겔레 |
+| 영국 스코틀랜드 | 킬트 |
+| 독일 | 레더호젠, 디른들 |
+| 미국(하와이 포함) | 카우보이, 알로하와 레이 |
+| 멕시코 | 차로와 솜브레로 |
+| 브라질 | 가우초 |
+
+## 동아시아
+
+### 갓과 도포 (한국)
+
+조선 선비가 외출할 때 쓰던 검은 갓과 넓은 소매의 겉옷 도포예요. 갓은 말총을 엮어 속이 비치게 만들었어요.
+
+### 족두리와 당의 (한국)
+
+당의는 궁중 여성들이 저고리 위에 입던 예복이고, 족두리는 혼례 때 신부가 쓰던 작은 관이에요.
+
+### 기모노 (일본)
+
+"입는 것"이라는 뜻의 전통 옷이에요. 성인식이나 결혼식 같은 날 오비라는 넓은 띠를 매고 입어요.
+
+### 탕좡 (중국)
+
+차이나 칼라와 매듭 단추가 달린 전통 재킷이에요. 춘절에 빨간색으로 많이 입어요.
+
+### 한푸 (중국)
+
+넓은 소매와 엇갈린 깃이 특징인 한족 전통 옷이에요. 요즘 젊은이들 사이에서 다시 인기예요.
+
+## 동남아시아
+
+### 아오자이와 논라 (베트남)
+
+아오자이는 "긴 옷"이라는 뜻으로, 설(뗏)과 결혼식에 즐겨 입어요. 논라는 야자잎으로 엮은 원뿔 삿갓이에요.
+
+### 춧타이 (태국)
+
+한쪽 어깨에 비단 사바이를 두르고 긴 파신 치마를 입는 태국 전통 옷이에요.
+
+### 바롱 타갈로그 (필리핀)
+
+파인애플 잎 섬유로 짠 얇은 셔츠로, 필리핀 남성의 예복이에요. 속이 비칠 만큼 얇아 더운 날씨에 잘 맞아요.
+
+### 테르노 (필리핀)
+
+어깨에 나비 날개처럼 솟은 소매가 특징인 필리핀 여성 예복이에요.
+
+### 바틱과 페치 (인도네시아)
+
+바틱은 밀랍으로 무늬를 그려 물들이는 인도네시아 천으로, 유네스코 인류무형문화유산이에요. 검은 페치는 예복에 쓰는 모자예요.
+
+### 크바야 (인도네시아)
+
+얇은 천에 수를 놓은 블라우스로, 축제와 결혼식에 즐겨 입어요.
+
+### 바주 멀라유 (말레이시아)
+
+말레이시아 남성 전통 옷이에요. 허리에 송켓 천을 두르고 하리 라야 같은 명절에 입어요.
+
+### 바주 쿠룽 (말레이시아)
+
+헐렁한 긴 상의와 긴 치마로 된 여성 전통 옷이에요. 명절에도, 학교 교복으로도 입어요.
+
+## 인도·튀르키예·아프리카
+
+### 사리 (인도)
+
+몇 미터나 되는 천 한 장을 몸에 둘러 입는 여성 옷이에요. 어깨에 걸치는 끝자락을 "팔루"라고 불러요.
+
+### 셰르와니 (인도)
+
+무릎까지 오는 긴 코트로, 결혼식 같은 큰 날에 입어요.
+
+### 제이베크 (튀르키예)
+
+제이베크는 에게 지방의 민속춤이에요. 춤출 때 짧은 조끼와 넓은 허리띠, 통 넓은 샬바르 바지를 입어요.
+
+### 갈라베야 (이집트)
+
+발목까지 오는 헐렁한 긴 옷으로, 더운 날씨에 시원하게 입는 일상복이에요.
+
+### 젤라바와 페즈 (모로코)
+
+젤라바는 모자 달린 긴 겉옷으로 일상에서도 입어요. 붉은 페즈는 모로코 도시 페스에서 이름이 왔다고 해요.
+
+### 아그바다와 필라 (나이지리아)
+
+아그바다는 요루바 남성의 넓고 긴 겉옷이에요. 필라 모자를 한쪽으로 접어 써요.
+
+### 겔레 (나이지리아)
+
+결혼식과 잔치 때 크게 틀어 올려 쓰는 여성 머리 장식이에요.
+
+## 유럽·아메리카
+
+### 킬트 (영국 스코틀랜드)
+
+하이랜드 남성의 전통 치마예요. 가문마다 고유한 타탄 체크무늬가 있어요.
+
+### 레더호젠 (독일)
+
+바이에른 지방의 가죽 반바지예요. 멜빵과 깃털 모자를 갖추고 옥토버페스트에서 많이 입어요.
+
+### 디른들 (독일)
+
+바이에른과 알프스 지방의 여성 옷이에요. 앞치마 리본을 어느 쪽에 묶는지로 뜻을 나타낸다고 해요.
+
+### 카우보이 (미국)
+
+미국 서부 목장 사람들이 햇볕과 비를 막으려고 쓰던 넓은 챙 모자예요.
+
+### 알로하와 레이 (미국 하와이)
+
+알로하 셔츠는 하와이에서 생긴 꽃무늬 셔츠예요. 레이는 손님을 반길 때 목에 걸어 주는 꽃목걸이예요.
+
+### 차로와 솜브레로 (멕시코)
+
+차로는 목장 기수들의 옷에서 왔어요. 마리아치 악단도 이 옷에 큰 솜브레로를 쓰고 연주해요.
+
+### 가우초 (브라질)
+
+가우초는 브라질 남부 초원의 목동이에요. 넓은 챙 모자와 목에 두른 스카프가 상징이에요.
+
+## 펜팔에게 물어볼 세 가지
+
+이 나라 중 한 곳에 편지를 쓴다면, 큰 날에 어떤 옷을 입는지는 다음 편지에서 물어보기 좋은 이야기입니다.
+
+1. 이런 옷이 있나요? 언제 입나요?
+2. 일 년 중 가장 차려입는 날은 언제인가요?
+3. 그 옷에서 가장 마음에 드는 부분은 어디인가요?
+
+---
+
+*18개 나라 전통 의상을 내 레티 캐릭터에게 입혀 보세요. [레티 iOS·Android 받기](/get?c=landing).*
+
+`,
+        contentEn: `
+# Traditional outfits from 18 countries: names and stories
+
+Here are 27 traditional outfits from 18 countries, from the Korean gat and dopo to the Scottish kilt, the Nigerian agbada and the Mexican charro suit. Each one comes with a short note on what it is. In Lettie, a pen pal app for iOS and Android, you can dress your Lettie character in them.
+
+## The 18 countries
+
+| Country | Outfits |
+|---|---|
+| South Korea | Gat & Dopo, Jokduri & Dangui |
+| Japan | Kimono |
+| China | Tangzhuang, Hanfu |
+| Vietnam | Áo Dài & Nón Lá |
+| Thailand | Chut Thai |
+| Philippines | Barong Tagalog, Terno |
+| Indonesia | Batik & Peci, Kebaya |
+| Malaysia | Baju Melayu, Baju Kurung |
+| India | Sari, Sherwani |
+| Türkiye | Zeybek |
+| Egypt | Galabeya |
+| Morocco | Djellaba & Fez |
+| Nigeria | Agbada & Fila, Gele |
+| Scotland, UK | Kilt |
+| Germany | Lederhosen, Dirndl |
+| United States (including Hawaii) | Cowboy, Aloha & Lei |
+| Mexico | Charro & Sombrero |
+| Brazil | Gaúcho |
+
+## East Asia
+
+### Gat & Dopo (South Korea)
+
+The black gat hat and wide-sleeved dopo robe Joseon scholars wore when they went out. The gat is woven from horsehair, so it is see-through.
+
+### Jokduri & Dangui (South Korea)
+
+The dangui is a formal jacket court women wore over their jeogori, and the jokduri is the small crown a bride wears at her wedding.
+
+### Kimono (Japan)
+
+Kimono means “thing to wear.” It is tied with a wide obi sash for days like Coming of Age Day and weddings.
+
+### Tangzhuang (China)
+
+A traditional jacket with a mandarin collar and knotted buttons, often worn in red for Spring Festival.
+
+### Hanfu (China)
+
+Traditional Han Chinese clothing with wide sleeves and a crossed collar, popular again with young people today.
+
+## Southeast Asia
+
+### Áo Dài & Nón Lá (Vietnam)
+
+Áo dài means “long dress” and is a favorite for Tết and weddings. The nón lá is a conical hat woven from palm leaves.
+
+### Chut Thai (Thailand)
+
+Traditional Thai dress: a silk sabai draped over one shoulder with a long pha sin skirt.
+
+### Barong Tagalog (Philippines)
+
+A sheer formal shirt woven from pineapple-leaf fiber, worn by Filipino men. It is light enough to see through, perfect for hot weather.
+
+### Terno (Philippines)
+
+A Filipino women’s formal dress known for its butterfly sleeves that rise over the shoulders.
+
+### Batik & Peci (Indonesia)
+
+Batik is Indonesian cloth patterned with wax before dyeing, and it is on UNESCO’s Intangible Cultural Heritage list. The black peci is a cap worn with formal dress.
+
+### Kebaya (Indonesia)
+
+An embroidered blouse of fine fabric, loved for festivals and weddings.
+
+### Baju Melayu (Malaysia)
+
+Traditional Malay menswear, worn with a songket cloth around the waist on holidays like Hari Raya.
+
+### Baju Kurung (Malaysia)
+
+A loose long tunic with a long skirt, worn by women on holidays and even as a school uniform.
+
+## India, Türkiye and Africa
+
+### Sari (India)
+
+A single cloth several meters long, draped around the body. The end that falls over the shoulder is called the pallu.
+
+### Sherwani (India)
+
+A knee-length coat worn on big days like weddings.
+
+### Zeybek (Türkiye)
+
+Zeybek is a folk dance from the Aegean region. Dancers wear a short vest, a wide sash and baggy şalvar trousers.
+
+### Galabeya (Egypt)
+
+A loose ankle-length robe, everyday wear that keeps you cool in the heat.
+
+### Djellaba & Fez (Morocco)
+
+The djellaba is a long hooded robe worn every day. The red fez is said to take its name from the Moroccan city of Fez.
+
+### Agbada & Fila (Nigeria)
+
+The agbada is a wide, flowing robe worn by Yoruba men, with the fila cap folded to one side.
+
+### Gele (Nigeria)
+
+A head wrap tied high and grand for weddings and celebrations.
+
+## Europe and the Americas
+
+### Kilt (Scotland, UK)
+
+The traditional skirt of Highland men. Each clan has its own tartan.
+
+### Lederhosen (Germany)
+
+Leather shorts from Bavaria, worn with braces and a feathered hat, especially at Oktoberfest.
+
+### Dirndl (Germany)
+
+A women’s dress from Bavaria and the Alps. Which side the apron bow is tied on is said to carry a meaning.
+
+### Cowboy (United States)
+
+The wide-brimmed hat ranch workers in the American West wore to keep off sun and rain.
+
+### Aloha & Lei (Hawaii, USA)
+
+The aloha shirt is a floral shirt born in Hawaii. A lei is a flower garland placed around a guest’s neck to welcome them.
+
+### Charro & Sombrero (Mexico)
+
+The charro suit comes from ranch horsemen. Mariachi bands play in it, wearing big sombreros.
+
+### Gaúcho (Brazil)
+
+Gaúchos are the cowherds of southern Brazil’s grasslands. The wide-brimmed hat and neck scarf are their trademark.
+
+## Three questions to ask a pen pal
+
+If you write to someone in one of these countries, what people wear on big days is an easy thing to ask about in your next letter:
+
+1. Do you have an outfit like this, and when do you wear it?
+2. On which day of the year do you dress up the most?
+3. What is your favorite detail on it?
+
+---
+
+*Dress your Lettie character in traditional outfits from 18 countries. Get [Lettie for iOS and Android](/get?c=landing).*
+
+`,
     },
 };
