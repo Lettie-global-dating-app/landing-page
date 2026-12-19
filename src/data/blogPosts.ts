@@ -1245,7 +1245,7 @@ Let's meet on Lettie. Looking forward to the start of our conversation.
         titleEn: 'How to Start a Pen Pal Letter: 30 First Lines That Work',
         description: '편지를 어떻게 시작할지 막힐 때 쓰는 첫 문장·시작 문구 예시 30개. 부모님, 친구, 선생님, 연인, 군대, 생일, 감사·사과·위로 편지, 외국인 펜팔까지 상황별로 정리했습니다.',
         descriptionEn: '30 first lines for a pen pal letter, by situation: a new pen pal, a letter you picked up, someone abroad, a language partner, family. Plus a formula to reuse.',
-        date: '2025-01-18',
+        date: '2025-09-18',
         readTime: '5분',
         readTimeEn: '8 min',
         category: '가이드',
@@ -1253,8 +1253,8 @@ Let's meet on Lettie. Looking forward to the start of our conversation.
         image: '/letter-writing.png',
         author: 'Lettie',
         keywords: ['편지 첫 문장', '편지 시작', '편지 시작하는 법', '편지 첫 문장 예시', '편지 시작 문구', '편지 첫문장', '편지 인사말', '첫 편지', '펜팔 첫 편지'],
-        updated: '2026-10-11',
-        updatedEn: '2026-10-11',
+        updated: '2026-12-19',
+        updatedEn: '2026-12-19',
         keywordsEn: ['how to start a pen pal letter', 'how to start a pen pal', 'first letter to a pen pal', 'how to start a letter', 'first line of a letter examples', 'pen pal first letter'],
         faq: [
             { q: '편지 첫 문장은 어떻게 시작하나요?', a: '인사말보다 지금 이 편지를 쓰게 된 장면이나 이유 하나로 시작하세요. "오늘 퇴근길에 네가 좋아하던 빵집이 문을 닫은 걸 봤어."처럼 구체적인 한 장면이 첫 줄로 가장 잘 읽힙니다.' },
@@ -1353,7 +1353,7 @@ Let's meet on Lettie. Looking forward to the start of our conversation.
 
 ### 좋은 첫 편지의 구성 요소
 
-**자기소개**: 간단하면서도 흥미로운 자기소개로 시작하세요. 이름, 나이, 거주 지역과 함께 당신을 특별하게 만드는 한두 가지 특징을 언급하면 좋습니다.
+**자기소개**: 첫 문장의 장면 다음에 짧게 덧붙이세요. 이름, 나이, 거주 지역과 함께 당신을 특별하게 만드는 한두 가지 특징을 언급하면 좋습니다.
 
 **관심사 공유**: 취미, 좋아하는 음악, 영화, 책 등을 공유하세요. 공통 관심사는 대화를 이어가는 좋은 시작점이 됩니다.
 
@@ -1385,7 +1385,7 @@ Let's meet on Lettie. Looking forward to the start of our conversation.
 
 ### 번갈아 쓰는 규칙
 
-Lettie에서는 내 편지가 도착하고 상대의 답장이 올 때까지 다음 편지를 쓸 수 없습니다. 이 기다림이 서로를 충분히 알아가는 시간을 보장합니다.
+Lettie는 기본이 번갈아 쓰기입니다. 내가 보낸 편지의 답장을 받아야 다음 편지를 씁니다. 내 편지가 도착하고 3일이 지나도 답이 없으면 한 통을 더 보낼 수 있고, Lettie Plus는 기다리지 않고 이어 쓸 수 있습니다. 이 기다림이 서로를 알아가는 시간이 됩니다.
 
 ### 프라이버시 보호
 
@@ -1410,6 +1410,8 @@ Lettie에서는 내 편지가 도착하고 상대의 답장이 올 때까지 다
 편지는 세상을 더 넓게 보는 창입니다. Lettie와 함께라면 안전하고 의미 있는 글로벌 편지 친구를 만들어갈 수 있습니다. 지금 바로 첫 편지를 작성해보세요!
 
 **Lettie에서 당신을 기다리는 전 세계 친구들을 만나보세요.**
+
+*2026년 12월 19일에 발행일(이 글이 사이트에 처음 실린 2025년 9월 18일)과 번갈아 쓰기 규칙(답이 없으면 3일 뒤 한 통 더)을 바로잡았습니다.*
     `,
         contentEn: `
 # How to start a pen pal letter
@@ -1484,7 +1486,7 @@ For what to say in the letters after the first one, see [What to Write to a Pen 
 
 - **Letters take time to arrive.** A letter flies across a globe and lands in ${FACTS.deliveryHours.min} to ${FACTS.deliveryHours.max} hours depending on the distance between the two countries, so the first line is the first thing someone opens after a wait.
 - **Write in your own language.** Letters are translated into the reader's language (${FACTS.languagesRounded} languages), so the scene matters more than perfect grammar.
-- **You take turns.** After you send a letter, you write again once their reply arrives.
+- **You take turns.** After you send a letter, you write again once their reply arrives. If three days pass after your letter lands with no reply, you can send one more; Lettie Plus skips the wait.
 - **No profile photos.** People see a pixel character instead of a face, so your first line does more of the introducing.
 - **You can answer a stranger's letter.** Discover hands you envelopes other people released; replying to one is the easiest first letter there is. See [7 first-letter examples for replying to a letter you picked up](/en/blog/first-letter-examples-discover).
 
@@ -1495,6 +1497,8 @@ For what to say in the letters after the first one, see [What to Write to a Pen 
 **Don't:** ask for personal contact details or photos early; push political or religious views; disappear without a word. A one-line "busy month, writing soon" is kinder than silence.
 
 **Start your first letter on [Lettie](/en/penpal-app). Free on iPhone and Android.**
+
+*First published in Korean on September 18, 2025; the English version followed on October 27, 2025. On December 19, 2026 we corrected the publication date and the turn-taking rule (one more letter after three days without a reply).*
     `
     },
     'penpal-culture-guide': {
