@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import Image from 'next/image';
+import { ArticleEnd, ArticleHeader } from '@/components/night/ArticleChrome';
 import { notFound } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
 import { SITE_URL, isLocale, OG_LOCALE } from '@/i18n/config';
 import { seoTitle } from '@/lib/seo';
 import { FAQ_LOCALES, LOCALIZED_FAQ_NOINDEX, faqAlternates, getFaq } from '@/data/localizedFaq';
@@ -95,26 +93,15 @@ export default async function LocaleFaqPage({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <div className="lt min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
-      <header className="container mx-auto px-4 py-6">
-        <nav className="flex items-center justify-between md:pr-40">
-          <Link href={`/${locale}`} className="flex items-center space-x-3">
-            <Image src="/lettie-icon.png" alt="Lettie" className="w-10 h-10 rounded-2xl" width={40} height={40} priority />
-            <span className="text-2xl font-bold text-gray-800">Lettie</span>
-          </Link>
-          <Link href={`/${locale}`} className="flex items-center gap-2 text-blue-500 hover:text-blue-600 font-semibold">
-            <ArrowLeft className="w-5 h-5" />
-            Lettie
-          </Link>
-        </nav>
-      </header>
-
-      <section className="container mx-auto px-4 py-12 max-w-3xl">
-        <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12">
-          <h1 className="text-4xl font-bold text-gray-800 mb-3">{faq.title}</h1>
+      {/* 2026-12-20 리디자인: 홈과 같은 밤하늘 머리, 내용은 편지지 한 장 */}
+        <ArticleHeader lang={locale} />
+      <section className="lt-wrap max-w-[860px] pt-4">
+        <div className="lt-sheet p-6 sm:p-8 md:p-12">
+          <h1 className="text-[2rem] sm:text-4xl font-extrabold tracking-[-0.025em] text-gray-800 mb-3 text-balance">{faq.title}</h1>
           <p className="text-xl text-gray-600 mb-10">{faq.subtitle}</p>
 
           <div className="space-y-6">
@@ -131,7 +118,7 @@ export default async function LocaleFaqPage({
               href="https://apps.apple.com/app/id6746454876"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-gray-900 px-6 py-3 font-semibold text-white hover:bg-gray-800"
+              className="lt-btn lt-btn-seal"
             >
               App Store
             </a>
@@ -139,13 +126,14 @@ export default async function LocaleFaqPage({
               href="https://play.google.com/store/apps/details?id=com.dearglobe.dearglobe"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-gray-900 px-6 py-3 font-semibold text-white hover:bg-gray-800"
+              className="lt-btn border border-paperInk/30 text-paperInk hover:bg-paperDeep"
             >
               Google Play
             </a>
           </div>
         </div>
       </section>
-    </div>
+        <ArticleEnd lang={locale} />
+      </div>
   );
 }

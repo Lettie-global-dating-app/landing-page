@@ -10,6 +10,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import styles from './wish.module.css';
+import { Greetings, Postmark } from '@/components/night/parts';
 import { appStoreLink, playLink, type Channel } from '@/lib/storeLinks';
 import { RTL_LANGS, characterSrc, countryName, fill } from '@/lib/letterShare';
 import { type PublicTree, type PublicWish, type WishTranslation, TREE_URL, WISH_SHARE_BASE, flagOf } from '@/lib/wishShare';
@@ -324,6 +325,8 @@ export default function WishTreeExperience({ tree, sharedToken, missing, viewerL
             </article>
           ) : (
             <article className={styles.card}>
+              {/* 사이트 공통 장식 — 소인(2026-12-20 리디자인) */}
+              <Postmark top="LETTIE" mid="★" bottom="2026" className={`lt-postmark-xs lt-postmark-ink ${styles.mark}`} />
               <div className={styles.ornRow} aria-hidden>
                 {[0, 1, 2, 4, 6, 10, 11].map((shape, i) => (
                   <OrnamentIcon key={shape} shape={shape} color={(i * 3) % 8} size={34} />
@@ -365,6 +368,7 @@ export default function WishTreeExperience({ tree, sharedToken, missing, viewerL
           <span>{s.tagline}</span>
         </footer>
       </div>
+      <Greetings className={styles.greet} />
       {toast && (
         <div className={styles.toast} role="status">
           {toast}
@@ -470,6 +474,7 @@ function WishCard({
           <CloseIcon />
         </button>
       </div>
+      <Postmark top="LETTIE" mid="★" bottom={(w.countryCode || 'XMAS').toUpperCase()} className={`lt-postmark-xs lt-postmark-ink ${styles.mark}`} />
       <div className={styles.kindRow}>
         <OrnamentIcon shape={w.ornament} color={w.ornamentColor} worry={worry} size={30} />
         <span className={`${styles.kind} ${worry ? styles.kindWorry : ''}`}>{worry ? s.worry : s.wish}</span>

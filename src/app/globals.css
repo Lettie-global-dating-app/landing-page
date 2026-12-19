@@ -154,7 +154,8 @@
   background: var(--paper);
   color: var(--paper-ink);
   border-radius: 1rem;
-  box-shadow: 0 6px 0 0 var(--paper-deep), 0 24px 60px -30px rgba(0, 0, 0, 0.6);
+  /* 2026-12-20: 밑의 딱딱한 띠(0 6px 0) 를 뺐다 — 카드·버튼 밑 띠는 쓰지 않는다 */
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.6);
 }
 
 body {
@@ -383,3 +384,114 @@ body {
   border-top: 1px solid var(--border);
   margin: 2rem 0;
 }
+
+
+/* ══ 2026-12-20 리디자인 「밤하늘 지구본」 — 홈·가이드·글·소원 페이지가 같은 체계를 쓴다 ══
+   색: 앱 tokens.dart 그대로. 글자: Pretendard(본문) + Galmuri11(숫자·코드·라벨, 라틴만 subset).
+   장식은 소인(.lt-postmark)과 인사말 띠(.lt-greet) 두 가지만 되풀이한다. 버튼은 평평하게, 누르면 색만. */
+@font-face { font-family: 'Galmuri11L'; src: url('/fonts/galmuri11.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Galmuri11L'; src: url('/fonts/galmuri11-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root {
+  --sky3: #223A6B;
+  --ink: #F1EADB;
+  --seal: #D9473A;
+  --seal-btn: #C63D31;   /* 흰 글자 대비 4.5:1 이상 */
+  --seal-btn-press: #A9332A;
+  --window: #FFC857;
+  --paper-shadow: #B99E6E;
+  --paper-ink3: #76695A;
+  --lt-sans: 'Pretendard Variable', Pretendard, var(--font-geist-sans), -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --lt-pix: 'Galmuri11L', var(--lt-sans);
+}
+@theme inline {
+  --color-sky3: var(--sky3);
+  --color-ink: var(--ink);
+  --color-seal: var(--seal);
+  --color-window: var(--window);
+  --color-paperShadow: var(--paper-shadow);
+  --color-paperInk3: var(--paper-ink3);
+}
+@layer components {
+.lt { font-family: var(--lt-sans); background: var(--sky0); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.lt:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+.lt-pix { font-family: var(--lt-pix); letter-spacing: 0; }
+.lt-px { image-rendering: pixelated; }
+.lt-wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: max(5vw, 20px); }
+.lt-label { font-family: var(--lt-pix); font-size: 14px; line-height: 1.4; color: var(--star); letter-spacing: .02em; }
+.lt-section { padding-block: 96px; }
+@media (max-width: 767px) { .lt-section { padding-block: 64px; } }
+.lt-card { border-radius: 20px; background: var(--sky2); border: 1px solid var(--line); }
+.lt-paper { border-radius: 20px; background: var(--paper); color: var(--paper-ink); }
+.lt-sheet { border-radius: 24px; background: #FBF7EE; color: var(--paper-ink); box-shadow: 0 40px 80px -40px rgba(0,0,0,.7); }
+/* 편지지 안에서는 옛 글들이 쓰던 회색·파랑·보라·초록 유틸리티를 편지지 팔레트 몇 색으로 모은다 —
+   글마다 다른 색 상자가 섞여 보이던 것을 한 디자인으로 (인주 빨강·밤 남색·초록·모래, 옅은 바탕은 한 색) */
+.lt-sheet {
+  --primary: #B23A2F; --primary-dark: #8E2B23; --primary-light: #F1E7D2; --primary-foreground: #fff;
+  --secondary: #223A6B; --accent: #2E4A84; --muted: #F1E7D2; --muted-foreground: #5C5140; --border: #E2D4B4;
+  --color-gray-50: #F3EBD9; --color-gray-100: #EADFC6; --color-gray-200: #E2D4B4; --color-gray-300: #CDBB95;
+  --color-gray-500: #76695A; --color-gray-600: #5C5140; --color-gray-700: #3E3526; --color-gray-800: #2B2418; --color-gray-900: #2B2418;
+  --color-blue-50: #F1E7D2; --color-blue-100: #EADFC6; --color-blue-400: #2E4A84; --color-blue-500: #B23A2F; --color-blue-600: #A9332A; --color-blue-700: #8E2B23;
+  --color-indigo-50: #F1E7D2; --color-indigo-500: #2E4A84; --color-indigo-600: #223A6B; --color-indigo-700: #223A6B;
+  --color-purple-50: #F1E7D2; --color-purple-400: #2E4A84; --color-purple-500: #223A6B; --color-purple-600: #223A6B; --color-purple-700: #223A6B;
+  --color-pink-500: #223A6B; --color-sky-400: #2E4A84; --color-sky-500: #2E4A84; --color-sky-600: #223A6B; --color-teal-500: #223A6B;
+  --color-green-50: #F1E7D2; --color-green-500: #3F7A4A; --color-green-700: #2F5F38; --color-emerald-400: #2E4A84; --color-emerald-500: #3F7A4A; --color-emerald-600: #223A6B;
+  --color-red-50: #F1E7D2; --color-red-500: #B23A2F; --color-red-700: #8E2B23; --color-rose-400: #2E4A84; --color-rose-500: #B23A2F; --color-rose-600: #223A6B;
+  --color-yellow-50: #F1E7D2; --color-yellow-300: #E0B14A; --color-yellow-500: #A8731F; --color-yellow-700: #7A5316;
+  --color-amber-400: #2E4A84; --color-amber-500: #A8731F; --color-amber-600: #223A6B; --color-orange-50: #F1E7D2; --color-orange-500: #A8731F;
+}
+.lt-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding-inline: 20px; border-radius: 12px; font-weight: 700; font-size: 15px; transition: background-color .15s ease-out, color .15s ease-out; }
+.lt-btn-seal { background: var(--seal-btn); color: #fff; }
+.lt-btn-seal:hover, .lt-btn-seal:active { background: var(--seal-btn-press); }
+.lt-btn-paper { background: var(--paper); color: var(--sky1); }
+.lt-btn-paper:hover, .lt-btn-paper:active { background: #fff; }
+.lt-btn-ghost { color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line); }
+.lt-btn-ghost:hover, .lt-btn-ghost:active { background: var(--sky2); }
+.lt-store { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding-inline: 20px 22px; border-radius: 12px; font-weight: 700; font-size: 16px; transition: background-color .15s ease-out; }
+.lt-store svg { width: 22px; height: 22px; fill: currentColor; }
+.lt-store-paper { background: var(--paper); color: var(--sky1); }
+.lt-store-paper:hover, .lt-store-paper:active { background: #fff; }
+.lt-store-ghost { color: var(--paper); box-shadow: inset 0 0 0 2px var(--ink2); }
+.lt-store-ghost:hover, .lt-store-ghost:active { background: var(--sky3); }
+.lt-store-ink { background: var(--sky1); color: var(--paper); }
+.lt-store-ink:hover, .lt-store-ink:active { background: var(--sky3); }
+.lt-store-ink-ghost { color: var(--sky1); box-shadow: inset 0 0 0 2px var(--sky1); }
+.lt-store-ink-ghost:hover, .lt-store-ink-ghost:active { background: var(--paper-deep); }
+.lt-phone { border-radius: 34px; padding: 8px; background: #0B1328; box-shadow: 0 0 0 1.5px #3B5794, 0 30px 70px -30px rgba(0,0,0,.8); }
+.lt-phone img { border-radius: 27px; width: 100%; height: auto; }
+
+/* 소인: 이중 테 동그라미 + 옆으로 물결 소인선 */
+.lt-postmark { display: inline-flex; align-items: center; color: rgba(245, 236, 216, .82); font-family: var(--lt-pix); pointer-events: none; }
+.lt-postmark-ring { width: 108px; height: 108px; border-radius: 50%; border: 3px solid currentColor; outline: 1.5px solid currentColor; outline-offset: -11px; display: grid; place-items: center; align-content: center; gap: 1px; text-align: center; font-size: 12px; line-height: 1.25; letter-spacing: .06em; transform: rotate(-12deg); }
+.lt-postmark-ring b { font-size: 18px; font-weight: 700; line-height: 1; }
+.lt-postmark-waves { display: block; width: 92px; height: 32px; margin-inline-start: -8px; transform: rotate(-12deg); }
+.lt-postmark-waves svg { width: 100%; height: 100%; overflow: visible; }
+.lt-postmark-ink { color: rgba(201, 61, 49, .85); }
+.lt-postmark-sm .lt-postmark-ring { width: 84px; height: 84px; font-size: 10px; outline-offset: -9px; }
+.lt-postmark-sm .lt-postmark-ring b { font-size: 15px; }
+.lt-postmark-sm .lt-postmark-waves { width: 64px; height: 26px; }
+.lt-postmark-xs .lt-postmark-ring { width: 64px; height: 64px; font-size: 8.5px; border-width: 2px; outline-width: 1px; outline-offset: -7px; }
+.lt-postmark-xs .lt-postmark-ring b { font-size: 12px; }
+.lt-postmark-xs .lt-postmark-waves { display: none; }
+
+/* 인사말 띠 */
+.lt-greet { overflow: hidden; background: var(--sky1); border-block: 1px solid var(--line); padding-block: 14px; }
+.lt-greet-track { display: flex; width: max-content; animation: lt-greet 60s linear infinite; }
+.lt-greet-item { display: inline-flex; align-items: center; gap: 28px; padding-inline-end: 28px; font-family: var(--lt-pix); font-size: 19px; color: var(--star); white-space: nowrap; }
+}
+@keyframes lt-greet { to { transform: translateX(-50%); } }
+
+@layer components {
+/* 지구본 핀 */
+.lt-pin { position: absolute; z-index: 2; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: 4px; transition: opacity .3s; pointer-events: none; }
+.lt-pin b { font-family: var(--lt-pix); font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--paper); color: var(--paper-ink); white-space: nowrap; }
+}
+@keyframes lt-bob { 50% { translate: 0 -6px; } }
+.lt-bob { animation: lt-bob 4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-greet-track, .lt-bob { animation: none; }
+  .lt *, .lt *::before, .lt *::after { transition: none !important; }
+}
+
+/* 편지지 안 옛 글의 색 그라데이션 상자(예시·대표 그림 자리)는 밤 남색 하나로 — 레이어 밖이라 유틸리티보다 우선 */
+.lt-sheet [class*="bg-gradient-to-"] { background-image: linear-gradient(135deg, #223A6B, #172B52); }

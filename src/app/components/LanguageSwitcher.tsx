@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { LOCALES, LOCALE_NAMES, ROOT_LOCALE } from "@/i18n/config";
 import { basePath, langCookie, pickTarget } from "@/i18n/negotiate";
 
@@ -15,6 +16,8 @@ export default function LanguageSwitcher() {
   // 이 페이지가 <head> 에 내보낸 hreflang 대체 링크 — 어느 언어로 같은 글이 있는지의 정답이다(데이터에서 생성).
   // 슬러그가 언어마다 다른 글(/ja/blog/find-a-pen-pal ↔ /en/blog/how-to-find-a-pen-pal)도 이걸로 맞게 간다.
   const [alts, setAlts] = useState<Record<string, string>>({});
+  // 2026-12-20 리디자인: 밤하늘 머리(ArticleHeader)가 있는 페이지는 그 안 자리(#lt-lang-slot)에 밤 색으로 그린다
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     setPath(window.location.pathname);
@@ -25,6 +28,7 @@ export default function LanguageSwitcher() {
       if (lang && href && lang !== "x-default") found[lang] = new URL(href, window.location.origin).pathname;
     });
     setAlts(found);
+    setSlot(document.getElementById("lt-lang-slot"));
   }, []);
 
   // 서버 렌더링 시에는 아무것도 표시하지 않음
@@ -43,8 +47,12 @@ export default function LanguageSwitcher() {
     alts[l] ??
     ((l === ROOT_LOCALE || l === "en") && base.startsWith("/blog/") ? (l === "en" ? "/en/blog" : "/blog") : pickTarget(base, l, ROOT_LOCALE));
 
-  return (
-    <div style={{ position: "fixed", top: 24, insetInlineEnd: 24, zIndex: 50 }}>
+  const c = slot
+    ? { bg: "#172B52", border: "#2C4478", text: "#F1EADB", accent: "#FFC857", shadow: "none", menuShadow: "0 24px 48px -16px rgba(0,0,0,0.6)" }
+    : { bg: "#FBF7EE", border: "#E7D9B9", text: "#2B2418", accent: "#F97159", shadow: "0 2px 8px rgba(43,36,24,0.12)", menuShadow: "0 12px 32px rgba(43,36,24,0.18)" };
+
+  const menu = (
+    <div style={slot ? { position: "relative", zIndex: 50 } : { position: "fixed", top: 24, insetInlineEnd: 24, zIndex: 50 }}>
       {/* 논리 속성 — 오른쪽에서 왼쪽 언어에선 왼쪽 위로 간다(오른쪽에 붙으면 제목·경로와 겹쳤다) */}
       <details style={{ position: "relative" }}>
         <summary
@@ -52,14 +60,16 @@ export default function LanguageSwitcher() {
           style={{
             listStyle: "none",
             cursor: "pointer",
-            background: "#FBF7EE",
+            background: c.bg,
             borderRadius: 9999,
-            boxShadow: "0 2px 8px rgba(43,36,24,0.12)",
-            border: "1px solid #E7D9B9",
+            boxShadow: c.shadow,
+            border: `1px solid ${c.border}`,
             padding: "6px 14px",
+            minHeight: slot ? 40 : undefined,
+            whiteSpace: "nowrap",
             fontWeight: 600,
             fontSize: 14,
-            color: "#F97159",
+            color: slot ? c.text : c.accent,
             display: "flex",
             alignItems: "center",
             gap: 6,
@@ -79,10 +89,10 @@ export default function LanguageSwitcher() {
             width: 200,
             maxHeight: 360,
             overflowY: "auto",
-            background: "#FBF7EE",
-            border: "1px solid #E7D9B9",
+            background: c.bg,
+            border: `1px solid ${c.border}`,
             borderRadius: 16,
-            boxShadow: "0 12px 32px rgba(43,36,24,0.18)",
+            boxShadow: c.menuShadow,
             padding: 6,
             listStyle: "none",
           }}
@@ -102,7 +112,7 @@ export default function LanguageSwitcher() {
                   borderRadius: 10,
                   fontSize: 14,
                   fontWeight: l === current ? 700 : 500,
-                  color: l === current ? "#F97159" : "#2B2418",
+                  color: l === current ? c.accent : c.text,
                   textDecoration: "none",
                 }}
               >
@@ -114,4 +124,5 @@ export default function LanguageSwitcher() {
       </details>
     </div>
   );
+  return slot ? createPortal(menu, slot) : menu;
 }

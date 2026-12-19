@@ -9,9 +9,9 @@ import { getArticle } from '@/data/articles/lookup';
 import { listLocalizedPosts } from '@/data/localizedPosts';
 import { FAQ_LOCALES } from '@/data/localizedFaq';
 import type { Locale } from '@/i18n/config';
+import { ArticleEnd, ArticleHeader, ArticleTitle } from '@/components/night/ArticleChrome';
+import { StoreButtons } from '@/components/night/parts';
 
-const APP_STORE = 'https://apps.apple.com/app/id6746454876';
-const PLAY = 'https://play.google.com/store/apps/details?id=com.dearglobe.dearglobe';
 
 /**
  * 한국어·영어 밖 언어로 쓴 글(펜팔 앱·추천·Slowly 대안·가이드 두 편)의 공용 셸.
@@ -66,36 +66,40 @@ export default function LocalizedArticle({ locale, slug, article }: { locale: st
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="lt min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <div className="container mx-auto px-4 py-12 max-w-3xl">
-        <nav aria-label="breadcrumb" className="mb-10 text-sm text-muted-foreground">
-          <Link href={`/${locale}`} className="inline-flex items-center gap-2 hover:text-primary transition-colors">
-            <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
-            Lettie
-          </Link>
-          {section && <span className="ms-2">/ {section}</span>}
-        </nav>
-
-        <article>
-          <h1 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-3 text-balance">{article.title}</h1>
-          <p className="text-lg text-muted-foreground mb-8">{article.subtitle}</p>
+      {/* 2026-12-20 리디자인: 홈과 같은 밤하늘 머리 + 제목 띠, 본문은 편지지 */}
+      <ArticleHeader lang={locale} />
+      <ArticleTitle
+        title={article.title}
+        subtitle={article.subtitle}
+        eyebrow={
+          <nav aria-label="breadcrumb" className="font-[family-name:var(--lt-sans)] text-sm text-ink3">
+            <Link href={`/${locale}`} className="inline-flex items-center gap-2 hover:text-paper transition-colors">
+              <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
+              Lettie
+            </Link>
+            {section && <span className="ms-2">/ {section}</span>}
+          </nav>
+        }
+      />
+      <div className="lt-wrap max-w-[960px] -mt-16 relative">
+        <article className="lt-sheet p-6 sm:p-8 md:p-12">
           {/* 직답 문단에 **굵게** 를 쓴 글이 있다 — 기호가 그대로 보이지 않게 그린다 */}
-          <p className="text-lg leading-relaxed text-foreground rounded-2xl border border-border bg-muted/30 p-5 mb-6" dangerouslySetInnerHTML={{ __html: inline(article.answer) }} />
-          <div className="flex flex-wrap gap-3 mb-10">
-            <a href={APP_STORE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full bg-primary text-primary-foreground px-5 py-2.5 font-semibold hover:opacity-90">App Store</a>
-            <a href={PLAY} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full border border-border px-5 py-2.5 font-semibold text-foreground hover:border-primary">Google Play</a>
+          <p className="text-lg leading-relaxed text-paperInk rounded-2xl border-s-4 border-[var(--seal)] bg-paperDeep/60 p-5 mb-6" dangerouslySetInnerHTML={{ __html: inline(article.answer) }} />
+          <div className="mb-10">
+            <StoreButtons tone="paper" />
           </div>
 
           {renderMiniMarkdown(article.body)}
 
           <section className="mt-14">
-            <h2 className="text-2xl font-bold text-foreground mb-6">{t.faqTitle}</h2>
-            <dl className="space-y-6">
+            <h2 className="text-2xl font-bold text-paperInk mb-6">{t.faqTitle}</h2>
+            <dl className="space-y-4">
               {article.faqs.map((f) => (
-                <div key={f.q}>
-                  <dt className="font-semibold text-foreground mb-2">{f.q}</dt>
-                  <dd className="text-muted-foreground leading-relaxed">{f.a}</dd>
+                <div key={f.q} className="rounded-2xl bg-paperDeep/50 p-5">
+                  <dt className="font-semibold text-paperInk mb-2">{f.q}</dt>
+                  <dd className="text-paperInk2 leading-relaxed">{f.a}</dd>
                 </div>
               ))}
             </dl>
@@ -103,11 +107,11 @@ export default function LocalizedArticle({ locale, slug, article }: { locale: st
 
           {more.length > 0 && (
             <nav aria-labelledby="read-more" className="mt-14">
-              <h2 id="read-more" className="text-2xl font-bold text-foreground mb-5">{t.blogTitle}</h2>
+              <h2 id="read-more" className="text-2xl font-bold text-paperInk mb-5">{t.blogTitle}</h2>
               <ul className="grid sm:grid-cols-2 gap-3">
                 {more.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="block rounded-xl border border-border px-4 py-3 text-foreground hover:border-primary hover:text-primary transition-colors">
+                    <Link href={l.href} className="block rounded-xl bg-paperDeep/60 px-4 py-3 text-paperInk hover:bg-paperDeep transition-colors">
                       {l.title}
                     </Link>
                   </li>
@@ -116,14 +120,15 @@ export default function LocalizedArticle({ locale, slug, article }: { locale: st
             </nav>
           )}
 
-          <div className="mt-14 pt-8 border-t border-border flex flex-wrap items-center gap-4 justify-between">
-            <time dateTime={ARTICLE_DATE} className="text-sm text-muted-foreground">{ARTICLE_DATE}</time>
-            <Link href={`/${locale}`} className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3 font-semibold hover:opacity-90">
+          <div className="mt-14 pt-8 border-t border-paperDeep flex flex-wrap items-center gap-4 justify-between">
+            <time dateTime={ARTICLE_DATE} className="text-sm text-paperInk3">{ARTICLE_DATE}</time>
+            <Link href={`/${locale}`} className="lt-btn lt-btn-seal">
               {t.nav.download}
             </Link>
           </div>
         </article>
       </div>
+      <ArticleEnd lang={locale} />
     </div>
   );
 }
