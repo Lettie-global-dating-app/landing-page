@@ -17,7 +17,10 @@ export async function generateMetadata({ searchParams }: Params): Promise<Metada
   const lang = wishUiLang(raw && /^[a-zA-Z_]{2,6}$/.test(raw) ? raw : 'en');
   const s = wishStrings(lang);
   const title = s.ogTitleTree;
-  const description = s.ogDescTree;
+  // 권유 문구 없이 (12/19 대표): 소원이 걸려 있으면 「지금 N개국에서 소원 M개」만
+  const tree = await fetchPublicTree();
+  const nf = new Intl.NumberFormat(lang === 'fil' ? 'en' : lang.replace('_', '-'));
+  const description = tree && tree.count > 0 ? s.counter.replace('%countries', nf.format(tree.countries)).replace('%count', nf.format(tree.count)) : undefined;
   const image = { url: `/open/tree/og?l=${lang}`, width: 1200, height: 630, alt: title };
   return {
     title: { absolute: title },
@@ -31,7 +34,7 @@ export async function generateMetadata({ searchParams }: Params): Promise<Metada
 }
 
 export default async function WishTreePage({ searchParams }: Params) {
-  const tree = await fetchPublicTree(80);
+  const tree = await fetchPublicTree();
   const v = await viewerOf(searchParams, null);
   return (
     <WishTreeExperience

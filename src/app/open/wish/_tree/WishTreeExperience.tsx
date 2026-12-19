@@ -14,7 +14,7 @@ import { appStoreLink, playLink, type Channel } from '@/lib/storeLinks';
 import { RTL_LANGS, characterSrc, countryName, fill } from '@/lib/letterShare';
 import { type PublicTree, type PublicWish, type WishTranslation, TREE_URL, WISH_SHARE_BASE, flagOf } from '@/lib/wishShare';
 import type { WishStrings } from '@/lib/wishShareStrings';
-import { CanvasPen, frontYaw, hitTest, paintOrnament, paintSky, paintSnow, paintWishTree, type TreeHit } from '@/lib/wishTree/render';
+import { CanvasPen, frontYaw, hitTest, paintOrnament, paintScene, type TreeHit } from '@/lib/wishTree/render';
 
 type Platform = 'ios' | 'android' | 'other';
 type Props = {
@@ -52,25 +52,31 @@ export default function WishTreeExperience({ tree, sharedToken, missing, viewerL
   const sceneRef = useRef<HTMLCanvasElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  /** 공유한 소원 — 트리에서 잘 보이는 고정 자리에 건다 */
+  const featured = sharedToken && !missing ? sharedToken : null;
   const st = useRef({
-    yaw: sharedToken && !missing ? frontYaw(sharedToken) : 0.6,
+    yaw: featured ? frontYaw(featured, tree.wishes, featured) : 0.6,
     v: 0,
     time: 0,
     target: null as number | null,
     drag: null as null | { id: number; x0: number; y0: number; yaw0: number; moved: boolean; lastX: number; lastT: number; vx: number },
     hits: [] as TreeHit[],
     open: openToken,
+    still: false,
   });
   st.current.open = openToken;
   const wishesRef = useRef(tree.wishes);
   wishesRef.current = tree.wishes;
+  /** 움직임 줄이기 켠 사람: 계속 돌리지 않고 바뀔 때만 한 장 그린다 */
+  const redrawRef = useRef<() => void>(() => {});
 
-  // ── 그리기: 하늘 별 → 트리(트리 칸 자리) → 눈 ──
+  // ── 그리기: 하늘·마을(화면 전체) → 트리(트리 칸 자리) → 눈 ──
   useEffect(() => {
     const cv = sceneRef.current!;
     const g = cv.getContext('2d')!;
     const pen = new CanvasPen(g);
     const still = reduceMotion();
+    st.current.still = still;
     let w = 0,
       h = 0,
       dpr = 1,
@@ -83,57 +89,92 @@ export default function WishTreeExperience({ tree, sharedToken, missing, viewerL
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
     };
+    const draw = () => {
+      const S = st.current;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, w, h);
+      const r = boxRef.current?.getBoundingClientRect();
+      const box = r ? { x: r.left, y: r.top, w: r.width, h: r.height } : { x: 0, y: 0, w, h: h * 0.5 };
+      S.hits = paintScene(pen, w, h, {
+        yaw: S.yaw,
+        time: S.time,
+        wishes: wishesRef.current,
+        openToken: S.open,
+        featuredToken: featured,
+        box,
+        baseY: 0.86,
+        heightFactor: 0.74,
+        tree: !!r && r.bottom > -40 && r.top < h + 40,
+      });
+    };
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       const S = st.current;
-      if (!still) S.time += dt;
+      S.time += dt;
       if (!S.drag) {
         if (S.target != null) {
           // 고른 장식을 정면으로 (가까운 쪽으로 돌아서)
           const d = ((((S.target - S.yaw) % TAU) + TAU * 1.5) % TAU) - Math.PI;
           S.yaw += d * Math.min(1, dt * 5);
           if (Math.abs(d) < 0.01) S.target = null;
-        } else if (!still) {
+        } else {
           // 소원이 열려 있으면 멈춰서 기다린다(열린 장식이 뒤로 돌아가지 않게), 아니면 천천히 돈다
           S.yaw += ((S.open ? 0 : 0.22) + S.v) * dt;
           S.v *= Math.pow(0.08, dt);
         }
       }
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.clearRect(0, 0, w, h);
-      paintSky(pen, w, h, S.time);
-      const box = boxRef.current?.getBoundingClientRect();
-      if (box && box.bottom > 0 && box.top < h) {
-        g.save();
-        g.translate(box.left, box.top);
-        S.hits = paintWishTree(pen, box.width, box.height, {
-          yaw: S.yaw,
-          time: S.time,
-          wishes: wishesRef.current,
-          openToken: S.open,
-          baseY: 0.86,
-          heightFactor: 0.74,
-        });
-        g.restore();
-      }
-      paintSnow(pen, w, h, S.time);
+      draw();
       raf = requestAnimationFrame(frame);
     };
+    let pending = 0;
+    const redraw = () => {
+      if (pending) return;
+      pending = requestAnimationFrame(() => {
+        pending = 0;
+        const S = st.current;
+        if (S.target != null) {
+          S.yaw = S.target;
+          S.target = null;
+        }
+        draw();
+      });
+    };
+    redrawRef.current = still ? redraw : () => {};
     resize();
-    window.addEventListener('resize', resize);
-    raf = requestAnimationFrame(frame);
+    const onResize = () => {
+      resize();
+      if (still) redraw();
+    };
+    window.addEventListener('resize', onResize);
+    if (still) {
+      // 한 장만: 시간은 멈춘 한 순간(편지가 날아오는 중)
+      st.current.time = 3.2;
+      window.addEventListener('scroll', redraw, { passive: true });
+      redraw();
+    } else raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
+      cancelAnimationFrame(pending);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', redraw);
     };
-  }, []);
+  }, [featured]);
 
-  const pick = useCallback((token: string, turn: boolean) => {
-    setOpenToken(token);
-    setGone(false);
-    if (turn) st.current.target = frontYaw(token);
-  }, []);
+  // 움직임 줄이기: 열린 소원이 바뀌면 다시 한 장
+  useEffect(() => {
+    redrawRef.current();
+  }, [openToken]);
+
+  const pick = useCallback(
+    (token: string, turn: boolean) => {
+      setOpenToken(token);
+      setGone(false);
+      if (turn) st.current.target = frontYaw(token, wishesRef.current, featured);
+      redrawRef.current();
+    },
+    [featured],
+  );
 
   // ── 끌어서 돌리기 · 눌러서 열기 ──
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -151,6 +192,7 @@ export default function WishTreeExperience({ tree, sharedToken, missing, viewerL
     }
     if (d.moved) {
       st.current.yaw = d.yaw0 - dx / 90;
+      redrawRef.current();
       const now = performance.now();
       const dtm = Math.max(1, now - d.lastT);
       d.vx = ((e.clientX - d.lastX) / dtm) * 1000;
@@ -163,11 +205,10 @@ export default function WishTreeExperience({ tree, sharedToken, missing, viewerL
     if (!d || d.id !== e.pointerId) return;
     st.current.drag = null;
     if (d.moved) {
-      st.current.v = Math.max(-6, Math.min(6, -d.vx / 90));
+      if (!st.current.still) st.current.v = Math.max(-6, Math.min(6, -d.vx / 90));
       return;
     }
-    const r = e.currentTarget.getBoundingClientRect();
-    const t = hitTest(st.current.hits, e.clientX - r.left, e.clientY - r.top);
+    const t = hitTest(st.current.hits, e.clientX, e.clientY);
     if (t) {
       pick(t, false);
       // 작은 화면: 열린 종이가 보이게

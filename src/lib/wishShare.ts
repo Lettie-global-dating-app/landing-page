@@ -54,7 +54,15 @@ function clean(w: PublicWish): PublicWish | null {
     countryCode: typeof w.countryCode === 'string' && /^[A-Za-z]{2}$/.test(w.countryCode) ? w.countryCode.toUpperCase() : '',
     nickname: typeof w.nickname === 'string' ? clampText(w.nickname, 24) : '',
     avatarBg: typeof w.avatarBg === 'string' && /^#?[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/.test(w.avatarBg) ? w.avatarBg : null,
+    createdAt: utcIso(w.createdAt) ?? '',
   };
+}
+
+/** 서버 시각은 UTC. 「…Z」가 붙어 와도, 안 붙어 와도(옛 서버) UTC 로 읽히게 끝에 Z 를 붙인다. */
+export function utcIso(v: unknown): string | null {
+  if (typeof v !== 'string' || !v.trim()) return null;
+  const t = v.trim();
+  return /([zZ]|[+-]\d{2}:?\d{2})$/.test(t) ? t : `${t}Z`;
 }
 
 /** 글자 수(서로게이트 쌍을 쪼개지 않게)로 자른다 */
@@ -63,15 +71,18 @@ export function clampText(s: string, n: number): string {
   return cs.length > n ? cs.slice(0, n).join('').trimEnd() + '…' : cs.join('');
 }
 
-/** 트리 (최근·무작위 섞인 [limit]개). 서버가 아직 모르면(배포 전) 개발·검토 때만 견본. */
-export async function fetchPublicTree(limit = 80): Promise<PublicTree | null> {
+/** 트리를 가져오는 수 — 화면·미리보기 그림이 같은 주소를 써서 캐시가 갈리지 않게 하나로 (그림은 잘라 쓴다) */
+export const TREE_LIMIT = 80;
+
+/** 트리 (최근·무작위 섞인 [TREE_LIMIT]개). 서버가 아직 모르면(배포 전) 개발·검토 때만 견본. */
+export async function fetchPublicTree(): Promise<PublicTree | null> {
   try {
-    const res = await fetch(`${API_BASE}/api/v2/public/wishes/tree?limit=${limit}`, { next: { revalidate: 60 } });
+    const res = await fetch(`${API_BASE}/api/v2/public/wishes/tree?limit=${TREE_LIMIT}`, { next: { revalidate: 60 } });
     if (res.ok) {
       const j = (await res.json()) as PublicTree;
       return {
         enabled: !!j.enabled,
-        until: j.until ?? null,
+        until: utcIso(j.until),
         count: Number(j.count) || 0,
         countries: Number(j.countries) || 0,
         wishes: (j.wishes ?? []).map(clean).filter((w): w is PublicWish => !!w),

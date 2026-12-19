@@ -11,6 +11,8 @@ export interface Pen {
   poly(pts: number[], color: string): void;
   /** 가운데서 퍼지는 빛 (color·alpha → 투명) */
   glow(cx: number, cy: number, r: number, color: string, alpha: number): void;
+  /** 위→아래 색 띠 (하늘). stops = [[0..1, '#RRGGBB'], …] */
+  vgrad(x: number, y: number, w: number, h: number, stops: [number, string][]): void;
 }
 
 export class CanvasPen implements Pen {
@@ -59,6 +61,13 @@ export class CanvasPen implements Pen {
     g.arc(cx, cy, r, 0, Math.PI * 2);
     g.fill();
   }
+  vgrad(x: number, y: number, w: number, h: number, stops: [number, string][]) {
+    const g = this.g;
+    const gr = g.createLinearGradient(0, y, 0, y + h);
+    for (const [o, c] of stops) gr.addColorStop(Math.max(0, Math.min(1, o)), c);
+    g.fillStyle = gr;
+    g.fillRect(x, y, w, h);
+  }
 }
 
 const n1 = (v: number) => Math.round(v * 10) / 10;
@@ -92,6 +101,11 @@ export class SvgPen implements Pen {
     const id = `gl${this.gid++}`;
     this.defs.push(`<radialGradient id="${id}"><stop offset="0" stop-color="${color}" stop-opacity="${alpha.toFixed(2)}"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`);
     this.parts.push(`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(r)}" fill="url(#${id})"/>`);
+  }
+  vgrad(x: number, y: number, w: number, h: number, stops: [number, string][]) {
+    const id = `lg${this.gid++}`;
+    this.defs.push(`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops.map(([o, c]) => `<stop offset="${Math.max(0, Math.min(1, o)).toFixed(3)}" stop-color="${c}"/>`).join('')}</linearGradient>`);
+    this.parts.push(`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" fill="url(#${id})"/>`);
   }
   svg(w: number, h: number): string {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges">${this.defs.length ? `<defs>${this.defs.join('')}</defs>` : ''}${this.parts.join('')}</svg>`;

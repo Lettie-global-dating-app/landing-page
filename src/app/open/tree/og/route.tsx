@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { fetchPublicTree, withWish } from '@/lib/wishShare';
-import { treeOgImage } from '../../wish/_tree/og';
+import { TREE_OG_CACHE, treeOgImage } from '../../wish/_tree/og';
 
 /**
  * 트리 전체 미리보기 그림 (2026-12-19). /open/tree 의 og:image — ?l=<공유한 사람 언어>.
@@ -8,9 +8,9 @@ import { treeOgImage } from '../../wish/_tree/og';
  */
 export async function GET(req: NextRequest) {
   const l = req.nextUrl.searchParams.get('l');
-  const tree = await fetchPublicTree(60);
+  const tree = await fetchPublicTree();
   const res = await treeOgImage(l && /^[a-zA-Z_]{2,6}$/.test(l) ? l : null, withWish(tree, null));
-  res.headers.set('Cache-Control', 'public, max-age=600, s-maxage=600');
+  res.headers.set('Cache-Control', TREE_OG_CACHE);
   res.headers.set('X-Robots-Tag', 'noindex');
   return res;
 }

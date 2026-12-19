@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const place = countryName(w.countryCode, wishUiLang(w.lang)) ?? '';
   const name = w.nickname || (place ? fill(s.anonName, { place }) : 'Lettie');
   const title = `${fill(w.kind === 'WORRY' ? s.ogTitleWorry : s.ogTitleWish, { name })} · Lettie`;
-  const description = `“${clampText(w.content.replace(/\s+/g, ' '), 90)}” — ${s.ogLine}`;
+  const description = `“${clampText(w.content.replace(/\s+/g, ' '), 90)}”`; // 권유 문구 없이 소원 글만 (12/19 대표)
   return {
     ...base,
     title: { absolute: title },
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function SharedWishPage({ params, searchParams }: Params) {
   const { token } = await params;
-  const [shared, tree] = await Promise.all([fetchPublicWish(token), fetchPublicTree(80)]);
+  const [shared, tree] = await Promise.all([fetchPublicWish(token), fetchPublicTree()]);
   const v = await viewerOf(searchParams, shared?.wish.lang ?? null);
   return (
     <WishTreeExperience
