@@ -495,7 +495,8 @@
 /* ── 사이트 공통 장식 (2026-12-20 리디자인): 카드 끝에 떠 있는 소인, 맨 아래 인사말 띠 ── */
 .mark {
   float: inline-end;
-  margin: 2px -4px 2px 6px;
+  margin-block: 2px;
+  margin-inline: 8px 0;
 }
 .greet {
   position: relative;

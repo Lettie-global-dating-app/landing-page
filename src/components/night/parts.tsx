@@ -60,6 +60,22 @@ export function Postmark({ top, bottom, mid = '✈', className = '' }: { top: st
   )
 }
 
+/**
+ * 맨 아래 CTA 그림 — 우체통 위로 날아드는 봉투와 소인. 셋 다 이 상자 안에만 그린다(밖으로 튀어나오지 않게, 2026-12-20 정리).
+ * 윗줄: 봉투(시작 쪽)·소인+물결선(끝 쪽), 아랫줄: 우체통.
+ */
+export function MailboxArt({ className = '', small = false }: { className?: string; small?: boolean }) {
+  return (
+    <div data-box="mailbox" className={`flex flex-col ${small ? 'w-[230px] md:w-[250px]' : 'w-[250px] md:w-[290px]'} ${className}`} aria-hidden dir="ltr">
+      <div className="flex items-start justify-between gap-2 px-2 pt-2">
+        <Image src="/v2/px/envelope.webp" alt="" width={320} height={278} className="lt-px w-[72px] md:w-20 h-auto -rotate-12 mt-6" loading="lazy" />
+        <Postmark top="LETTIE" bottom="POST" className="lt-postmark-sm" />
+      </div>
+      <Image src="/v2/px/mailbox.webp" alt="" width={320} height={599} className={`lt-px ${small ? 'w-[150px] md:w-[170px]' : 'w-[170px] md:w-[200px]'} h-auto mx-auto -mt-8`} loading="lazy" />
+    </div>
+  )
+}
+
 const GREETINGS = ['Hello', '안녕하세요', 'Olá', 'こんにちは', 'Hola', 'Bonjour', 'Merhaba', 'Xin chào', 'Ciao', 'Hallo', 'Jambo', 'สวัสดี', 'Kumusta', 'Привет', '你好', 'नमस्ते', 'مرحبا', 'Cześć', 'Γεια σου', 'Selamat']
 
 /** 인사말 띠 — 여러 나라 인사가 천천히 흐른다(움직임 줄이기면 멈춤). 장식이라 읽기 도구엔 숨긴다 */

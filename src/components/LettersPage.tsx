@@ -103,41 +103,44 @@ export default function LettersPage({ lang, letters }: { lang: 'ko' | 'en'; lett
           <p className="max-w-3xl mx-auto text-center text-ink2">{c.empty}</p>
         ) : (
           <ol className="max-w-3xl mx-auto space-y-10">
-            {letters.map((l, i) => {
+            {letters.map((l) => {
               const place = placeOf(l.countryCode, lang)
               const who = place ? fill(s.anonName, { place }) : 'Lettie'
               const date = dateOf(l.publishedAt, lang)
               const tr = l.tr[lang]
               return (
                 <li key={l.token}>
-                  <article className="paper-card relative p-6 sm:p-8 md:p-10">
-                    {l.stamp && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={stampSrc(l.stamp)} alt="" width={60} height={75} loading="lazy" className="absolute top-6 right-6 w-[60px] h-auto [image-rendering:pixelated]" style={{ transform: `rotate(${i % 2 ? -4 : 4}deg)` }} />
-                    )}
-                    <div className="flex items-center gap-3 pr-20">
+                  <article data-box="letter" className="paper-card relative p-6 sm:p-8 md:p-10">
+                    {/* 2026-12-20 정리: 우표는 머리 줄 끝 같은 자리·같은 크기(카드 안쪽 여백 안), 홈 편지 카드와 같은 규칙 */}
+                    <div className="flex items-center gap-3">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={characterSrc(l.characterKey ?? 'lettie_f1', l.characterImageUrl)} alt="" width={48} height={48} loading="lazy" className="w-12 h-12 rounded-xl bg-sky2 [image-rendering:pixelated]" />
-                      <div>
+                      <img src={characterSrc(l.characterKey ?? 'lettie_f1', l.characterImageUrl)} alt="" width={48} height={48} loading="lazy" className="w-12 h-12 shrink-0 rounded-xl bg-sky2 [image-rendering:pixelated]" />
+                      <div className="flex-1 min-w-0">
                         <h2 className="font-bold text-paperInk text-lg leading-tight">{place ? c.from(place) : who}</h2>
                         <p className="text-sm text-paperInk2">{who}{date ? ` · ${date}` : ''}</p>
                       </div>
+                      <span className="grid place-items-center w-12 h-[60px] shrink-0">
+                        {l.stamp && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={stampSrc(l.stamp)} alt="" width={48} height={60} loading="lazy" className="max-w-full max-h-full object-contain [image-rendering:pixelated]" />
+                        )}
+                      </span>
                     </div>
 
                     <div lang={l.lang ?? undefined} className={l.lang === 'ko' || (!l.lang && lang === 'ko') ? '' : '[word-break:normal]'}>
-                      {l.prompt && <p className="mt-6 font-mono text-[12px] tracking-[0.12em] text-paperInk2">{l.prompt}</p>}
+                      {l.prompt && <p className="mt-6 text-[14px] leading-snug font-medium text-paperInk2">{l.prompt}</p>}
                       <p className="mt-5 text-paperInk text-[17px] leading-relaxed whitespace-pre-line break-words">{l.body}</p>
                     </div>
 
                     {l.imageUrl && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={l.imageUrl} alt={c.photo} loading="lazy" className="mt-6 w-full max-h-[560px] object-cover rounded-md" />
+                      <img src={l.imageUrl} alt={c.photo} loading="lazy" className="mt-6 block w-full max-h-[560px] object-cover object-[50%_20%] rounded-[12px]" />
                     )}
 
                     {tr && (
                       <div lang={lang} className="mt-7 border-t border-paperInk/15 pt-5">
-                        <p className="font-mono text-[11px] tracking-[0.15em] text-paperInk2 mb-3">{c.tr}</p>
-                        {tr.prompt && <p className="font-mono text-[12px] text-paperInk2 mb-2">{tr.prompt}</p>}
+                        <p className="text-[13px] font-semibold text-paperInk2 mb-3">{c.tr}</p>
+                        {tr.prompt && <p className="text-[14px] leading-snug font-medium text-paperInk2 mb-2">{tr.prompt}</p>}
                         <p className="text-paperInk/85 leading-relaxed whitespace-pre-line break-words">{tr.body}</p>
                       </div>
                     )}

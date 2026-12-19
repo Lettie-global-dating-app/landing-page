@@ -84,7 +84,7 @@ export default function LanguageSwitcher() {
         <ul
           style={{
             position: "absolute",
-            insetInlineEnd: 0,
+            ...(slot ? { insetInlineStart: 0 } : { insetInlineEnd: 0 }), // 머리 안에서는 시작 쪽에 맞춰 좁은 폰에서도 화면 안에
             marginTop: 8,
             width: 200,
             maxHeight: 360,
