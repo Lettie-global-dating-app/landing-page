@@ -10,15 +10,15 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { gscExport, readGscCsv } from './gsc-export.mjs';
+import { gscExport, readGscCsv, EXPORT_SITE } from './gsc-export.mjs';
 
-const SITE = 'https://lettie-dating.com';
+const SITE = `https://${EXPORT_SITE}`; // 내보내기 속성의 주소 (gsc-export.mjs)
 const STATE = join(homedir(), '.lettie-seo-daily');
 const ROOT = join(STATE, 'measure', 'gsc');
 const TOP_PAGES = 8; // 쪽별 검색어를 받을 28일 노출 상위 쪽 수
 const MAX_PAGES = 16; // 변경 쪽(최근 것부터)을 먼저, 그다음 노출 상위 쪽 — 이만큼까지
 const slug = (path) => (path.replace(/^\//, '').replace(/\//g, '_') || '_home');
-const pathOf = (url) => url.replace(SITE, '') || '/';
+const pathOf = (url) => url.replace(/^https:\/\/lettie-(dating|penpal)\.com/, '') || '/';
 const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const byImpr = (rows) => [...rows].sort((a, b) => b.impressions - a.impressions || b.clicks - a.clicks);
 const NOISE_PAGE = '/en/blog/what-is-a-pen-pal'; // 노출 절반·데스크톱 ~50위·클릭 0 — 회복 판단에서 따로 뺀다

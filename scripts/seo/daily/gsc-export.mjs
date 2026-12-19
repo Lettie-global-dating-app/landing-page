@@ -13,9 +13,11 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { PORT, sleep } from './cdp.mjs';
 
-const R = 'resource_id=sc-domain%3Alettie-dating.com';
+// 12/20 도메인 이전: 내보내기 분석은 기록(급락 전후·변경 효과)이 있는 옛 속성에서 한다. 새 속성이 쌓이면 GSC_EXPORT_SITE=lettie-penpal.com
+export const EXPORT_SITE = process.env.GSC_EXPORT_SITE || 'lettie-dating.com';
+const R = `resource_id=sc-domain%3A${EXPORT_SITE}`;
 const DOWNLOADS = join(homedir(), 'Downloads');
-const PREFIX = 'lettie-dating.com-Performance-on-Search-';
+const PREFIX = `${EXPORT_SITE}-Performance-on-Search-`;
 
 function conn(wsUrl) {
   const ws = new WebSocket(wsUrl);

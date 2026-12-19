@@ -15,7 +15,7 @@ KEY=$(ls public/*.txt | grep -E '/[0-9a-f]{32}\.txt$' | head -1 | xargs -I{} bas
 
 # 배포가 끝날 때까지 (최대 10분) 새 페이지가 실제로 뜨는지 본다
 for i in $(seq 1 40); do
-  curl -sf -o /dev/null https://lettie-dating.com/sitemap.xml && break
+  curl -sf -o /dev/null https://lettie-penpal.com/sitemap.xml && break
   sleep 15
 done
 
@@ -23,7 +23,7 @@ echo "== IndexNow"
 INDEXNOW_KEY=$KEY node scripts/indexnow.mjs || echo "IndexNow 실패 (계속 진행)"
 
 echo "== Search Console"
-curl -s https://lettie-dating.com/sitemap.xml | grep -oE '<loc>[^<]+</loc>' | sed -E 's#</?loc>##g' | sort > /tmp/sitemap.now.txt
+curl -s https://lettie-penpal.com/sitemap.xml | grep -oE '<loc>[^<]+</loc>' | sed -E 's#</?loc>##g' | sort > /tmp/sitemap.now.txt
 if [[ "${1:-}" == "--all-gsc" || ! -f $SNAP ]]; then
   cp /tmp/sitemap.now.txt /tmp/sitemap.new.txt
 else

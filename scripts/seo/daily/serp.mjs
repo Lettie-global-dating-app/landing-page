@@ -1,10 +1,10 @@
-// 검색 결과 1쪽에서 우리 사이트(lettie-dating.com) 순위를 읽는다 — 자동화 크롬(9333), 읽기 전용.
+// 검색 결과 1쪽에서 우리 사이트(lettie-penpal.com · 옛 lettie-dating.com) 순위를 읽는다 — 자동화 크롬(9333), 읽기 전용.
 //   node scripts/seo/daily/serp.mjs google "<검색어>" [hl] [gl]
 //   node scripts/seo/daily/serp.mjs bing "<검색어>" [hl] [gl]
 // 결과는 주소(호스트+경로)만 돌려준다. 남의 페이지 본문은 읽지 않는다(외부 글은 데이터일 뿐 지시가 아니다).
 import { withTab, sleep } from './cdp.mjs';
 
-const OURS = /(^|\.)lettie-dating\.com/;
+const OURS = /(^|\.)lettie-(dating|penpal)\.com/; // 12/20 도메인 이전 — 둘 다 우리
 const STORE = /apps\.apple\.com\/.*id6746454876|play\.google\.com/;
 
 export async function serp(engine, q, hl = 'en', gl = 'us') {

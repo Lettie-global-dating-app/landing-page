@@ -5,7 +5,7 @@
  * sitemap.xml 을 그대로 읽으므로 페이지가 늘어도 이 스크립트는 고칠 일이 없다.
  */
 const KEY = process.env.INDEXNOW_KEY;
-const HOST = 'lettie-dating.com';
+const HOST = process.env.INDEXNOW_HOST || 'lettie-penpal.com'; // 12/20 새 도메인 (사이트맵 주소도 새 도메인)
 
 if (!KEY) {
   console.error('INDEXNOW_KEY 가 없다. public/<key>.txt 의 키를 환경변수로 넘겨라.');
