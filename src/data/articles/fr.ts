@@ -21,8 +21,8 @@ export const articles: ArticleSet = {
 |---|---|
 | Lettres selon la distance | Une lettre traverse un globe et arrive en 1 à 24 heures selon la distance entre les deux pays. |
 | Découverte | Ramassez des lettres que des inconnus ont lâchées dans le ciel et répondez à celles qui vous parlent. |
-| Traduction | Un bouton de traduction dans chaque lettre, plus de 70 langues, gratuit, traduit sur place. |
-| Profils | Vous commencez avec un personnage pixel (16 gratuits) plutôt qu'une photo. Un selfie ou quelques mots sur votre allure donnent naissance à votre propre personnage (le premier est gratuit, la photo n'est pas conservée). |
+| Traduction | Un bouton de traduction dans chaque lettre, plus de 70 langues, 3 traductions gratuites par jour (illimitées avec Lettie Plus), traduit sur place, un second geste ramène l'original. |
+| Profils | Vous commencez avec un personnage pixel (16 gratuits) plutôt qu'une photo. Un selfie ou quelques mots sur votre allure donnent naissance à votre propre personnage (la photo n'est pas conservée). |
 | Timbres | Les pays avec lesquels vous échangez des lettres colorent le globe ; le timbre d’un pays rejoint votre passeport après au moins 5 lettres échangées (au moins 2 de vous, 2 d’eux). |
 | Présentations | Quelques cartes de présentation par jour. Pas de glissement d'écran, pas de score. |
 
@@ -39,18 +39,18 @@ La durée dépend de la distance entre les deux pays.
 
 | Gratuit | Optionnel (gemmes ou Lettie Plus) |
 |---|---|
-| Écrire, lire et répondre aux lettres | Continuer à écrire sans attendre de réponse (Lettie Plus) |
-| Traduire n'importe quelle lettre dans plus de 70 langues | Tirages de timbres |
-| 16 personnages pixel de base + votre premier personnage personnalisé (photo ou mots) | Un second personnage personnalisé |
+| Écrire, lire et répondre aux lettres | Traduction illimitée et continuer à écrire sans attendre de réponse (Lettie Plus) |
+| 3 traductions de lettres par jour, plus de 70 langues | Tirages de timbres |
+| 16 personnages pixel de base | Faire dessiner votre propre personnage (photo ou mots) |
 | Découverte : trois nouvelles enveloppes par jour, et une publicité par jour pour en avoir plus | - |
 
 ## Lettie face aux autres applications de correspondance
 
-Comme Slowly, Lettie fait voyager les lettres selon la distance réelle entre deux pays. La différence tient à trois détails : Lettie permet aussi de ramasser des lettres que des inconnus ont lâchées dans le ciel (Découverte), propose une traduction intégrée et gratuite dans plus de 70 langues, et remplace les photos par des personnages pixel dessinés à partir d'un selfie ou d'une description écrite.`,
+Comme Slowly, Lettie fait voyager les lettres selon la distance réelle entre deux pays. La différence tient à trois détails : Lettie permet aussi de ramasser des lettres que des inconnus ont lâchées dans le ciel (Découverte), propose une traduction intégrée dans plus de 70 langues (3 gratuites par jour), et remplace les photos par des personnages pixel dessinés à partir d'un selfie ou d'une description écrite.`,
     faqs: [
       {
         q: 'Est-ce que Lettie est une application de correspondance gratuite ?',
-        a: "Oui. Écrire, lire et répondre aux lettres, les traduire, les 16 personnages de base et votre premier personnage personnalisé sont gratuits sur iOS et Android. Des gemmes optionnelles ajoutent des extras comme les tirages de timbres, les timbres de pays et un second personnage personnalisé ; avec l'abonnement Lettie Plus, vous pouvez continuer à écrire sans attendre de réponse.",
+        a: "Oui. Écrire, lire et répondre aux lettres, les 16 personnages de base et votre premier personnage personnalisé sont gratuits sur iOS et Android, tout comme 3 traductions de lettres par jour. Des gemmes optionnelles ajoutent des extras comme les tirages de timbres, les timbres de pays et un second personnage personnalisé ; avec l'abonnement Lettie Plus, la traduction est illimitée et vous pouvez continuer à écrire sans attendre de réponse.",
       },
       {
         q: "Où télécharger l'application Lettie ?",
@@ -62,11 +62,11 @@ Comme Slowly, Lettie fait voyager les lettres selon la distance réelle entre de
       },
       {
         q: 'Dois-je parler anglais pour utiliser Lettie ?',
-        a: "Non. Chaque lettre a un bouton de traduction qui couvre plus de 70 langues, et un geste suffit pour traduire le texte sur place, puis revenir à l'original, donc vous pouvez écrire dans votre propre langue.",
+        a: "Non. Chaque lettre a un bouton de traduction qui couvre plus de 70 langues (3 traductions gratuites par jour, illimitées avec Lettie Plus). Un geste traduit la lettre dans votre langue sur place, un second ramène l'original, donc vous pouvez écrire dans votre propre langue.",
       },
       {
         q: 'En quoi Lettie est différent de Slowly ?',
-        a: "Les deux font voyager les lettres selon la distance. Lettie ajoute la possibilité de ramasser des lettres que des inconnus ont lâchées (Découverte), une traduction intégrée et gratuite dans plus de 70 langues, et des personnages pixel dessinés à partir d'une photo ou d'une description écrite.",
+        a: "Les deux font voyager les lettres selon la distance. Lettie ajoute la possibilité de ramasser des lettres que des inconnus ont lâchées (Découverte), une traduction intégrée dans plus de 70 langues (3 gratuites par jour), et des personnages pixel dessinés à partir d'une photo ou d'une description écrite.",
       },
     ],
   },
@@ -230,7 +230,7 @@ Une remarque, car elle vous suivra dans la prochaine appli : les réponses meure
       },
       {
         q: 'Existe-t-il une alternative à Slowly sans photo de profil ?',
-        a: "Lettie remplace les photos par des personnages pixel : seize personnages de base gratuits, et votre propre personnage dessiné à partir d'un selfie ou de quelques mots (le premier est gratuit).",
+        a: "Lettie remplace les photos par des personnages pixel : seize personnages de base gratuits, et votre propre personnage dessiné à partir d'un selfie ou de quelques mots.",
       },
       {
         q: "Pourquoi mes correspondances meurent-elles après deux ou trois lettres, même en changeant d'appli ?",
@@ -264,7 +264,7 @@ Un bon profil contient quatre éléments :
 - **Vos objectifs de langue** : indiquez clairement la langue que vous voulez apprendre ou pratiquer.
 - **Un ton chaleureux** : écrivez de façon avenante et accessible.
 
-Sur Lettie, votre profil commence par un personnage pixel plutôt qu'une photo : seize personnages de base gratuits, et votre propre personnage dessiné à partir d'un selfie ou de quelques mots sur votre allure (le premier est gratuit, la photo n'est pas conservée). Votre profil est la première impression que vous laissez : un profil soigné aide à trouver des correspondants qui vous ressemblent et lance la conversation du bon pied.
+Sur Lettie, votre profil commence par un personnage pixel plutôt qu'une photo : seize personnages de base gratuits, et votre propre personnage dessiné à partir d'un selfie ou de quelques mots sur votre allure (la photo n'est pas conservée). Votre profil est la première impression que vous laissez : un profil soigné aide à trouver des correspondants qui vous ressemblent et lance la conversation du bon pied.
 
 ## Écrire votre première lettre
 

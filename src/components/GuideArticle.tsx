@@ -1,9 +1,8 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowLeft } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ORG_ID } from '@/lib/schema';
 import ReadNext from '@/components/ReadNext';
+import { ArticleEnd, ArticleHeader, ArticleTitle } from '@/components/night/ArticleChrome';
 
 /**
  * 가이드 상세 페이지의 공용 셸.
@@ -38,8 +37,8 @@ type Props = {
    */
   answer: ReactNode;
   icon: ReactNode;
-  /** 아이콘 배경 그라데이션 (tailwind 클래스) */
-  accent: string;
+  /** 아이콘 배경 그라데이션 (tailwind 클래스) — 2026-12-20 리디자인부터 쓰지 않는다(모든 글이 같은 타일) */
+  accent?: string;
   /** 실제 마지막 갱신일 (YYYY-MM-DD). 내용 변경 없이 올리지 않는다. */
   updated: string;
   faqs: GuideFaq[];
@@ -64,7 +63,6 @@ export default function GuideArticle({
   subtitle,
   answer,
   icon,
-  accent,
   updated,
   faqs,
   children,
@@ -72,7 +70,7 @@ export default function GuideArticle({
   cta,
   published = '2026-07-20',
 }: Props) {
-  const base = 'https://lettie-dating.com';
+  const base = 'https://lettie-penpal.com';
   const prefix = locale === 'en' ? '/en' : '';
   const url = `${base}${prefix}${path}`;
   const t = LABEL[locale];
@@ -116,80 +114,67 @@ export default function GuideArticle({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <div className="lt min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
 
-      <header className="container mx-auto px-4 py-6">
-        <nav className="flex items-center justify-between">
-          <Link href={prefix || '/'} className="flex items-center space-x-3">
-            <Image src="/lettie-icon.png" alt="Lettie" className="w-10 h-10 rounded-2xl" width={40} height={40} priority />
-            <span className="text-2xl font-bold text-gray-800">Lettie</span>
-          </Link>
-          <Link
-            href={`${prefix}/guide`}
-            className="flex items-center gap-2 text-blue-500 hover:text-blue-600 font-semibold"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            {t.back}
-          </Link>
-        </nav>
-      </header>
+      {/* 2026-12-20 리디자인: 홈과 같은 밤하늘 머리 + 제목 띠, 본문은 편지지 */}
+      <ArticleHeader lang={locale} back={{ href: `${prefix}/guide`, label: t.back }} />
+      <ArticleTitle
+        title={title}
+        subtitle={subtitle}
+        eyebrow={
+          /* 가시 breadcrumb — 구조화 데이터와 짝을 이룬다 */
+          <nav aria-label="Breadcrumb" className="font-[family-name:var(--lt-sans)] text-sm text-ink3">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li><Link href={prefix || '/'} className="hover:text-paper">{t.home}</Link></li>
+              <li aria-hidden="true">/</li>
+              {mid && (
+                <>
+                  <li><Link href={`${prefix}${mid.path}`} className="hover:text-paper">{mid.name}</Link></li>
+                  <li aria-hidden="true">/</li>
+                </>
+              )}
+              <li className="text-ink2 font-medium">{title}</li>
+            </ol>
+          </nav>
+        }
+      >
+        <span className="mt-6 inline-grid place-items-center w-12 h-12 rounded-xl bg-sky3 text-star [&_svg]:w-6 [&_svg]:h-6" aria-hidden>{icon}</span>
+      </ArticleTitle>
 
-      <section className="container mx-auto px-4 py-12 max-w-4xl">
-        {/* 가시 breadcrumb — 구조화 데이터와 짝을 이룬다 */}
-        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-gray-500">
-          <ol className="flex flex-wrap items-center gap-2">
-            <li><Link href={prefix || '/'} className="hover:text-blue-600">{t.home}</Link></li>
-            <li aria-hidden="true">/</li>
-            {mid && (
-              <>
-                <li><Link href={`${prefix}${mid.path}`} className="hover:text-blue-600">{mid.name}</Link></li>
-                <li aria-hidden="true">/</li>
-              </>
-            )}
-            <li className="text-gray-700 font-medium">{title}</li>
-          </ol>
-        </nav>
-
-        <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12">
-          <div className="mb-8">
-            <div className={`w-16 h-16 bg-gradient-to-r ${accent} rounded-2xl flex items-center justify-center mb-6 text-white`}>
-              {icon}
-            </div>
-            <h1 className="text-4xl font-bold text-gray-800 mb-4">{title}</h1>
-            <p className="text-xl text-gray-600">{subtitle}</p>
-          </div>
-
+      <section className="lt-wrap max-w-[960px] -mt-16 relative">
+        <div className="lt-sheet p-6 sm:p-8 md:p-12">
           {/* 직답 — 답변엔진이 첫 화면에서 집어가는 자리 */}
-          <div className="mb-12 rounded-2xl border-l-4 border-blue-500 bg-blue-50 p-6">
-            <p className="text-lg leading-relaxed text-gray-800">{answer}</p>
+          <div className="mb-12 rounded-2xl border-s-4 border-[var(--seal)] bg-paperDeep/60 p-6">
+            <p className="text-lg leading-relaxed text-paperInk">{answer}</p>
             {cta && <div className="mt-5">{cta}</div>}
           </div>
 
           <div className="space-y-12">{children}</div>
 
           {/* FAQ */}
-          <section className="mt-16 border-t border-gray-200 pt-12">
-            <h2 className="text-2xl font-bold text-gray-800 mb-6">{t.faq}</h2>
-            <div className="space-y-6">
+          <section className="mt-16 border-t border-paperDeep pt-12">
+            <h2 className="text-2xl font-bold text-paperInk mb-6">{t.faq}</h2>
+            <div className="space-y-4">
               {faqs.map((f) => (
-                <div key={f.q} className="rounded-xl bg-gray-50 p-6">
-                  <h3 className="font-semibold text-gray-800 mb-2">{f.q}</h3>
-                  <p className="text-gray-600 leading-relaxed">{f.a}</p>
+                <div key={f.q} className="rounded-2xl bg-paperDeep/50 p-6">
+                  <h3 className="font-semibold text-paperInk mb-2">{f.q}</h3>
+                  <p className="text-paperInk2 leading-relaxed">{f.a}</p>
                 </div>
               ))}
             </div>
           </section>
 
-          <p className="mt-12 text-sm text-gray-400">
+          <p className="mt-12 text-sm text-paperInk3">
             {t.updated}: {updated}
           </p>
 
-          <ReadNext locale={locale} path={`${prefix}${path}`} className="mt-12 border-t border-gray-200 pt-12" />
+          <ReadNext locale={locale} path={`${prefix}${path}`} tone="paper" className="mt-12 border-t border-paperDeep pt-12" />
         </div>
       </section>
+      <ArticleEnd lang={locale} />
     </div>
   );
 }

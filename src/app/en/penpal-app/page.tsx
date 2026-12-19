@@ -5,15 +5,15 @@ import { koEnAlternates } from '@/i18n/config';
 import { localizedArticleAlternatesForPath } from '@/data/articles/lookup';
 import { APP_ID, SITE_ID } from '@/lib/schema';
 import { COMMUNITY } from '@/data/letterMap';
-import { enDate } from '@/data/facts';
+import { FACTS, enDate } from '@/data/facts';
 import GuideArticle, { GuideSection, GuideTable, GuideCallout } from '@/components/GuideArticle';
 
 /**
  * "pen pal app" / "pen pal app download" 질의의 랜딩 (GSC 28일 노출 1위 페이지, 2026-09-24 재작성).
  * 숫자는 운영 DB 기준일을 붙여서만 쓴다. 배달 시간은 서버 DeliveryTimeService 의 거리 구간 그대로.
  */
-const UPDATED = '2026-09-30';
-const URL = 'https://lettie-dating.com/en/penpal-app';
+const UPDATED = '2026-12-17';
+const URL = 'https://lettie-penpal.com/en/penpal-app';
 const APP_STORE = 'https://apps.apple.com/app/id6746454876';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.dearglobe.dearglobe';
 
@@ -35,14 +35,14 @@ export const metadata: Metadata = {
     siteName: 'Lettie',
     locale: 'en_US',
     type: 'website',
-    images: [{ url: 'https://lettie-dating.com/og/en.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://lettie-penpal.com/og/en.png', width: 1200, height: 630 }],
   },
 };
 
 const FAQS = [
   {
     q: 'Is Lettie a free pen pal app?',
-    a: 'Yes. Writing, reading and replying to letters, translating them, the 16 base characters and your first custom character are free on iOS and Android. Holiday stamps and passport stamps are free to collect too. Optional gems and the Lettie Plus subscription add extras such as more letters per day, stamp draws and country stamps, and a second custom-drawn character; Plus also lets you keep writing without waiting for a reply.',
+    a: `Yes. Writing, reading and replying to letters, ${FACTS.translateFreePerDay} letter translations a day and the 16 base characters are free on iOS and Android. Holiday stamps and passport stamps are free to collect too. Optional gems and the Lettie Plus subscription add extras such as more letters per day, stamp draws and country stamps, and having your own character drawn; Plus also makes translation unlimited and lets you keep writing without waiting for a reply.`,
   },
   {
     q: 'Where can I download the Lettie pen pal app?',
@@ -54,7 +54,7 @@ const FAQS = [
   },
   {
     q: 'Do I need to speak English to use Lettie?',
-    a: 'No. Every letter has a translate button covering 70+ languages, and the original stays next to the translation, so you can write in your own language.',
+    a: `No. Every letter has a translate button covering 70+ languages (${FACTS.translateFreePerDay} free translations a day, unlimited with Lettie Plus). It turns the letter into your language in place, and one more tap brings the original back. You can write in your own language.`,
   },
   {
     q: 'How many people use Lettie?',
@@ -62,7 +62,7 @@ const FAQS = [
   },
   {
     q: 'How is Lettie different from Slowly?',
-    a: 'Both deliver letters by distance. Lettie adds picking up letters strangers released (Discover), free built-in translation in 70+ languages, and pixel characters drawn from a photo or a written description.',
+    a: `Both deliver letters by distance. On Lettie you start by picking up letters strangers released (Discover), translate inside the letter (70+ languages, ${FACTS.translateFreePerDay} free a day), and go by a pixel character, which can be drawn from a photo or a written description.`,
   },
 ];
 
@@ -110,7 +110,7 @@ export default function PenpalAppPage() {
         icon={<Mail className="w-8 h-8" />}
         accent="from-blue-500 to-indigo-500"
         updated={UPDATED}
-        published="2025-06-11"
+        published="2025-10-27"
         faqs={FAQS}
       >
         <GuideSection title="What you can do in the app">
@@ -119,8 +119,8 @@ export default function PenpalAppPage() {
             rows={[
               ['Letters by distance', 'A letter flies across a globe and arrives 1 to 24 hours later, depending on the distance between the two countries.'],
               ['Discover', 'Pick up letters strangers released into the sky and reply to the ones that speak to you.'],
-              ['Translation', 'A translate button in every letter, 70+ languages, free. Tap it and the text turns into your language in place; you can also translate what you write into their language. Even 100,000-character letters translate to the end.'],
-              ['Profiles', 'You start as a pixel character (16 free ones) instead of a photo. A selfie or a few words about your look become your own character (the first is free; the photo isn’t stored).'],
+              ['Translation', `A translate button in every letter, 70+ languages, ${FACTS.translateFreePerDay} free translations a day (unlimited with Lettie Plus). Tap it and the text turns into your language in place; you can also translate what you write into their language. Even 100,000-character letters translate to the end.`],
+              ['Profiles', 'You start as a pixel character (16 free ones) instead of a photo. A selfie or a few words about your look become your own character (the photo isn’t stored).'],
               ['Stamps', 'Default stamps, the stamp draw, a shop of 103 country stamps and free holiday stamps for sending one letter, all to put on your letters.'],
               ['Passport', 'Exchange 5+ letters with people from a country (2+ each way) for its passport stamp and postage stamp, plus 20 titles.'],
               ['Introductions', 'A few introduction cards a day. No swiping, no scores.'],
@@ -136,7 +136,7 @@ export default function PenpalAppPage() {
 
         <GuideSection title="How long a letter takes">
           <p>
-            Delivery time comes from the distance between the two countries&apos; centre points. These are the bands the app uses, as of {UPDATED}.
+            Delivery time comes from the distance between the two countries&apos; centre points. These are the bands the app uses, as of {FACTS.asOf}.
             See <Link href="/en/blog/letter-delivery-time-by-distance" className="text-blue-600 underline">delivery times by city</Link> for examples.
           </p>
           <GuideTable
@@ -155,10 +155,10 @@ export default function PenpalAppPage() {
             head={['Free', 'Optional (gems or Lettie Plus)']}
             rows={[
               ['Write, read and reply to letters', 'More letters released per day'],
-              ['Translate any letter into 70+ languages', 'Keep writing without waiting for a reply (Plus)'],
-              ['16 base pixel characters + your first custom character (photo or words)', 'A second custom character onward'],
+              [`${FACTS.translateFreePerDay} letter translations a day, 70+ languages`, 'Unlimited translation (Plus)'],
+              ['16 base pixel characters', 'Having your own character drawn from a selfie or words'],
               ['Discover: three new envelopes a day', 'Stamp draws (10 gems), country stamps (15 gems), extra envelopes'],
-              ['Holiday stamps, passport stamps and titles', ''],
+              ['Holiday stamps, passport stamps and titles', 'Keep writing without waiting for a reply (Plus)'],
             ]}
           />
           <GuideCallout title="Honest size check">

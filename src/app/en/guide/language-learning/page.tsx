@@ -17,17 +17,17 @@ export const metadata: Metadata = {
     'language exchange partner',
   ],
   alternates: {
-    canonical: 'https://lettie-dating.com/en/guide/language-learning',
+    canonical: 'https://lettie-penpal.com/en/guide/language-learning',
     languages: koEnAlternates('/guide/language-learning'),
   },
   openGraph: {
     title: 'Learning a Language With a Pen Pal - Does It Work? | Lettie',
     description: 'What letter writing teaches that chat apps cannot, and how to combine it with study.',
-    url: 'https://lettie-dating.com/en/guide/language-learning',
+    url: 'https://lettie-penpal.com/en/guide/language-learning',
     siteName: 'Lettie',
     locale: 'en_US',
     type: 'article',
-    images: [{ url: 'https://lettie-dating.com/lettie-og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://lettie-penpal.com/lettie-og-image.png', width: 1200, height: 630 }],
   },
 };
 

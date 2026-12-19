@@ -1,16 +1,16 @@
 import Link from 'next/link';
 import { koEnAlternates } from '@/i18n/config';
-import Image from 'next/image';
 import { ArrowLeft, Shield, Lock, AlertTriangle, Eye, CheckCircle } from 'lucide-react';
 import { Metadata } from 'next';
 import ReadNext from '@/components/ReadNext';
+import { ArticleEnd, ArticleHeader, ArticleTitle } from '@/components/night/ArticleChrome';
 
 export const metadata: Metadata = {
   title: { absolute: '펜팔은 안전할까? 개인정보 지키는 법' },
   description: '펜팔을 안전하게 즐기는 방법. 개인정보 보호부터 위험 신호 알아차리기까지, 안전한 펜팔을 위한 필수 가이드',
   keywords: ['펜팔 안전', '개인정보 보호', '온라인 안전', '펜팔 프라이버시', '안전한 소통'],
   alternates: {
-    canonical: 'https://lettie-dating.com/guide/safety-privacy',
+    canonical: 'https://lettie-penpal.com/guide/safety-privacy',
     languages: koEnAlternates('/guide/safety-privacy'),
   },
 };
@@ -20,53 +20,24 @@ export default function SafetyPrivacyGuidePage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-dating.com' },
-      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-dating.com/guide' },
-      { '@type': 'ListItem', position: 3, name: '안전과 프라이버시', item: 'https://lettie-dating.com/guide/safety-privacy' },
+      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-penpal.com' },
+      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-penpal.com/guide' },
+      { '@type': 'ListItem', position: 3, name: '안전과 프라이버시', item: 'https://lettie-penpal.com/guide/safety-privacy' },
     ],
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <div className="lt min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      {/* Header */}
-      <header className="container mx-auto px-4 py-6">
-        <nav className="flex items-center justify-between md:pr-40">
-          <Link href="/" className="flex items-center space-x-3">
-            <Image
-              src="/lettie-icon.png"
-              alt="Lettie"
-              className="w-10 h-10 rounded-2xl"
-              width={40}
-              height={40}
-              priority
-            />
-            <span className="text-2xl font-bold text-gray-800">Lettie</span>
-          </Link>
-          <Link
-            href="/guide"
-            className="flex items-center gap-2 text-blue-500 hover:text-blue-600 font-semibold"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            가이드 메인으로
-          </Link>
-        </nav>
-      </header>
+      {/* 2026-12-20 리디자인: 홈과 같은 밤하늘 머리 + 제목 띠, 본문은 편지지 */}
+      <ArticleHeader lang="ko" back={{ href: '/guide', label: '가이드 메인으로' }} />
+      <ArticleTitle title={'안전과 프라이버시'} subtitle={'안전한 펜팔을 위한 필수 지침과 보호 방법'}>
+        <span className="mt-6 inline-grid place-items-center w-12 h-12 rounded-xl bg-sky3 text-star [&_svg]:w-6 [&_svg]:h-6" aria-hidden><Shield /></span>
+      </ArticleTitle>
 
       {/* Content */}
-      <section className="container mx-auto px-4 py-16 max-w-4xl">
-        <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12">
-          <div className="mb-8">
-            <div className="w-16 h-16 bg-gradient-to-r from-indigo-400 to-indigo-600 rounded-2xl flex items-center justify-center mb-6">
-              <Shield className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl font-bold text-gray-800 mb-4">
-              안전과 프라이버시
-            </h1>
-            <p className="text-xl text-gray-600">
-              안전한 펜팔을 위한 필수 지침과 보호 방법
-            </p>
-          </div>
+      <section className="lt-wrap max-w-[960px] -mt-16 relative">
+        <div className="lt-sheet p-6 sm:p-8 md:p-12">
 
           <div className="space-y-12">
             {/* 개인정보 보호하기 */}
@@ -399,6 +370,8 @@ export default function SafetyPrivacyGuidePage() {
       </section>
 
       <ReadNext locale="ko" path="/guide/safety-privacy" />
+
+      <ArticleEnd lang="ko" />
     </div>
   );
 }

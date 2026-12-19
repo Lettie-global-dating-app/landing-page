@@ -1,17 +1,17 @@
 import Link from 'next/link';
 import { koEnAlternates } from '@/i18n/config';
 import { localizedArticleAlternatesForPath } from '@/data/articles/lookup';
-import Image from 'next/image';
 import { ArrowLeft, Mail, User, Heart, Shield, CheckCircle } from 'lucide-react';
 import { Metadata } from 'next';
 import ReadNext from '@/components/ReadNext';
+import { ArticleEnd, ArticleHeader, ArticleTitle } from '@/components/night/ArticleChrome';
 
 export const metadata: Metadata = {
   title: { absolute: '펜팔 시작하는 법: 첫 편지까지 | Lettie' },
   description: '첫 펜팔을 시작하는 방법부터 기본 에티켓까지, Lettie와 함께 성공적인 펜팔을 시작하세요',
   keywords: ['펜팔 시작', '첫 편지', '펜팔 프로필', '펜팔 에티켓', 'Lettie 사용법'],
   alternates: {
-    canonical: 'https://lettie-dating.com/guide/getting-started',
+    canonical: 'https://lettie-penpal.com/guide/getting-started',
     languages: { ...koEnAlternates('/guide/getting-started'), ...localizedArticleAlternatesForPath('/guide/getting-started') },
   },
 };
@@ -26,67 +26,38 @@ export default function GettingStartedGuidePage() {
         '@type': 'ListItem',
         position: 1,
         name: '홈',
-        item: 'https://lettie-dating.com',
+        item: 'https://lettie-penpal.com',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: '가이드',
-        item: 'https://lettie-dating.com/guide',
+        item: 'https://lettie-penpal.com/guide',
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: '펜팔 시작하기',
-        item: 'https://lettie-dating.com/guide/getting-started',
+        item: 'https://lettie-penpal.com/guide/getting-started',
       },
     ],
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <div className="lt min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      {/* Header */}
-      <header className="container mx-auto px-4 py-6">
-        <nav className="flex items-center justify-between md:pr-40">
-          <Link href="/" className="flex items-center space-x-3">
-            <Image
-              src="/lettie-icon.png"
-              alt="Lettie"
-              className="w-10 h-10 rounded-2xl"
-              width={40}
-              height={40}
-              priority
-            />
-            <span className="text-2xl font-bold text-gray-800">Lettie</span>
-          </Link>
-          <Link
-            href="/guide"
-            className="flex items-center gap-2 text-blue-500 hover:text-blue-600 font-semibold"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            가이드 메인으로
-          </Link>
-        </nav>
-      </header>
+      {/* 2026-12-20 리디자인: 홈과 같은 밤하늘 머리 + 제목 띠, 본문은 편지지 */}
+      <ArticleHeader lang="ko" back={{ href: '/guide', label: '가이드 메인으로' }} />
+      <ArticleTitle title={'펜팔 시작하기'} subtitle={'첫 펜팔을 시작하는 방법과 기본 에티켓을 알아보세요'}>
+        <span className="mt-6 inline-grid place-items-center w-12 h-12 rounded-xl bg-sky3 text-star [&_svg]:w-6 [&_svg]:h-6" aria-hidden><Mail /></span>
+      </ArticleTitle>
 
       {/* Content */}
-      <section className="container mx-auto px-4 py-16 max-w-4xl">
-        <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12">
-          <div className="mb-8">
-            <div className="w-16 h-16 bg-gradient-to-r from-blue-400 to-blue-600 rounded-2xl flex items-center justify-center mb-6">
-              <Mail className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl font-bold text-gray-800 mb-4">
-              펜팔 시작하기
-            </h1>
-            <p className="text-xl text-gray-600">
-              첫 펜팔을 시작하는 방법과 기본 에티켓을 알아보세요
-            </p>
-          </div>
+      <section className="lt-wrap max-w-[960px] -mt-16 relative">
+        <div className="lt-sheet p-6 sm:p-8 md:p-12">
 
           <div className="space-y-12">
             {/* 프로필 작성 */}
@@ -261,6 +232,8 @@ export default function GettingStartedGuidePage() {
       </section>
 
       <ReadNext locale="ko" path="/guide/getting-started" />
+
+      <ArticleEnd lang="ko" />
     </div>
   );
 }

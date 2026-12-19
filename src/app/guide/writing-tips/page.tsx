@@ -1,17 +1,17 @@
 import Link from 'next/link';
 import { koEnAlternates } from '@/i18n/config';
 import { localizedArticleAlternatesForPath } from '@/data/articles/lookup';
-import Image from 'next/image';
 import { ArrowLeft, BookOpen, PenTool, Heart, Sparkles, CheckCircle } from 'lucide-react';
 import { Metadata } from 'next';
 import ReadNext from '@/components/ReadNext';
+import { ArticleEnd, ArticleHeader, ArticleTitle } from '@/components/night/ArticleChrome';
 
 export const metadata: Metadata = {
   title: { absolute: '펜팔 편지 쓰는 법과 소재 | Lettie' },
   description: '매력적이고 의미 있는 편지 작성법을 배워보세요. 흥미로운 주제 선정부터 감정 표현까지 완벽 가이드',
   keywords: ['편지 작성법', '펜팔 편지', '편지 쓰기', '감정 표현', '스토리텔링'],
   alternates: {
-    canonical: 'https://lettie-dating.com/guide/writing-tips',
+    canonical: 'https://lettie-penpal.com/guide/writing-tips',
     languages: { ...koEnAlternates('/guide/writing-tips'), ...localizedArticleAlternatesForPath('/guide/writing-tips') },
   },
 };
@@ -21,53 +21,24 @@ export default function WritingTipsGuidePage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-dating.com' },
-      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-dating.com/guide' },
-      { '@type': 'ListItem', position: 3, name: '편지 작성 마스터', item: 'https://lettie-dating.com/guide/writing-tips' },
+      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-penpal.com' },
+      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-penpal.com/guide' },
+      { '@type': 'ListItem', position: 3, name: '편지 작성 마스터', item: 'https://lettie-penpal.com/guide/writing-tips' },
     ],
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <div className="lt min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      {/* Header */}
-      <header className="container mx-auto px-4 py-6">
-        <nav className="flex items-center justify-between md:pr-40">
-          <Link href="/" className="flex items-center space-x-3">
-            <Image
-              src="/lettie-icon.png"
-              alt="Lettie"
-              className="w-10 h-10 rounded-2xl"
-              width={40}
-              height={40}
-              priority
-            />
-            <span className="text-2xl font-bold text-gray-800">Lettie</span>
-          </Link>
-          <Link
-            href="/guide"
-            className="flex items-center gap-2 text-blue-500 hover:text-blue-600 font-semibold"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            가이드 메인으로
-          </Link>
-        </nav>
-      </header>
+      {/* 2026-12-20 리디자인: 홈과 같은 밤하늘 머리 + 제목 띠, 본문은 편지지 */}
+      <ArticleHeader lang="ko" back={{ href: '/guide', label: '가이드 메인으로' }} />
+      <ArticleTitle title={'편지 작성 마스터'} subtitle={'매력적이고 의미 있는 편지 작성의 모든 노하우'}>
+        <span className="mt-6 inline-grid place-items-center w-12 h-12 rounded-xl bg-sky3 text-star [&_svg]:w-6 [&_svg]:h-6" aria-hidden><BookOpen /></span>
+      </ArticleTitle>
 
       {/* Content */}
-      <section className="container mx-auto px-4 py-16 max-w-4xl">
-        <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12">
-          <div className="mb-8">
-            <div className="w-16 h-16 bg-gradient-to-r from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center mb-6">
-              <BookOpen className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl font-bold text-gray-800 mb-4">
-              편지 작성 마스터
-            </h1>
-            <p className="text-xl text-gray-600">
-              매력적이고 의미 있는 편지 작성의 모든 노하우
-            </p>
-          </div>
+      <section className="lt-wrap max-w-[960px] -mt-16 relative">
+        <div className="lt-sheet p-6 sm:p-8 md:p-12">
 
           <div className="space-y-12">
             {/* 흥미로운 주제 선정법 */}
@@ -301,6 +272,8 @@ export default function WritingTipsGuidePage() {
       </section>
 
       <ReadNext locale="ko" path="/guide/writing-tips" />
+
+      <ArticleEnd lang="ko" />
     </div>
   );
 }

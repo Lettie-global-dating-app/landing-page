@@ -17,6 +17,11 @@ export const CHANNELS = [
   'threads', 'x', 'ig', 'tiktok', 'yt', 'reddit', 'naver', 'blog', 'landing', 'outreach', 'shorts', 'share', 'email', 'kakao',
   // 2026-11-05 친구 초대(앱 「친구 초대하고 우표 받기」 링크 /get?c=invite&r=<코드>). share 는 편지 웹 공유 쪽.
   'invite',
+  // 2026-11-14 스레드 일본어 실험(한국 친구를 찾는 일본 사람 쪽 — 일본어 게시물 링크). 영어 계정 글(threads)과 따로 센다.
+  'threads_jp',
+  // 2026-12-19 크리스마스 소원 트리 웹: 공유된 소원·트리 페이지의 설치 버튼(wishtree), 「내 소원도 매달기」(wishtree_hang),
+  // 웹의 「이 트리를 친구에게 공유하기」로 퍼진 링크로 들어온 사람(wishtree_web)
+  'wishtree', 'wishtree_hang', 'wishtree_web',
 ] as const;
 export type Channel = (typeof CHANNELS)[number] | 'other';
 
@@ -27,7 +32,7 @@ export function channelOf(raw: string | null | undefined): Channel {
 
 /** 우리 사이트에서 온 것(landing·blog·share)은 web, 초대 링크는 referral, 나머지는 social. */
 const mediumOf = (c: Channel) =>
-  c === 'landing' || c === 'blog' || c === 'share' || c === 'naver' ? 'web' : c === 'email' ? 'email' : c === 'invite' ? 'referral' : 'social';
+  c === 'landing' || c === 'blog' || c === 'share' || c === 'naver' || c.startsWith('wishtree') ? 'web' : c === 'email' ? 'email' : c === 'invite' ? 'referral' : 'social';
 
 /**
  * 초대 코드 (2026-11-05, 앱·서버 ReferralService 와 같은 규칙): 6자, 헷갈리는 0·O·1·I·L 을 뺀 31자.

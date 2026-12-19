@@ -674,6 +674,7 @@ function TopBar({ s, sound }: { s: Strings; sound: SoundApi }) {
 function storeHref(platform: Platform, token: string, play: string) {
   if (platform === 'android')
     // 앱이 있으면 그 편지로 바로, 없으면 플레이 스토어로
+    // 옛 앱(144 전)의 intent-filter 는 lettie-dating.com 만 안다 — 대표 주소가 바뀌어도 여기는 앱 링크 주소 (2026-12-20)
     return `intent://lettie-dating.com/open/letter/${token}#Intent;scheme=https;package=com.dearglobe.dearglobe;S.browser_fallback_url=${encodeURIComponent(play)};end`;
   if (platform === 'ios') return APP_STORE_URL;
   return '#get';

@@ -19,8 +19,8 @@ O aplicație de corespondenți este o aplicație în care oameni din țări dife
 |---|---|
 | Livrare în funcție de distanță | Scrisoarea zboară pe glob și ajunge în 1 până la 24 de ore, în funcție de distanța dintre cele două țări. |
 | Discover | Culegi scrisori pe care necunoscuți le-au lăsat să zboare pe cer și răspunzi celor care îți atrag atenția. |
-| Traducere | Fiecare scrisoare are un buton de traducere: peste 70 de limbi, gratuit, cu traducere chiar pe loc. |
-| Profiluri | Începi cu personaje pixelate în loc de fotografie (16 personaje de bază, gratuite). Îți poți crea propriul personaj dintr-un selfie sau din câteva cuvinte de descriere; primul este gratuit și fotografia nu este păstrată. |
+| Traducere | Fiecare scrisoare are un buton de traducere: peste 70 de limbi, 3 traduceri gratuite pe zi (nelimitat cu Lettie Plus), cu traducere chiar pe loc. |
+| Profiluri | Începi cu personaje pixelate în loc de fotografie (16 personaje de bază, gratuite). Îți poți crea propriul personaj dintr-un selfie sau din câteva cuvinte de descriere; fotografia nu este păstrată. |
 | Timbre | Țările cu care ai corespondat colorează globul; timbrul unei țări intră în pașaport după cel puțin 5 scrisori în total (cel puțin 2 de la tine și 2 de la ei). |
 | Carduri de prezentare | Câteva carduri de prezentare pe zi. Fără glisare, fără scoruri. |
 
@@ -35,20 +35,20 @@ O aplicație de corespondenți este o aplicație în care oameni din țări dife
 
 | Gratuit | Opțional (geme sau Lettie Plus) |
 |---|---|
-| Scrisul, citirea și răspunsul la scrisori | Scrii mai departe fără să aștepți un răspuns (Lettie Plus) |
-| Traducere gratuită în peste 70 de limbi | Extrageri de timbre |
-| 16 personaje pixelate de bază + primul tău personaj propriu | Al doilea personaj propriu și următoarele |
+| Scrisul, citirea și răspunsul la scrisori | Scrii mai departe fără să aștepți un răspuns și traduci nelimitat (Lettie Plus) |
+| 3 traduceri de scrisori pe zi, în peste 70 de limbi | Extrageri de timbre |
+| 16 personaje pixelate de bază | Desenarea propriului tău personaj (din fotografie sau descriere) |
 | În Discover, scrisori noi în fiecare zi, mai multe urmărind o reclamă | Plicuri suplimentare |
 
 Lettie este o comunitate mică, așa că un răspuns poate dura puțin — face parte din idee.
 
 ## Diferența față de alte aplicații de corespondenți
 
-Aplicații precum Slowly livrează și ele scrisori în funcție de distanță. Lettie se diferențiază prin faptul că poți culege scrisori lăsate de necunoscuți în Discover, traducerea gratuită în peste 70 de limbi este inclusă direct în aplicație, iar profilurile sunt personaje pixelate desenate dintr-o fotografie sau din câteva cuvinte.`,
+Aplicații precum Slowly livrează și ele scrisori în funcție de distanță. Lettie se diferențiază prin faptul că poți culege scrisori lăsate de necunoscuți în Discover, traducerea în peste 70 de limbi (3 gratuite pe zi) este inclusă direct în aplicație, iar profilurile sunt personaje pixelate desenate dintr-o fotografie sau din câteva cuvinte.`,
     faqs: [
       {
         q: 'Lettie este o aplicație gratuită de corespondenți?',
-        a: 'Da. Scrisul, citirea și răspunsul la scrisori, traducerea, cele 16 personaje de bază și primul tău personaj propriu sunt gratuite pe iPhone și Android. Gemele opționale adaugă extra, precum extrageri de timbre, timbre de țări și un al doilea personaj propriu; cu Lettie Plus poți scrie mai departe fără să aștepți un răspuns.',
+        a: 'Da. Scrisul, citirea și răspunsul la scrisori, 3 traduceri de scrisori pe zi, cele 16 personaje de bază și primul tău personaj propriu sunt gratuite pe iPhone și Android. Gemele opționale adaugă extra, precum extrageri de timbre, timbre de țări și un al doilea personaj propriu; cu Lettie Plus traducerea devine nelimitată și poți scrie mai departe fără să aștepți un răspuns.',
       },
       {
         q: 'De unde pot descărca Lettie?',
@@ -60,7 +60,7 @@ Aplicații precum Slowly livrează și ele scrisori în funcție de distanță. 
       },
       {
         q: 'Trebuie să vorbesc engleză pentru a folosi Lettie?',
-        a: 'Nu. Fiecare scrisoare are un buton de traducere care acoperă peste 70 de limbi, iar o atingere traduce textul chiar pe loc (o nouă atingere te întoarce la original), astfel încât poți scrie în propria ta limbă.',
+        a: 'Nu. Fiecare scrisoare are un buton de traducere care acoperă peste 70 de limbi (3 traduceri gratuite pe zi, nelimitat cu Lettie Plus), iar o atingere traduce textul chiar pe loc (o nouă atingere te întoarce la original), astfel încât poți scrie în propria ta limbă.',
       },
       {
         q: 'Când ar trebui să fac schimb de date de contact?',
@@ -302,7 +302,7 @@ Răspunde la scrisorile primite și continuă conversațiile promițătoare.
       },
       {
         q: 'Lettie începe fără fotografii?',
-        a: 'Da. Profilurile pornesc cu personaje pixelate; 16 personaje de bază sunt gratuite, iar tu îți poți crea propriul personaj dintr-un selfie sau din câteva cuvinte de descriere, primul fiind gratuit.',
+        a: 'Da. Profilurile pornesc cu personaje pixelate; 16 personaje de bază sunt gratuite, iar tu îți poți crea propriul personaj dintr-un selfie sau din câteva cuvinte de descriere.',
       },
       {
         q: 'Când ar trebui să fac schimb de date de contact?',

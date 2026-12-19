@@ -2,14 +2,14 @@
 // 「최근 24시간」 보기는 잠정치(현지 시각·덜 모인 시간)라 노출이 크게 낮게 나온다. 추세는 이 날짜별 확정치로 본다 (2026-10-20).
 const PORT = 9333; const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const days = process.argv[2] || 90;
-const url = `https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Alettie-dating.com&num_of_days=${days}&breakdown=date`;
+const url = `https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3A${process.env.GSC_SITE || 'lettie-dating.com'}&num_of_days=${days}&breakdown=date`;
 const t = await (await fetch(`http://127.0.0.1:${PORT}/json/new?${encodeURIComponent(url)}`, { method: 'PUT' })).json();
 const ws = new WebSocket(t.webSocketDebuggerUrl); let id = 0; const p = new Map();
 await new Promise((r) => (ws.onopen = r));
 ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && p.has(d.id)) { p.get(d.id)(d.result); p.delete(d.id); } };
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; p.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async (js) => (await send('Runtime.evaluate', { expression: js, returnByValue: true }))?.result?.value;
-for (let i = 0; i < 30; i++) { await sleep(1000); if (/총 노출수/.test(await ev('document.body.innerText')) && i > 8) break; }
+for (let i = 0; i < 30; i++) { await sleep(1000); if (/총 ?노출수/.test(await ev('document.body.innerText')) && i > 8) break; }
 const rows = new Map();
 for (let pg = 0; pg < 20; pg++) {
   const txt = await ev('document.body.innerText');

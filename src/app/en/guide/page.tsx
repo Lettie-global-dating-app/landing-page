@@ -1,6 +1,6 @@
 import Link from 'next/link';
+import { ArticleEnd, ArticleHeader } from '@/components/night/ArticleChrome';
 import { koEnAlternates } from '@/i18n/config';
-import Image from 'next/image';
 import { BookOpen, Globe, Heart, Shield, Users, Mail, ArrowRight, Languages, Sparkles, Download } from 'lucide-react';
 import { Metadata } from 'next';
 
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: 'Complete guide for successful pen pals: how to start, letter writing tips, cultural exchange guide, language learning methods',
   keywords: ['pen pal guide', 'letter writing', 'making global friends', 'language exchange', 'cultural exchange', 'pen pal etiquette', 'international friends'],
   alternates: {
-    canonical: 'https://lettie-dating.com/en/guide',
+    canonical: 'https://lettie-penpal.com/en/guide',
     languages: koEnAlternates('/guide'),
   },
 };
@@ -120,7 +120,7 @@ export default function GuidePage() {
     '@type': 'HowTo',
     name: 'Starting a Successful Pen Pal Relationship',
     description: 'How to communicate with friends around the world through letters and build meaningful relationships',
-    image: 'https://lettie-dating.com/lettie-og-image.png',
+    image: 'https://lettie-penpal.com/lettie-og-image.png',
     totalTime: 'PT30M',
     estimatedCost: {
       '@type': 'MonetaryAmount',
@@ -164,31 +164,10 @@ export default function GuidePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
       />
 
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
-        {/* Header */}
-        <header className="container mx-auto px-4 py-6">
-          <nav className="flex items-center justify-between md:pr-40">
-            <Link href="/en" className="flex items-center space-x-3">
-              <div className="w-10 h-10">
-                <Image
-                  src="/lettie-icon.png"
-                  alt="Lettie App Icon"
-                  className="w-10 h-10 rounded-2xl"
-                  width={40}
-                  height={40}
-                  priority
-                />
-              </div>
-              <span className="text-2xl font-bold text-gray-800">Lettie</span>
-            </Link>
-            <div className="hidden md:flex items-center space-x-8">
-              <Link href="/en" className="text-gray-600 hover:text-blue-500 transition-colors">Home</Link>
-              <Link href="/en/blog" className="text-gray-600 hover:text-blue-500 transition-colors">Blog</Link>
-              <Link href="/en/faq" className="text-gray-600 hover:text-blue-500 transition-colors">FAQ</Link>
-              <Link href="/en/guide" className="text-blue-500 font-semibold">Guide</Link>
-            </div>
-          </nav>
-        </header>
+      <div className="lt min-h-screen">
+        {/* 2026-12-20 리디자인: 홈과 같은 밤하늘 머리, 내용은 편지지 한 장 */}
+        <ArticleHeader lang="en" />
+        <div className="lt-wrap max-w-[1160px] pt-4"><div className="lt-sheet overflow-hidden">
 
         {/* Hero Section */}
         <section className="container mx-auto px-4 py-16 text-center">
@@ -327,6 +306,8 @@ export default function GuidePage() {
             </div>
           </div>
         </section>
+      </div></div>
+        <ArticleEnd lang="en" />
       </div>
     </>
   );

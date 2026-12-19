@@ -1,16 +1,16 @@
 import Link from 'next/link';
 import { koEnAlternates } from '@/i18n/config';
-import Image from 'next/image';
 import { ArrowLeft, Globe, Heart, Users, Calendar, CheckCircle } from 'lucide-react';
 import { Metadata } from 'next';
 import ReadNext from '@/components/ReadNext';
+import { ArticleEnd, ArticleHeader, ArticleTitle } from '@/components/night/ArticleChrome';
 
 export const metadata: Metadata = {
   title: { absolute: '펜팔 문화 교류, 무엇을 물을까 | Lettie' },
   description: '펜팔을 통해 세계 각국의 문화를 이해하고 교류하는 방법. 문화적 감수성을 기르고 글로벌 친구를 만드세요',
   keywords: ['문화 교류', '글로벌 문화', '펜팔 문화', '세계 문화', '국제 교류'],
   alternates: {
-    canonical: 'https://lettie-dating.com/guide/cultural-exchange',
+    canonical: 'https://lettie-penpal.com/guide/cultural-exchange',
     languages: koEnAlternates('/guide/cultural-exchange'),
   },
 };
@@ -20,53 +20,24 @@ export default function CulturalExchangeGuidePage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-dating.com' },
-      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-dating.com/guide' },
-      { '@type': 'ListItem', position: 3, name: '문화 교류', item: 'https://lettie-dating.com/guide/cultural-exchange' },
+      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-penpal.com' },
+      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-penpal.com/guide' },
+      { '@type': 'ListItem', position: 3, name: '문화 교류', item: 'https://lettie-penpal.com/guide/cultural-exchange' },
     ],
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <div className="lt min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      {/* Header */}
-      <header className="container mx-auto px-4 py-6">
-        <nav className="flex items-center justify-between md:pr-40">
-          <Link href="/" className="flex items-center space-x-3">
-            <Image
-              src="/lettie-icon.png"
-              alt="Lettie"
-              className="w-10 h-10 rounded-2xl"
-              width={40}
-              height={40}
-              priority
-            />
-            <span className="text-2xl font-bold text-gray-800">Lettie</span>
-          </Link>
-          <Link
-            href="/guide"
-            className="flex items-center gap-2 text-blue-500 hover:text-blue-600 font-semibold"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            가이드 메인으로
-          </Link>
-        </nav>
-      </header>
+      {/* 2026-12-20 리디자인: 홈과 같은 밤하늘 머리 + 제목 띠, 본문은 편지지 */}
+      <ArticleHeader lang="ko" back={{ href: '/guide', label: '가이드 메인으로' }} />
+      <ArticleTitle title={'문화 교류'} subtitle={'다양한 문화를 이해하고 교류하는 펜팔의 즐거움'}>
+        <span className="mt-6 inline-grid place-items-center w-12 h-12 rounded-xl bg-sky3 text-star [&_svg]:w-6 [&_svg]:h-6" aria-hidden><Globe /></span>
+      </ArticleTitle>
 
       {/* Content */}
-      <section className="container mx-auto px-4 py-16 max-w-4xl">
-        <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12">
-          <div className="mb-8">
-            <div className="w-16 h-16 bg-gradient-to-r from-green-400 to-green-600 rounded-2xl flex items-center justify-center mb-6">
-              <Globe className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl font-bold text-gray-800 mb-4">
-              문화 교류
-            </h1>
-            <p className="text-xl text-gray-600">
-              다양한 문화를 이해하고 교류하는 펜팔의 즐거움
-            </p>
-          </div>
+      <section className="lt-wrap max-w-[960px] -mt-16 relative">
+        <div className="lt-sheet p-6 sm:p-8 md:p-12">
 
           <div className="space-y-12">
             {/* 각국의 편지 문화 */}
@@ -346,6 +317,8 @@ export default function CulturalExchangeGuidePage() {
       </section>
 
       <ReadNext locale="ko" path="/guide/cultural-exchange" />
+
+      <ArticleEnd lang="ko" />
     </div>
   );
 }

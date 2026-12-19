@@ -21,7 +21,7 @@ export const en: HomeCopy = {
   how: [
     { t: 'Release a letter into the sky', d: 'An envelope lifts off the globe and flies for as long as the real distance to the other city. You can watch where it is on the globe while you wait.', alt: 'A letter flying over the globe' },
     { t: 'Pick up a stranger’s letter', d: 'Letters released to no one in particular float by as envelopes. Open one you like, read it, reply — and a correspondence for two begins.', alt: 'Discover screen with floating envelopes' },
-    { t: 'Translate with one tap', d: 'They write in their language, you read in yours. 70+ languages, with the original right next to the translation.', alt: 'Reading a letter with the translate button' },
+    { t: 'Translate with one tap', d: 'They write in their language, you read in yours. 70+ languages, and one tap switches between the translation and the original.', alt: 'Reading a letter with the translate button' },
     { t: 'Collect a stamp from every country', d: 'Countries your letters reach get painted on the globe, and 5+ letters with people from one country (2+ each way) put its stamp in your passport. Draw a stamp and it\'s painted fresh, pick from 103 country stamps in the shop, or get holiday stamps free for sending one letter.', alt: 'Post office — stamp album and globe' },
   ],
   newTitle: 'New in 2.0',
@@ -31,7 +31,7 @@ export const en: HomeCopy = {
     ['Discover — pick up released letters', 'Three new envelopes drift close once a day. Free is plenty; watch one ad a day for more.'],
     ['AI translation, 70+ languages', 'Open a letter and tap translate: it turns into your language right where it is, and back to the original with one tap. The app itself speaks 70+ languages too.'],
     ['Stamps painted just for you', 'Every stamp you draw is painted fresh. The stamp shop has stamps from 103 countries to stick on your letters, and holiday stamps are free for sending one letter.'],
-    ['A character instead of a photo', 'Profiles start as pixel characters. Sixteen are free, and a selfie or a few words about your look becomes your own character in the same style. Your first one is free, and the photo isn’t kept.'],
+    ['A character instead of a photo', 'Profiles start as pixel characters. Sixteen are free, and a selfie or a few words about your look becomes your own character in the same style. The photo isn’t kept.'],
     ['Today’s introductions — no swiping', 'A few introduction cards a day. No scores, no endless swiping. If someone sounds interesting, you start with one letter.'],
   ],
   cmpTitle: 'How is this different from Slowly?',
@@ -39,7 +39,7 @@ export const en: HomeCopy = {
   cmpHead: ['', 'Lettie', 'Slowly'],
   cmpRows: [
     ['First letter', 'Pick up letters strangers released (Discover)', 'Interest matching · open letters'],
-    ['Translation', 'In-app, one tap, 70+ languages, free', 'External tools or a paid feature'],
+    ['Translation', `In-app, one tap, 70+ languages. ${FACTS.translateFreePerDay} a day free, unlimited with Plus`, 'Not built in as far as we can tell (people use outside translators)'],
     ['Profile', 'Pixel character; yours drawn from a photo or words', 'Avatar builder'],
     ['Introductions', 'A few introduction cards a day', 'None (pen-pal search)'],
     ['Stamps', 'Stamps painted fresh for each draw + 103 country stamps, stick them on letters', 'Per-country stamp collecting'],
@@ -48,9 +48,9 @@ export const en: HomeCopy = {
   cmpNote: 'Based on public information as of September 2026. Slowly is a lovely app — try both and keep the one that fits.',
   faqTitle: 'Questions people ask',
   faqs: [
-    { q: 'Is Lettie free?', a: 'Yes. Writing, picking up letters, translation, the sixteen base characters and your first custom character are all free. Holiday and passport stamps are free too. Gems are only for extras like stamp draws, country stamps, more envelopes or a second character.' },
+    { q: 'Is Lettie free?', a: `Yes. Writing, picking up letters and the sixteen base characters are free, and so are ${FACTS.translateFreePerDay} letter translations a day (unlimited with Lettie Plus). Holiday and passport stamps are free too. Gems are only for extras like stamp draws, country stamps, more envelopes or having your own character drawn.` },
     { q: 'How long does a letter take to arrive?', a: 'It comes from the distance between the two countries. One to two hours within a country, a few hours to a neighbouring one, close to a day for the other side of the world. You can watch the envelope on the globe while you wait.' },
-    { q: 'Can I have a pen pal without speaking their language?', a: 'Yes. Every letter has a translate button, and the original sits next to the translation. With 70+ languages, you write in yours and they read in theirs.' },
+    { q: 'Can I have a pen pal without speaking their language?', a: 'Yes. Every letter has a translate button that turns it into your language right where it is; tap again to see the original. With 70+ languages, you write in yours and they read in theirs.' },
     { q: 'How do I get to know someone without photos?', a: 'A profile is a pixel character, a few interests and the letters themselves. A selfie or a few words about your look can become a character in the same style (the photo isn’t kept). You learn how someone thinks before what they look like.' },
   ],
   blogTitle: 'Reading',

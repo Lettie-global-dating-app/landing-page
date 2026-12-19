@@ -1245,7 +1245,7 @@ Let's meet on Lettie. Looking forward to the start of our conversation.
         titleEn: 'How to Start a Pen Pal Letter: 30 First Lines That Work',
         description: '편지를 어떻게 시작할지 막힐 때 쓰는 첫 문장·시작 문구 예시 30개. 부모님, 친구, 선생님, 연인, 군대, 생일, 감사·사과·위로 편지, 외국인 펜팔까지 상황별로 정리했습니다.',
         descriptionEn: '30 first lines for a pen pal letter, by situation: a new pen pal, a letter you picked up, someone abroad, a language partner, family. Plus a formula to reuse.',
-        date: '2025-01-18',
+        date: '2025-09-18',
         readTime: '5분',
         readTimeEn: '8 min',
         category: '가이드',
@@ -1253,8 +1253,8 @@ Let's meet on Lettie. Looking forward to the start of our conversation.
         image: '/letter-writing.png',
         author: 'Lettie',
         keywords: ['편지 첫 문장', '편지 시작', '편지 시작하는 법', '편지 첫 문장 예시', '편지 시작 문구', '편지 첫문장', '편지 인사말', '첫 편지', '펜팔 첫 편지'],
-        updated: '2026-10-11',
-        updatedEn: '2026-10-11',
+        updated: '2026-12-19',
+        updatedEn: '2026-12-19',
         keywordsEn: ['how to start a pen pal letter', 'how to start a pen pal', 'first letter to a pen pal', 'how to start a letter', 'first line of a letter examples', 'pen pal first letter'],
         faq: [
             { q: '편지 첫 문장은 어떻게 시작하나요?', a: '인사말보다 지금 이 편지를 쓰게 된 장면이나 이유 하나로 시작하세요. "오늘 퇴근길에 네가 좋아하던 빵집이 문을 닫은 걸 봤어."처럼 구체적인 한 장면이 첫 줄로 가장 잘 읽힙니다.' },
@@ -1353,7 +1353,7 @@ Let's meet on Lettie. Looking forward to the start of our conversation.
 
 ### 좋은 첫 편지의 구성 요소
 
-**자기소개**: 간단하면서도 흥미로운 자기소개로 시작하세요. 이름, 나이, 거주 지역과 함께 당신을 특별하게 만드는 한두 가지 특징을 언급하면 좋습니다.
+**자기소개**: 첫 문장의 장면 다음에 짧게 덧붙이세요. 이름, 나이, 거주 지역과 함께 당신을 특별하게 만드는 한두 가지 특징을 언급하면 좋습니다.
 
 **관심사 공유**: 취미, 좋아하는 음악, 영화, 책 등을 공유하세요. 공통 관심사는 대화를 이어가는 좋은 시작점이 됩니다.
 
@@ -1385,7 +1385,7 @@ Let's meet on Lettie. Looking forward to the start of our conversation.
 
 ### 번갈아 쓰는 규칙
 
-Lettie에서는 내 편지가 도착하고 상대의 답장이 올 때까지 다음 편지를 쓸 수 없습니다. 이 기다림이 서로를 충분히 알아가는 시간을 보장합니다.
+Lettie는 기본이 번갈아 쓰기입니다. 내가 보낸 편지의 답장을 받아야 다음 편지를 씁니다. 내 편지가 도착하고 3일이 지나도 답이 없으면 한 통을 더 보낼 수 있고, Lettie Plus는 기다리지 않고 이어 쓸 수 있습니다. 이 기다림이 서로를 알아가는 시간이 됩니다.
 
 ### 프라이버시 보호
 
@@ -1410,6 +1410,8 @@ Lettie에서는 내 편지가 도착하고 상대의 답장이 올 때까지 다
 편지는 세상을 더 넓게 보는 창입니다. Lettie와 함께라면 안전하고 의미 있는 글로벌 편지 친구를 만들어갈 수 있습니다. 지금 바로 첫 편지를 작성해보세요!
 
 **Lettie에서 당신을 기다리는 전 세계 친구들을 만나보세요.**
+
+*2026년 12월 19일에 발행일(이 글이 사이트에 처음 실린 2025년 9월 18일)과 번갈아 쓰기 규칙(답이 없으면 3일 뒤 한 통 더)을 바로잡았습니다.*
     `,
         contentEn: `
 # How to start a pen pal letter
@@ -1484,7 +1486,7 @@ For what to say in the letters after the first one, see [What to Write to a Pen 
 
 - **Letters take time to arrive.** A letter flies across a globe and lands in ${FACTS.deliveryHours.min} to ${FACTS.deliveryHours.max} hours depending on the distance between the two countries, so the first line is the first thing someone opens after a wait.
 - **Write in your own language.** Letters are translated into the reader's language (${FACTS.languagesRounded} languages), so the scene matters more than perfect grammar.
-- **You take turns.** After you send a letter, you write again once their reply arrives.
+- **You take turns.** After you send a letter, you write again once their reply arrives. If three days pass after your letter lands with no reply, you can send one more; Lettie Plus skips the wait.
 - **No profile photos.** People see a pixel character instead of a face, so your first line does more of the introducing.
 - **You can answer a stranger's letter.** Discover hands you envelopes other people released; replying to one is the easiest first letter there is. See [7 first-letter examples for replying to a letter you picked up](/en/blog/first-letter-examples-discover).
 
@@ -1495,6 +1497,8 @@ For what to say in the letters after the first one, see [What to Write to a Pen 
 **Don't:** ask for personal contact details or photos early; push political or religious views; disappear without a word. A one-line "busy month, writing soon" is kinder than silence.
 
 **Start your first letter on [Lettie](/en/penpal-app). Free on iPhone and Android.**
+
+*First published in Korean on September 18, 2025; the English version followed on October 27, 2025. On December 19, 2026 we corrected the publication date and the turn-taking rule (one more letter after three days without a reply).*
     `
     },
     'penpal-culture-guide': {
@@ -4722,7 +4726,7 @@ Get past letter three and the correspondence usually finds its own momentum.
         description: 'Slowly와 Lettie는 둘 다 편지가 거리만큼 걸려 도착하는 앱입니다. 목적, 첫 편지를 만나는 방식, 번역, 프로필, 매칭 — 다섯 가지 축으로 솔직하게 비교했습니다.',
         descriptionEn: 'Slowly and Lettie both deliver letters by distance. We compare them on purpose, first letters, translation, profiles and matching, and who each one suits.',
         date: '2026-09-20',
-        updated: '2026-10-03',
+        updated: '2026-12-18',
         readTime: '8분',
         readTimeEn: '8 min',
         category: '비교',
@@ -4732,15 +4736,15 @@ Get past letter three and the correspondence usually finds its own momentum.
         keywords: ['Slowly', '슬로울리', 'Slowly 대안', 'Slowly 비슷한 앱', '느린 편지 앱', '펜팔 앱 비교', '편지 펜팔 앱', 'Lettie', '레티', '편지 번역 앱', '지구본 편지'],
         keywordsEn: ['Slowly app', 'Slowly alternative', 'apps like Slowly', 'Slowly vs Lettie', 'slow letter app', 'pen pal app comparison', 'letter pen pal app', 'pen pal app with translation'],
         faq: [
-            { q: 'Lettie와 Slowly의 가장 큰 차이는 무엇인가요?', a: '첫 편지를 시작하는 방식입니다. Slowly는 관심사 매칭과 공개 편지로 상대를 찾고, Lettie는 남이 하늘에 띄운 편지를 발견에서 주워 답장하는 데서 시작합니다. 여기에 앱 안 무료 번역(70개 넘는 언어), 사진이나 글로 그려 주는 픽셀 캐릭터, 하루 몇 장의 소개 카드가 더해집니다.' },
+            { q: 'Lettie와 Slowly의 가장 큰 차이는 무엇인가요?', a: `첫 편지를 시작하는 방식입니다. Slowly는 관심사 매칭과 공개 편지로 상대를 찾고, Lettie는 남이 하늘에 띄운 편지를 발견에서 주워 답장하는 데서 시작합니다. 여기에 앱 안 번역(70개 넘는 언어, 하루 ${FACTS.translateFreePerDay}번 무료·Plus 무제한), 사진이나 글로 그려 주는 픽셀 캐릭터, 하루 몇 장의 소개 카드가 더해집니다.` },
             { q: 'Lettie에도 Slowly처럼 편지가 거리만큼 걸려 도착하나요?', a: '네. 두 나라 사이 거리로 구간을 정해 최소 1시간, 최대 24시간이 걸립니다. 서울에서 도쿄는 3~6시간, 뉴욕은 12~24시간입니다.' },
-            { q: 'Lettie의 번역은 유료인가요?', a: '아니요. 편지 안의 번역 버튼으로 70개 넘는 언어를 무료로 번역하며, 그 자리에서 번역으로 바뀌고 버튼 하나로 원문과 오갑니다.' },
+            { q: 'Lettie의 번역은 유료인가요?', a: `하루 ${FACTS.translateFreePerDay}번까지 무료이고, Lettie Plus(선택 구독)는 제한이 없습니다. 편지 안의 번역 버튼으로 70개 넘는 언어를 번역하며, 그 자리에서 번역으로 바뀌고 버튼 하나로 원문과 오갑니다.` },
             { q: 'Slowly에서 Lettie로 옮기면 무엇이 달라지나요?', a: '첫 편지를 매칭 카드로 받는 대신, 발견 탭에서 남이 하늘에 띄운 편지를 주워 읽고 답장할 수 있습니다. 프로필은 사진 대신 16종의 픽셀 캐릭터로 시작합니다.' },
         ],
         faqEn: [
-            { q: 'What is the biggest difference between Lettie and Slowly?', a: 'How the first letter starts. Slowly finds you a pen pal through interest matching and open letters; Lettie starts with picking up a letter a stranger released into the sky (Discover) and replying. On top of that: free in-app translation in 70+ languages, a pixel character drawn from your description, and a few introduction cards a day. Photo-free character profiles and turn-taking letters.' },
+            { q: 'What is the biggest difference between Lettie and Slowly?', a: `How the first letter starts. Slowly finds you a pen pal through interest matching and open letters; Lettie starts with picking up a letter a stranger released into the sky (Discover) and replying. On top of that: in-app translation in 70+ languages (${FACTS.translateFreePerDay} a day free, unlimited with Plus), a pixel character drawn from your description, and a few introduction cards a day. Photo-free character profiles and turn-taking letters.` },
             { q: 'Do letters in Lettie take time to arrive like in Slowly?', a: 'Yes. Delivery time comes from the distance between the two countries: at least 1 hour, at most 24 hours. Seoul to Tokyo takes 3–6 hours; Seoul to New York 12–24 hours.' },
-            { q: 'Is translation in Lettie paid?', a: 'No. A translate button inside each letter covers 70+ languages for free; the letter turns into your language in place and switches back to the original with one tap.' },
+            { q: 'Is translation in Lettie paid?', a: `Up to ${FACTS.translateFreePerDay} translations a day are free; Lettie Plus, an optional subscription, has no limit. A translate button inside each letter covers 70+ languages; the letter turns into your language in place and switches back to the original with one tap.` },
             { q: 'What changes if I move from Slowly to Lettie?', a: 'Instead of only receiving match cards, you can pick up letters strangers released into the sky in the Discover tab and reply. Profiles start as one of sixteen pixel characters instead of a photo.' },
         ],
         content: `
@@ -4760,7 +4764,7 @@ Get past letter three and the correspondence usually finds its own momentum.
 
 Slowly는 처음부터 끝까지 **펜팔** 앱입니다. 관심사 매칭과 공개 편지로 취미가 맞는 사람을 직접 찾아 오래 편지를 주고받습니다.
 
-Lettie도 **펜팔 앱**입니다. 다른 점은 첫 편지를 남이 띄운 편지를 주워서 시작한다는 것, 번역이 앱 안에서 무료라는 것, 그리고 하루 몇 장의 소개 카드가 온다는 것입니다. 스와이프와 점수는 없습니다. 검색해서 상대를 고르기보다 편지 한 통을 읽고 마음이 움직이면 답장하는 쪽을 원하는 사람을 위한 자리입니다.
+Lettie도 **펜팔 앱**입니다. 다른 점은 첫 편지를 남이 띄운 편지를 주워서 시작한다는 것, 번역이 앱 안에 있다는 것(하루 ${FACTS.translateFreePerDay}번 무료), 그리고 하루 몇 장의 소개 카드가 온다는 것입니다. 스와이프와 점수는 없습니다. 검색해서 상대를 고르기보다 편지 한 통을 읽고 마음이 움직이면 답장하는 쪽을 원하는 사람을 위한 자리입니다.
 
 ## 2. 첫 편지를 어떻게 만나나 — 매칭 vs 발견
 
@@ -4770,17 +4774,17 @@ Lettie의 첫 편지는 대부분 **발견**에서 시작합니다. 누구에게
 
 ## 3. 번역 — 언어의 벽을 어디서 넘느냐
 
-이 차이가 가장 큽니다. Lettie는 편지를 열면 **번역 버튼이 앱 안에 있고, 70개 넘는 언어**를 한 번에 번역해 그 자리에서 보여 주고, 버튼 하나로 원문과 오갑니다. 무료 사용자도 씁니다. 상대는 자기 말로 쓰고 나는 내 말로 읽는 것이 기본 경험입니다.
+Lettie는 편지를 열면 **번역 버튼이 앱 안에 있고, 70개 넘는 언어**를 한 번에 번역해 그 자리에서 보여 주고, 버튼 하나로 원문과 오갑니다. 무료 사용자는 하루 ${FACTS.translateFreePerDay}번, Lettie Plus는 제한 없이 씁니다. 상대는 자기 말로 쓰고 나는 내 말로 읽는 것이 기본 경험입니다.
 
-Slowly는 편지 번역이 기본 경험에 들어 있지 않습니다. 외부 번역기를 오가거나 유료 기능을 쓰게 됩니다. 같은 언어권 펜팔이라면 전혀 문제가 아니지만, "언어가 달라도 상관없이" 사람을 만나고 싶다면 체감 차이가 큽니다.
+Slowly가 편지 번역을 어떻게 하는지는 공개된 정보로 확인하지 못해 이 비교에서 뺐습니다. 같은 언어권 펜팔이라면 번역은 문제가 되지 않습니다. "언어가 달라도 상관없이" 사람을 만나고 싶다면 두 앱에서 편지 한 통씩 번역해 보고 고르세요.
 
 ## 4. 프로필 — 아바타 조합 vs 글로 그리는 캐릭터
 
-Slowly의 아바타는 부품을 조합해 만듭니다. Lettie는 기본 픽셀 캐릭터 16종을 무료로 쓰고, **사진 한 장이나 생김새 몇 줄로 같은 그림체의 나만의 캐릭터를 그려 줍니다**(첫 캐릭터 무료, 사진은 그리는 데만 쓰고 저장하지 않음). 상대에게 보이는 프로필에 사진은 없습니다.
+Slowly의 아바타는 부품을 조합해 만듭니다. Lettie는 기본 픽셀 캐릭터 16종을 무료로 쓰고, **사진 한 장이나 생김새 몇 줄로 같은 그림체의 나만의 캐릭터를 그려 줍니다**(사진은 그리는 데만 쓰고 저장하지 않음). 상대에게 보이는 프로필에 사진은 없습니다.
 
-## 5. 매칭 — 없음 vs 하루 몇 장
+## 5. 매칭 — 검색·자동 매칭 vs 하루 몇 장
 
-Slowly는 펜팔 검색으로 상대를 찾습니다. Lettie는 하루 몇 장의 소개 카드가 오고, 마음에 들면 편지를 씁니다. 무한 스와이프가 아니라 **하루치**라서, 고르는 데 쓰는 시간보다 쓰는 데 쓰는 시간이 깁니다.
+Slowly는 펜팔 검색과 자동 매칭으로 상대를 찾습니다. Lettie는 하루 몇 장의 소개 카드가 오고, 마음에 들면 편지를 씁니다. 무한 스와이프가 아니라 **하루치**라서, 고르는 데 쓰는 시간보다 쓰는 데 쓰는 시간이 깁니다.
 
 ## 표로 정리하면
 
@@ -4789,7 +4793,7 @@ Slowly는 펜팔 검색으로 상대를 찾습니다. Lettie는 하루 몇 장�
 | 시작 방식 | 편지가 찾아온다 (발견·소개 카드) | 직접 찾는다 (관심사 매칭·공개 편지) |
 | 첫 편지 | 남이 띄운 편지를 골라 줍는다 | 관심사 매칭·공개 편지 |
 | 배달 | 실제 거리 기준 1~24시간 | 실제 거리 기준 |
-| 번역 | 앱 안에서 한 번에, 70개 넘는 언어, 무료 | 외부 도구 또는 유료 |
+| 번역 | 앱 안에서 한 번에, 70개 넘는 언어, 하루 ${FACTS.translateFreePerDay}번 무료(Plus 무제한) | 공개 정보로 확인하지 못함 |
 | 프로필 | 픽셀 캐릭터, 사진이나 글로 내 캐릭터 | 아바타 조합 |
 | 소개 | 하루 몇 장의 소개 카드 | 없음 (펜팔 검색) |
 | 우표 | 나라별 우표 + 뽑을 때마다 새로 그리는 우표 + 우표 가게 103개 나라 | 나라별·기념 우표 |
@@ -4806,7 +4810,7 @@ Slowly는 펜팔 검색으로 상대를 찾습니다. Lettie는 하루 몇 장�
 
 Lettie는 Slowly보다 작습니다. 특정 나라의 특정 취미를 가진 사람을 오늘 밤 당장 찾는 일은 Slowly가 낫습니다. 저희가 가진 건 번역과 발견, 그리고 편지가 지구본 위를 실제로 날아가는 그림입니다. 그게 필요하다면 한 통 띄워 보세요. 내일 아침 누군가 읽습니다.
 
-*비교는 2026년 9월 기준 공개된 정보를 바탕으로 했습니다. Slowly의 기능이 바뀌었다면 알려 주세요 — 고치겠습니다.*
+*비교는 2026년 9월 기준 공개된 정보를 바탕으로 했습니다. 12월 18일에 Lettie 번역의 무료 범위(하루 ${FACTS.translateFreePerDay}번)를 바로잡고, 근거를 확인하지 못한 Slowly 번역 설명을 뺐습니다. Slowly의 기능이 바뀌었다면 알려 주세요 — 고치겠습니다.*
 `,
         contentEn: `
 # Lettie vs Slowly: two slow-letter apps, one real difference
@@ -4825,7 +4829,7 @@ From here they diverge on five things.
 
 Slowly is a **pen-pal** app end to end. The goal is a long correspondence with someone who shares your interests, found through interest matching and open letters.
 
-Lettie is a pen-pal app too. What differs is how it starts: you pick up a letter a stranger released into the sky and reply, translation is free inside the app, and a few introduction cards arrive each day. No swiping, no scores. It's for people who would rather read one letter and answer it than search a directory for someone to write to.
+Lettie is a pen-pal app too. What differs is how it starts: you pick up a letter a stranger released into the sky and reply, translation is built into the app (${FACTS.translateFreePerDay} a day free), and a few introduction cards arrive each day. No swiping, no scores. It's for people who would rather read one letter and answer it than search a directory for someone to write to.
 
 ## 2. How you meet your first letter — matching vs Discover
 
@@ -4835,15 +4839,15 @@ Most first letters on Lettie start in **Discover.** Letters released to no one i
 
 ## 3. Translation — where you cross the language line
 
-This is the biggest gap. On Lettie the **translate button is inside the letter, covers 70+ languages,** and shows the original next to the translation. Free users get it. The default experience is: they write in their language, you read in yours.
+On Lettie the **translate button is inside the letter and covers 70+ languages:** the letter turns into your language in place, and one tap switches back to the original. Free users get ${FACTS.translateFreePerDay} translations a day; Lettie Plus has no limit. The default experience is: they write in their language, you read in yours.
 
-Slowly doesn't put letter translation in the base experience; you go out to another tool or use a paid feature. That's a non-issue if your pen pal shares your language, and a big deal if you want to meet people regardless of language.
+We couldn't confirm from public information how Slowly handles letter translation, so we've left it out of this comparison. It's a non-issue if your pen pal shares your language. If you want to meet people regardless of language, translate one letter in each app before you choose.
 
 ## 4. Profiles — avatar builder vs a character drawn from words
 
-Slowly's avatars are assembled from parts. Lettie gives you sixteen pixel characters for free and **draws your own in the same style from a selfie or a few words about how you look** (the first one is free; the photo is used only for the drawing and isn't stored). No photo appears on the profile other people see.
+Slowly's avatars are assembled from parts. Lettie gives you sixteen pixel characters for free and **draws your own in the same style from a selfie or a few words about how you look** (the photo is used only for the drawing and isn't stored). No photo appears on the profile other people see.
 
-## 5. Matching — none vs a few a day
+## 5. Matching — search and auto-match vs a few a day
 
 Slowly finds pen pals through search and matching. Lettie sends a few introduction cards a day; if you like one, you write. It's a daily handful rather than an endless swipe, so you spend more time writing than choosing.
 
@@ -4854,7 +4858,7 @@ Slowly finds pen pals through search and matching. Lettie sends a few introducti
 | How it starts | Letters come to you (Discover, introduction cards) | You search (interest matching, open letters) |
 | First letter | Pick up letters strangers released | Interest matching · open letters |
 | Delivery | 1–24 h by real distance | By real distance |
-| Translation | In-app, one tap, 70+ languages, free | External tools or paid |
+| Translation | In-app, one tap, 70+ languages; ${FACTS.translateFreePerDay} a day free (unlimited with Plus) | Not confirmed from public information |
 | Profile | Pixel character; yours drawn from a photo or words | Avatar builder |
 | Introductions | A few introduction cards a day | None (pen-pal search) |
 | Stamps | Country stamps + stamps painted fresh for each draw + a 103-country stamp shop | Country & seasonal stamps |
@@ -4871,19 +4875,19 @@ Slowly finds pen pals through search and matching. Lettie sends a few introducti
 
 Lettie is smaller than Slowly. If you need to find someone in a specific small country with a specific hobby tonight, Slowly wins. What we have is translation, Discover, and a letter that really flies across a globe. If that's what you're after, release one tonight. Someone reads it tomorrow morning.
 
-*Based on public information as of September 2026. If Slowly has changed, tell us and we'll fix it.*
+*Based on public information as of September 2026. On December 18 we corrected Lettie's free translation limit (${FACTS.translateFreePerDay} a day) and removed a claim about Slowly's translation we couldn't confirm. If Slowly has changed, tell us and we'll fix it.*
 `,
     },
     'slowly-alternatives-2026': {
         id: 'slowly-alternatives-2026',
-        title: 'Slowly 대안 앱 6가지 비교 (2026) — 느린 편지, 펜팔, 언어 교환',
-        titleEn: '6 Slowly alternatives compared (2026): slow letters, pen pals, language exchange',
-        seoTitle: 'Slowly 대안 앱 6가지 비교 (2026)',
-        seoTitleEn: '6 Slowly Alternatives Compared (2026)',
-        description: 'Slowly가 아쉬웠던 이유별로 고른 대안 6가지. Lettie, InterPals, HelloTalk, Tandem, Penpal World, Ablo를 목적·번역·안전·비용 축으로 비교합니다.',
-        descriptionEn: 'Apps like Slowly in 2026: Lettie, InterPals, HelloTalk, Tandem, Penpal World and Ablo, compared on purpose, translation, safety and cost.',
+        title: 'Slowly 대안 앱 5가지 비교 (2026) — 느린 편지, 펜팔, 언어 교환',
+        titleEn: '5 Slowly alternatives compared (2026): slow letters, pen pals, language exchange',
+        seoTitle: 'Slowly 대안 앱 5가지 비교 (2026)',
+        seoTitleEn: '5 Slowly Alternatives Compared (2026)',
+        description: 'Slowly가 아쉬웠던 이유별로 고른 대안 5가지. Lettie, InterPals, HelloTalk, Tandem, Penpal World를 목적·번역·안전·비용 축으로 비교합니다.',
+        descriptionEn: 'Apps like Slowly in 2026: Lettie, InterPals, HelloTalk, Tandem and Penpal World, compared on purpose, translation, safety and cost.',
         date: '2026-09-21',
-        updated: '2026-10-23',
+        updated: '2026-12-16',
         readTime: '9분',
         readTimeEn: '9 min',
         category: '비교',
@@ -4894,18 +4898,18 @@ Lettie is smaller than Slowly. If you need to find someone in a specific small c
         keywordsEn: ['Slowly alternatives', 'apps like Slowly', 'Slowly app alternative 2026', 'best pen pal apps', 'slow letter apps', 'language exchange apps', 'InterPals alternative', 'HelloTalk vs Tandem'],
         faq: [
             { q: 'Slowly와 가장 비슷한 앱은 무엇인가요?', a: '편지가 거리만큼 걸려 도착한다는 핵심이 같은 앱은 Lettie입니다(이 글을 쓴 팀의 앱이고, 아직 사람이 적습니다). 언어 교환이 목적이면 HelloTalk·Tandem, 이메일 펜팔이면 InterPals가 가깝습니다.' },
-            { q: 'Slowly 대안 앱들은 무료인가요?', a: '이 글의 여섯 앱 모두 무료로 시작할 수 있습니다. 차이는 유료 항목입니다. Lettie는 번역과 기념일·여권 우표가 무료이고 우표 뽑기·나라 우표·두 번째 캐릭터·Lettie Plus가 유료 항목입니다.' },
+            { q: 'Slowly 대안 앱들은 무료인가요?', a: '이 글의 다섯 앱 모두 무료로 시작할 수 있습니다. 차이는 유료 항목입니다. Lettie는 편지 번역(하루 3번)과 기념일·여권 우표가 무료이고 우표 뽑기·나라 우표·내 캐릭터 그리기·Lettie Plus(번역 무제한)가 유료 항목입니다.' },
             { q: '사진 없이 시작할 수 있는 펜팔 앱이 있나요?', a: 'Lettie는 사진 대신 픽셀 캐릭터로 시작하며, 처음 만나는 사람에게 사진이 보이지 않습니다.' },
         ],
         faqEn: [
             { q: 'Which app is most similar to Slowly?', a: 'Lettie keeps the same core: letters take time to arrive based on distance (it is our app, and still small). For language exchange HelloTalk and Tandem are closer; for email-style pen pals, InterPals.' },
-            { q: 'Are the Slowly alternatives free?', a: 'All six apps in this article are free to start. The difference is what is paid: in Lettie translation and holiday and passport stamps are free, while stamp draws, country stamps, a second custom character and Lettie Plus are paid extras.' },
+            { q: 'Are the Slowly alternatives free?', a: 'All five apps in this article are free to start. The difference is what is paid: in Lettie letter translation (3 a day) and holiday and passport stamps are free, while stamp draws, country stamps, drawing your own character and Lettie Plus (unlimited translation) are paid extras.' },
             { q: 'Is there a pen-pal app that works without photos?', a: 'Lettie starts every profile as a pixel character, and no photograph is shown to someone you meet for the first time.' },
         ],
         content: `
-# Slowly 대안 앱 6가지 비교 (2026)
+# Slowly 대안 앱 5가지 비교 (2026)
 
-> **먼저 밝혀 둡니다.** 이 글은 Lettie를 만드는 팀이 썼고, 여섯 앱 가운데 하나가 저희 앱입니다. Lettie는 표 맨 아래에 두고 단점도 적었습니다. Lettie는 아직 작은 앱입니다(${koDate(COMMUNITY.asOf)} 기준 ${COMMUNITY.countries}개 나라 ${COMMUNITY.users}명).
+> **먼저 밝혀 둡니다.** 이 글은 Lettie를 만드는 팀이 썼고, 다섯 앱 가운데 하나가 저희 앱입니다. Lettie는 표 맨 아래에 두고 단점도 적었습니다. Lettie는 아직 작은 앱입니다(${koDate(COMMUNITY.asOf)} 기준 ${COMMUNITY.countries}개 나라 ${COMMUNITY.users}명).
 
 Slowly를 쓰다가 다른 앱을 찾는 이유는 대개 셋 중 하나입니다. **언어가 안 맞아서**, **편지할 상대를 찾는 게 일이라서**, 아니면 **답장이 끊겨서**. 이유가 다르면 답도 다릅니다. 그리고 느린 편지 자체가 좋고 언어가 같다면, Slowly를 계속 쓰는 게 맞을 때가 많습니다.
 
@@ -4918,16 +4922,14 @@ Slowly를 쓰다가 다른 앱을 찾는 이유는 대개 셋 중 하나입니�
 | **HelloTalk** | 원어민 교정 채팅 | 내장 | 즉시 | 언어 교환 |
 | **Tandem** | 화상·음성 언어 교환 | 내장 | 즉시 | 언어 교환 |
 | **Penpal World** | 오래된 펜팔 매칭 | 없음 | 즉시 | 펜팔 |
-| **Ablo** | 자동 번역 채팅 | 내장 | 즉시 | 가벼운 대화 |
-| **Lettie** (저희 앱) | 지구본 위를 날아가는 편지, 발견에서 줍기. 아직 작다 | 앱 안, 70개 넘는 언어, 무료 | 거리 기준 1~24h | 펜팔 |
+| **Lettie** (저희 앱) | 지구본 위를 날아가는 편지, 발견에서 줍기. 아직 작다 | 앱 안, 70개 넘는 언어, 하루 3번 무료(Plus 무제한) | 거리 기준 1~24h | 펜팔 |
 
-## 1. 언어가 벽이었다면 → HelloTalk, Ablo, Lettie
+## 1. 언어가 벽이었다면 → HelloTalk, Lettie
 
 Slowly에서 가장 자주 나오는 아쉬움이 번역입니다. 편지를 복사해 번역기에 붙였다가 다시 돌아오는 왕복이 편지 한 통마다 반복됩니다.
 
 - **HelloTalk**는 채팅이지만 문장 단위 교정과 번역이 붙어 있어 언어 학습 목적이면 가장 효율이 좋습니다. 대신 "편지"의 호흡은 없습니다.
-- **Ablo**는 모든 메시지가 자동 번역되는 채팅입니다. 가볍게 여러 나라 사람과 이야기해 보고 싶을 때. 깊이는 기대하지 않는 게 좋습니다.
-- **[Lettie](/penpal-app)**(저희 앱)는 편지를 열면 번역 버튼이 그 자리에 있습니다. 70개 넘는 언어, 버튼 하나로 번역과 원문을 오갑니다. 편지가 거리만큼 시간이 걸려 도착하는 느린 구조는 Slowly와 같습니다. 다만 사람이 적어 상대를 고르는 폭은 Slowly보다 좁습니다.
+- **[Lettie](/penpal-app)**(저희 앱)는 편지를 열면 번역 버튼이 그 자리에 있습니다. 70개 넘는 언어, 버튼 하나로 번역과 원문을 오갑니다(무료 하루 3번, Plus 무제한). 편지가 거리만큼 시간이 걸려 도착하는 느린 구조는 Slowly와 같습니다. 다만 사람이 적어 상대를 고르는 폭은 Slowly보다 좁습니다.
 
 ## 2. 상대를 찾는 게 일이었다면 → InterPals, Lettie
 
@@ -4954,12 +4956,12 @@ Slowly에서 가장 자주 나오는 아쉬움이 번역입니다. 편지를 복
 - 언어 학습이면 **HelloTalk**, 말하기 연습이면 **Tandem**
 - 언어가 다른 사람과 편지를 쓰고 싶고 작은 곳도 괜찮다면 **Lettie**(저희 앱)
 
-*2026년 10월 기준 공개 정보로 썼습니다. 틀린 부분이 있으면 알려 주세요.*
+*2026년 10월 기준 공개 정보로 썼습니다. 12월 16일에 2022년 9월 서비스를 끝낸 Ablo를 목록에서 뺐습니다. 틀린 부분이 있으면 알려 주세요.*
 `,
         contentEn: `
-# 6 Slowly alternatives compared (2026)
+# 5 Slowly alternatives compared (2026)
 
-> **Disclosure first.** This article is written by the team that makes Lettie, and one of the six apps is ours. Lettie sits at the bottom of the table, with its downsides. It is still a small app (${COMMUNITY.users} people in ${COMMUNITY.countries} countries as of ${enDate(COMMUNITY.asOf)}).
+> **Disclosure first.** This article is written by the team that makes Lettie, and one of the five apps is ours. Lettie sits at the bottom of the table, with its downsides. It is still a small app (${COMMUNITY.users} people in ${COMMUNITY.countries} countries as of ${enDate(COMMUNITY.asOf)}).
 
 People leave Slowly for one of three reasons: **the language gap**, **finding someone to write to feels like work**, or **replies drying up**. Different reasons, different answers. And if you love slow letters and share a language with your pen pals, staying on Slowly is often the right call.
 
@@ -4972,16 +4974,14 @@ People leave Slowly for one of three reasons: **the language gap**, **finding so
 | **HelloTalk** | Chat with native-speaker corrections | Built in | Instant | Language exchange |
 | **Tandem** | Voice & video language exchange | Built in | Instant | Language exchange |
 | **Penpal World** | Old-school pen-pal matching | None | Instant | Pen pals |
-| **Ablo** | Auto-translated chat | Built in | Instant | Light conversation |
-| **Lettie** (ours) | Letters fly across a globe; pick up strangers' letters. Still small | In-app, 70+ languages, free | 1–24 h by distance | Pen pals |
+| **Lettie** (ours) | Letters fly across a globe; pick up strangers' letters. Still small | In-app, 70+ languages, 3 free a day (unlimited with Plus) | 1–24 h by distance | Pen pals |
 
-## 1. If language was the wall → HelloTalk, Ablo, Lettie
+## 1. If language was the wall → HelloTalk, Lettie
 
 The most common complaint about Slowly is translation: copy the letter out to a translator, paste it back, repeat for every letter.
 
 - **HelloTalk** is chat, but sentence-level corrections and translation make it the most efficient tool if learning is the goal. No letter rhythm, though.
-- **Ablo** auto-translates every message. Good for casually talking to people in many countries; don't expect depth.
-- **[Lettie](/en/penpal-app)** (ours) puts the translate button inside the letter — 70+ languages, one tap switches between the translation and the original. The slow, distance-based delivery is the same idea as Slowly. With far fewer people, though, you have less choice of who to write to.
+- **[Lettie](/en/penpal-app)** (ours) puts the translate button inside the letter — 70+ languages, one tap switches between the translation and the original (3 free a day, unlimited with Plus). The slow, distance-based delivery is the same idea as Slowly. With far fewer people, though, you have less choice of who to write to.
 
 ## 2. If finding someone to write to felt like work → InterPals, Lettie
 
@@ -5008,7 +5008,7 @@ One note, because this follows you to the next app: replies die mostly because t
 - Language learning → **HelloTalk**; speaking practice → **Tandem**
 - You want letters with people in other languages and don't mind a small place → **Lettie** (ours)
 
-*Based on public information as of October 2026. Corrections welcome.*
+*Based on public information as of October 2026. On December 16 we removed Ablo, which shut down in September 2022. Corrections welcome.*
 `,
     },
     'letter-delivery-time-by-distance': {
@@ -5265,7 +5265,7 @@ After you send, the envelope lifts off the globe. It takes hours to land, and th
         description: '언어가 다른 사람과 편지를 주고받으려면 번역이 어디에 붙어 있느냐가 전부입니다. 앱 안 번역·외부 번역기·유료 번역의 차이, 번역이 잘 되게 쓰는 법, Lettie가 70개 넘는 언어를 처리하는 방식.',
         descriptionEn: 'Writing to a pen pal in another language? In-app, external and paid translation compared, how to write so it translates well, and Lettie\'s 70+ languages.',
         date: '2026-09-21',
-        updated: '2026-10-18',
+        updated: '2026-12-17',
         readTime: '6분',
         readTimeEn: '6 min',
         category: '가이드',
@@ -5274,18 +5274,52 @@ After you send, the envelope lifts off the globe. It takes hours to land, and th
         author: 'Lettie',
         keywords: ['번역 펜팔 앱', '자동 번역 펜팔', '외국인 친구 앱 번역', '편지 번역 앱', '70개 언어 번역', '언어 달라도 펜팔', 'Lettie 번역'],
         keywordsEn: ['pen pal app with translation', 'auto translate pen pal app', 'letter translation app', 'talk to foreigners without knowing language', 'pen pal app 70 languages', 'Lettie translation'],
+        faq: [
+            { q: 'Slowly처럼 느린 편지인데 번역도 되는 앱이 있나요?', a: `네. Lettie는 편지가 거리만큼 1~24시간 걸려 도착하고, 편지 안의 버튼으로 70개 넘는 언어를 번역합니다(하루 ${FACTS.translateFreePerDay}번 무료). Kindredly도 읽지 못하는 언어의 편지에 번역 키가 붙고, penfolk는 채팅 대신 느린 편지를 고를 수 있고 문법 설명이 붙는 스마트 번역은 월 $2.99 요금제에 들어 있습니다. 2026년 12월 17일 각 앱의 공개 안내로 확인했습니다.` },
+            { q: 'Lettie의 번역은 무료인가요?', a: `하루 ${FACTS.translateFreePerDay}번까지 무료이고, 한국 시간 오전 9시에 다시 채워집니다. 같은 날 같은 글을 다시 번역하는 것은 세지 않습니다. Lettie Plus(선택 구독)는 제한이 없습니다.` },
+            { q: '한국어만 할 줄 알아도 외국인 펜팔을 할 수 있나요?', a: '네. 한국어로 쓰면 상대는 번역 버튼을 눌러 자기 말로 읽고, 나도 상대의 편지를 한국어로 읽습니다. 보내기 전에 내 글을 상대의 언어로 바꿔 둘 수도 있습니다.' },
+            { q: 'Lettie에는 사람이 얼마나 있나요?', a: `${koDate(COMMUNITY.asOf)} 기준 ${COMMUNITY.countries}개국에서 ${COMMUNITY.users.toLocaleString('ko-KR')}명이 가입했습니다. Slowly나 HelloTalk보다 훨씬 작은 앱이라, 특정 나라나 취미로 상대를 골라 찾고 싶다면 큰 앱이 더 맞습니다.` },
+        ],
+        faqEn: [
+            { q: 'Is there an app like Slowly with built-in translation?', a: `Yes. On Lettie letters take 1 to 24 hours to arrive, by distance, and a button inside each letter translates it across 70+ languages (${FACTS.translateFreePerDay} a day free). Kindredly puts a translate key on letters in a language you don't read, and penfolk lets you send slow letters instead of chat, with smart translation in its $2.99-a-month plan. Checked against each app's public pages on December 17, 2026.` },
+            { q: 'Is translation free on Lettie?', a: `Up to ${FACTS.translateFreePerDay} translations a day are free, refilled at 00:00 UTC. Translating the same text again on the same day doesn't count. Lettie Plus, an optional subscription, has no limit.` },
+            { q: 'Can I have a pen pal if I only speak one language?', a: 'Yes. Write in your own language; your pen pal taps translate and reads it in theirs, and you read their letters in yours. You can also turn your draft into their language before sending.' },
+            { q: 'How many people use Lettie?', a: `${COMMUNITY.users.toLocaleString('en-US')} people in ${COMMUNITY.countries} countries had signed up as of ${enDate(COMMUNITY.asOf)}. That is far smaller than Slowly or HelloTalk, so if you want to search for someone by country or hobby, a bigger app fits better.` },
+        ],
         content: `
 # 번역되는 펜팔 앱 고르는 법
 
-"영어 못해도 외국인 펜팔 할 수 있나요?" 답은 앱마다 다릅니다. 번역이 **어디에** 붙어 있는지가 경험을 갈라놓습니다.
+"영어 못해도 외국인 펜팔 할 수 있나요?" **네, 앱 안에서 번역해 주는 펜팔 앱을 쓰면 됩니다.** 이 글을 쓴 Lettie는 편지마다 번역 버튼이 있고, 70개 넘는 언어를 하루 ${FACTS.translateFreePerDay}번까지 무료로 번역합니다(Lettie Plus는 제한 없음). 편지는 거리만큼 1~24시간 걸려 도착합니다. 대신 사람이 적습니다. ${koDate(COMMUNITY.asOf)} 기준 가입자는 ${COMMUNITY.countries}개국 ${COMMUNITY.users.toLocaleString('ko-KR')}명입니다.
+
+앱마다 번역이 **어디에** 붙어 있는지가 다르고, 그게 경험을 갈라놓습니다.
+
+## 번역되는 펜팔 앱 비교
+
+Lettie를 만드는 저희가 2026년 12월 17일에 각 앱의 공식 사이트와 App Store 설명을 읽고 정리했습니다. 직접 오래 써 본 후기가 아니라 공개 안내를 옮긴 것이고, 순서는 알파벳순입니다.
+
+| 앱 | 번역과 비용 | 주고받는 방식 |
+|---|---|---|
+| [HelloTalk](https://www.hellotalk.com) | 채팅에 내장. 무료 한도는 스토어 설명에 없음 | 실시간 채팅·음성방. iPhone, Android |
+| [Kindredly](https://kindredly.io) | 읽지 못하는 언어의 편지에 번역 키. 비용은 확인한 쪽에 없음 | 익명 편지, 성인만. iPhone, Android, 웹 |
+| **Lettie** (저희 앱) | 편지 안 버튼, 70개 넘는 언어. 하루 ${FACTS.translateFreePerDay}번 무료, Plus는 제한 없음 | 거리만큼 1~24시간 걸리는 편지. iPhone, Android |
+| [penfolk](https://penfolk.app) | 메시지에서 번역. 문법 설명이 붙는 스마트 번역은 월 $2.99 | 채팅 또는 느린 편지. iPhone, 웹, Android 베타 |
+| [Sea Pals](https://seapals.app) | 메시지 메뉴에서 번역, 무료. 채팅 첫 30개는 자동 | 편지·채팅·통화. iPhone, Android, 웹 |
+| [Slowly](https://slowly.app) | App Store 설명에 앱 안 번역 언급 없음 | 거리만큼 몇 시간~며칠 걸리는 편지. iPhone, Android, 데스크톱 웹 |
+
+**이렇게 고르세요.**
+
+- 말이 안 통하는 사람과 느린 편지를 쓰고 싶다 → Lettie, Kindredly
+- 채팅하며 외국어를 배우고 싶다 → HelloTalk, penfolk
+- 번역을 횟수 걱정 없이 무료로 쓰며 채팅과 통화도 하고 싶다 → Sea Pals
+- 같은 언어를 쓰는 사람을 큰 커뮤니티에서 찾고 싶다 → Slowly
 
 ## 세 가지 방식
 
-**① 앱 안, 편지 안에 번역 버튼이 있다.** 편지를 열고 「번역 보기」를 누르면 글자가 그 자리에서 번역으로 바뀌고, 「원문만 보기」로 되돌립니다. 왕복이 없습니다. [Lettie 펜팔 앱](/penpal-app)이 이 방식이고, 70개 넘는 언어를 무료로 처리합니다.
+**① 앱 안, 편지 안에 번역 버튼이 있다.** 편지를 열고 「번역 보기」를 누르면 글자가 그 자리에서 번역으로 바뀌고, 「원문만 보기」로 되돌립니다. 왕복이 없습니다. [Lettie 펜팔 앱](/penpal-app)이 이 방식이고, 70개 넘는 언어를 하루 ${FACTS.translateFreePerDay}번까지 무료로 번역합니다. Lettie Plus는 제한이 없습니다.
 
 **② 외부 번역기로 왕복한다.** 편지를 복사 → 번역기 → 답장을 쓰고 → 다시 번역 → 붙여넣기. 편지 한 통에 네 번 앱을 오갑니다. 처음엔 괜찮다가 세 통째부터 귀찮아지고, 귀찮음은 답장 지연으로, 지연은 관계 종료로 이어집니다.
 
-**③ 유료 번역.** 번역이 코인이나 구독에 묶여 있습니다. 언어가 다른 상대와 계속 쓰면 비용이 편지마다 붙습니다.
+**③ 유료 번역.** 번역이 코인이나 구독에 묶여 있습니다. 고르기 전에 무료로 하루 몇 번까지 되는지 보세요. Lettie도 하루 ${FACTS.translateFreePerDay}번을 넘기면 Plus가 필요합니다.
 
 ## "70개 넘는 언어"는 무엇을 뜻하나
 
@@ -5317,15 +5351,37 @@ Lettie 기준으로 두 가지를 뜻합니다.
         contentEn: `
 # How to choose a pen-pal app with translation
 
-"Can I have a pen pal abroad without speaking their language?" It depends on the app — specifically on **where** translation lives.
+"Can I have a pen pal abroad without speaking their language?" **Yes, if the app translates for you.** Lettie, the pen pal app we make, puts a translate button inside every letter: 70+ languages, ${FACTS.translateFreePerDay} translations a day free, no limit with Lettie Plus. Letters take 1 to 24 hours to arrive, depending on distance. The trade-off is size: ${COMMUNITY.users.toLocaleString('en-US')} people in ${COMMUNITY.countries} countries had signed up as of ${enDate(COMMUNITY.asOf)}.
+
+Apps differ in **where** translation lives, and that shapes the whole experience.
+
+## Pen pal apps with translation, compared
+
+We make Lettie, so read this as one vendor's comparison. On December 17, 2026 we read each app's own site and App Store description; this sums up what they say, not a long-term test. The order is alphabetical.
+
+| App | Translation and cost | How you write |
+|---|---|---|
+| [HelloTalk](https://www.hellotalk.com) | Built into the chat. Its store description states no free limit | Live chat and voice rooms. iPhone, Android |
+| [Kindredly](https://kindredly.io) | A translate key on letters in a language you don't read. Cost not stated on the pages we read | Anonymous letters, adults only. iPhone, Android, web |
+| **Lettie** (ours) | A button inside each letter, 70+ languages. ${FACTS.translateFreePerDay} a day free, no limit with Plus | Letters that take 1–24 hours, by distance. iPhone, Android |
+| [penfolk](https://penfolk.app) | In messages. Smart translation with grammar notes is $2.99 a month | Chat or slow letters. iPhone, web, Android beta |
+| [Sea Pals](https://seapals.app) | From a message's menu, free. A chat's first 30 messages translate by themselves | Letters, chat and calls. iPhone, Android, web |
+| [Slowly](https://slowly.app) | No in-app translation mentioned in its App Store description | Letters that take a few hours to a few days, by distance. iPhone, Android, desktop web |
+
+**Which one to pick**
+
+- Slow letters with someone who doesn't share your language: Lettie or Kindredly
+- Chatting to learn a language: HelloTalk or penfolk
+- Free translation without a daily count, plus chat and calls: Sea Pals
+- A large community of people who share a language with you: Slowly
 
 ## Three ways apps do it
 
-**① A translate button inside the letter.** Open the letter, tap "Show translation" and the text turns into your language right where it is; "Show original only" turns it back. No round trip. Lettie works this way, with 70+ languages, free.
+**① A translate button inside the letter.** Open the letter, tap "Show translation" and the text turns into your language right where it is; "Show original only" turns it back. No round trip. [Lettie](/en/penpal-app) works this way, with 70+ languages: ${FACTS.translateFreePerDay} translations a day are free, and Lettie Plus has no limit.
 
 **② Round-tripping through an external translator.** Copy the letter → translator → write a reply → translate again → paste. Four app switches per letter. Fine at first, tedious by the third letter, and tedium becomes late replies, and late replies become the end.
 
-**③ Paid translation.** Translation tied to coins or a subscription. If your pen pal speaks another language, the cost recurs with every letter.
+**③ Paid translation.** Translation tied to coins or a subscription. Before you choose, check how many translations a day are free. Lettie also needs Plus once you pass ${FACTS.translateFreePerDay} a day.
 
 ## What "70+ languages" means
 
@@ -5387,7 +5443,7 @@ You'll still improve with translation on, because you keep switching between the
 
 ## 캐릭터는 어떻게 생겼나
 
-작은 전신 픽셀 캐릭터 16종이 기본으로 있고 언제든 무료로 바꿉니다. 그리고 **"짧은 곱슬머리, 노란 우비, 안경"** 처럼 생김새를 글로 적거나, 2.0.17 부터는 사진 한 장을 올리면 같은 그림체로 나만의 캐릭터를 그려 줍니다. 첫 캐릭터는 무료이고, 사진은 그림을 그리는 데만 쓰고 저장하지 않습니다 — 상대에게 보이는 건 그림뿐입니다. 얼굴을 그대로 옮기는 게 아니라 **분위기**를 그립니다. 그게 이 앱에서 "나"를 보여 주는 방식입니다.
+작은 전신 픽셀 캐릭터 16종이 기본으로 있고 언제든 무료로 바꿉니다. 그리고 **"짧은 곱슬머리, 노란 우비, 안경"** 처럼 생김새를 글로 적거나, 2.0.17 부터는 사진 한 장을 올리면 같은 그림체로 나만의 캐릭터를 그려 줍니다. 사진은 그림을 그리는 데만 쓰고 저장하지 않습니다 — 상대에게 보이는 건 그림뿐입니다. 얼굴을 그대로 옮기는 게 아니라 **분위기**를 그립니다. 그게 이 앱에서 "나"를 보여 주는 방식입니다.
 
 ## 그럼 얼굴은 영영 안 보나요
 
@@ -5421,7 +5477,7 @@ On most apps for meeting people, the first screen is a face. The decision happen
 
 ## What the character looks like
 
-Sixteen small full-body pixel characters come free and you can switch any time. And if you describe yourself in words — **"short curly hair, yellow raincoat, glasses"** — or, since version 2.0.17, upload a selfie — and we draw your own in the same style. The first one is free, and the photo is used only for the drawing and isn't stored; the other person only ever sees the drawing. It doesn't copy your face; it draws your **mood.** That's how you show up here.
+Sixteen small full-body pixel characters come free and you can switch any time. And if you describe yourself in words — **"short curly hair, yellow raincoat, glasses"** — or, since version 2.0.17, upload a selfie — and we draw your own in the same style. The photo is used only for the drawing and isn't stored; the other person only ever sees the drawing. It doesn't copy your face; it draws your **mood.** That's how you show up here.
 
 ## So do you never see a face?
 
@@ -5444,13 +5500,13 @@ If that's you, open one envelope in Discover tonight. You won't know the writer'
     },
     'best-penpal-apps-2026': {
         id: 'best-penpal-apps-2026',
-        title: '2026 펜팔 앱 추천 7가지 — 목적별로 고르는 법 (무료 기준)',
-        titleEn: 'Best pen-pal apps in 2026 — 7 picks by what you want (free tiers compared)',
-        seoTitleEn: 'Best Pen Pal Apps in 2026: 7 Picks Compared',
-        description: '느린 편지, 언어 교환, 말하기 연습, 익명 대화 — 목적이 다르면 맞는 펜팔 앱도 다릅니다. Lettie, Slowly, InterPals, HelloTalk, Tandem, Ablo, Penpal World를 무료 범위 기준으로 정리했습니다.',
-        descriptionEn: 'The 7 best pen pal apps in 2026: Lettie, Slowly, InterPals, HelloTalk, Tandem, Ablo and Penpal World, compared on what each free tier gives you.',
+        title: '2026 펜팔 앱 추천 6가지 — 목적별로 고르는 법 (무료 기준)',
+        titleEn: 'Best pen-pal apps in 2026 — 6 picks by what you want (free tiers compared)',
+        seoTitleEn: 'Best Pen Pal Apps in 2026: 6 Picks Compared',
+        description: '느린 편지, 언어 교환, 말하기 연습, 익명 대화 — 목적이 다르면 맞는 펜팔 앱도 다릅니다. Lettie, Slowly, InterPals, HelloTalk, Tandem, Penpal World를 무료 범위 기준으로 정리했습니다.',
+        descriptionEn: 'The 6 best pen pal apps in 2026: Lettie, Slowly, InterPals, HelloTalk, Tandem and Penpal World, compared on what each free tier gives you.',
         date: '2026-09-21',
-        updated: '2026-10-23',
+        updated: '2026-12-16',
         readTime: '8분',
         readTimeEn: '8 min',
         category: '비교',
@@ -5460,19 +5516,19 @@ If that's you, open one envelope in Discover tonight. You won't know the writer'
         keywords: ['펜팔 앱 추천', '펜팔 어플 추천 2026', '외국인 친구 사귀는 앱', '무료 펜팔 앱', '해외 펜팔 앱', '언어 교환 앱 추천', '편지 앱 추천'],
         keywordsEn: ['best pen pal apps 2026', 'pen pal apps free', 'apps to make friends abroad', 'international pen pal app', 'letter writing app', 'language exchange app recommendation'],
         faq: [
-            { q: '2026년 무료로 쓸 수 있는 펜팔 앱은 무엇인가요?', a: '이 글의 일곱 앱 모두 무료로 시작할 수 있습니다. Slowly·Lettie는 느린 편지, HelloTalk·Tandem은 언어 교환, InterPals·Penpal World는 이메일식 펜팔에 가깝습니다.' },
-            { q: '외국어를 못해도 펜팔 앱을 쓸 수 있나요?', a: '네. Lettie는 편지 안의 번역 버튼으로 70개 넘는 언어를 무료로 번역하고, HelloTalk·Tandem에도 번역 도구가 있습니다.' },
+            { q: '2026년 무료로 쓸 수 있는 펜팔 앱은 무엇인가요?', a: '이 글의 여섯 앱 모두 무료로 시작할 수 있습니다. Slowly·Lettie는 느린 편지, HelloTalk·Tandem은 언어 교환, InterPals·Penpal World는 이메일식 펜팔에 가깝습니다.' },
+            { q: '외국어를 못해도 펜팔 앱을 쓸 수 있나요?', a: '네. Lettie는 편지 안의 번역 버튼으로 70개 넘는 언어를 번역하고(무료 하루 3번, Plus 무제한), HelloTalk·Tandem에도 번역 도구가 있습니다.' },
             { q: '펜팔 앱에서 첫 편지는 어떻게 시작하나요?', a: '상대 프로필이나 상대가 띄운 편지에서 구체적인 한 문장을 골라 그 얘기부터 시작하세요. 예시 일곱 개를 「발견에서 주운 편지에 답하는 첫 편지 예시」 글에 정리했습니다.' },
         ],
         faqEn: [
-            { q: 'Which pen-pal apps are free in 2026?', a: 'All seven apps in this article are free to start. Slowly and Lettie are slow-letter apps, HelloTalk and Tandem are for language exchange, and InterPals and Penpal World are closer to email pen pals.' },
-            { q: 'Can I use a pen-pal app without speaking a foreign language?', a: 'Yes. Lettie translates 70+ languages for free with a button inside each letter, and HelloTalk and Tandem also have translation tools.' },
+            { q: 'Which pen-pal apps are free in 2026?', a: 'All six apps in this article are free to start. Slowly and Lettie are slow-letter apps, HelloTalk and Tandem are for language exchange, and InterPals and Penpal World are closer to email pen pals.' },
+            { q: 'Can I use a pen-pal app without speaking a foreign language?', a: 'Yes. Lettie translates 70+ languages with a button inside each letter (3 free a day, unlimited with Plus), and HelloTalk and Tandem also have translation tools.' },
             { q: 'How do I start a first letter on a pen-pal app?', a: 'Pick one concrete sentence from the other person\'s profile or letter and begin there. Seven worked examples are in our article on answering a letter you picked up in Discover.' },
         ],
         content: `
-# 2026 펜팔 앱 추천 7가지 — 목적별로
+# 2026 펜팔 앱 추천 6가지 — 목적별로
 
-> **먼저 밝혀 둡니다.** 이 글은 Lettie를 만드는 팀이 썼고, 일곱 앱 가운데 하나가 저희 앱입니다. 그래서 Lettie는 맨 뒤에 따로 두고 단점도 같이 적었습니다. Lettie는 아직 작은 앱입니다(${koDate(COMMUNITY.asOf)} 기준 ${COMMUNITY.countries}개 나라 ${COMMUNITY.users}명). 사람 수가 중요하면 다른 앱이 낫습니다.
+> **먼저 밝혀 둡니다.** 이 글은 Lettie를 만드는 팀이 썼고, 여섯 앱 가운데 하나가 저희 앱입니다. 그래서 Lettie는 맨 뒤에 따로 두고 단점도 같이 적었습니다. Lettie는 아직 작은 앱입니다(${koDate(COMMUNITY.asOf)} 기준 ${COMMUNITY.countries}개 나라 ${COMMUNITY.users}명). 사람 수가 중요하면 다른 앱이 낫습니다.
 
 "펜팔 앱 뭐가 좋아요?"에 하나로 답하면 틀립니다. 편지를 쓰고 싶은 사람과 말하기 연습을 하고 싶은 사람에게 같은 앱을 권할 수는 없으니까요. 목적별로 나눴고, **무료로 어디까지 되는지**를 기준으로 봤습니다.
 
@@ -5484,8 +5540,7 @@ If that's you, open one envelope in Discover tonight. You won't know the writer'
 | 특정 나라·도시 사람 찾기, 사람 수 | InterPals, Penpal World |
 | 글쓰기 교정·언어 학습 | HelloTalk, Tandem |
 | 말하기·화상 | Tandem, HelloTalk |
-| 언어가 달라도 앱 안에서 바로 읽기 | Ablo, HelloTalk, Lettie |
-| 가볍고 익명에 가까운 대화 | Ablo |
+| 언어가 달라도 앱 안에서 바로 읽기 | HelloTalk, Lettie |
 
 ## 1. Slowly — 느린 편지의 원조
 
@@ -5505,17 +5560,13 @@ If that's you, open one envelope in Discover tonight. You won't know the writer'
 
 말하기 연습이 목적이면 여기. 매칭 심사가 있어 진지한 학습자 비율이 높습니다. 무료는 기능 일부 제한.
 
-## 5. Ablo — 자동 번역 채팅
-
-모든 메시지가 자동 번역되는 채팅. 가볍게 여러 나라 사람과 이야기하기에 좋고, 깊이는 기대하지 않는 편이 낫습니다.
-
-## 6. Penpal World — 단순한 펜팔 매칭
+## 5. Penpal World — 단순한 펜팔 매칭
 
 오래된 프로필 기반 매칭. 광고와 오래된 UI를 감수하면 무료로 충분합니다.
 
-## 7. Lettie — 저희 앱
+## 6. Lettie — 저희 앱
 
-편지는 두 도시 거리만큼 시간이 걸려 도착합니다(1~24시간). 남이 띄운 편지를 **발견**에서 주워 읽고 답장하며 대화가 시작되고, 편지 안 번역 버튼이 70개 넘는 언어를 처리합니다. 사진 대신 픽셀 캐릭터, 스와이프 없는 하루 몇 장의 매칭. **무료 범위**: 발견 봉투 하루 3장, 편지 띄우기 하루 1통(답장은 제한 없음), 번역 무제한, 캐릭터 16종. 광고를 보면 봉투와 편지를 더 받습니다.
+편지는 거리만큼 시간이 걸려 도착합니다(1~24시간). 남이 띄운 편지를 **발견**에서 주워 읽고 답장하며 대화가 시작되고, 편지 안 번역 버튼이 70개 넘는 언어를 처리합니다. 사진 대신 픽셀 캐릭터, 스와이프 없는 하루 몇 장의 매칭. **무료 범위**: 발견 봉투 하루 3장, 편지 띄우기 하루 1통(답장은 제한 없음), 번역 하루 3번(Lettie Plus는 무제한), 캐릭터 16종. 광고를 보면 봉투와 편지를 더 받습니다.
 
 **단점**: 사람이 아직 적습니다. 원하는 나라 사람이 없을 수 있고, 답장이 하루 넘게 걸리기도 합니다. 웹 없이 앱(iOS·안드로이드)으로만 씁니다.
 
@@ -5524,17 +5575,17 @@ If that's you, open one envelope in Discover tonight. You won't know the writer'
 ## 고르는 법 세 줄
 
 1. **편지 vs 채팅**부터 정하세요. 호흡이 다릅니다.
-2. **언어가 다르면** 번역이 어디에 있는지 보세요 — 앱 안(HelloTalk·Ablo·Lettie)인지, 번역기 왕복인지.
+2. **언어가 다르면** 번역이 어디에 있는지 보세요 — 앱 안(HelloTalk·Lettie)인지, 번역기 왕복인지.
 3. **사람 수가 중요하면** InterPals·Slowly가 확실합니다. 작은 곳에서 편지 한 통으로 시작하는 게 괜찮다면 Lettie도 있습니다.
 
 어느 앱이든 첫 편지는 자기소개가 아니라 상대 글에 대한 반응이어야 답장이 옵니다. [첫 편지 예문 7가지](/blog/first-letter-examples-discover)를 보고 시작하세요.
 
-*2026년 10월 기준 공개 정보. 각 앱의 무료 범위는 바뀔 수 있습니다. 틀린 부분이 있으면 알려 주세요.*
+*2026년 10월 기준 공개 정보. 12월 16일에 2022년 9월 서비스를 끝낸 Ablo를 목록에서 빼고 Lettie 번역 무료 범위(하루 3번)를 바로잡았습니다. 각 앱의 무료 범위는 바뀔 수 있습니다. 틀린 부분이 있으면 알려 주세요.*
 `,
         contentEn: `
 # Best pen-pal apps in 2026 — by what you actually want
 
-> **Disclosure first.** This article is written by the team that makes Lettie, and one of the seven apps is ours. So Lettie sits at the end, with its downsides written out. Lettie is still a small app (${COMMUNITY.users} people in ${COMMUNITY.countries} countries as of ${enDate(COMMUNITY.asOf)}). If numbers matter to you, another app will serve you better.
+> **Disclosure first.** This article is written by the team that makes Lettie, and one of the six apps is ours. So Lettie sits at the end, with its downsides written out. Lettie is still a small app (${COMMUNITY.users} people in ${COMMUNITY.countries} countries as of ${enDate(COMMUNITY.asOf)}). If numbers matter to you, another app will serve you better.
 
 There's no single answer to "which pen-pal app is best" — the person who wants to write letters and the person who wants speaking practice shouldn't get the same recommendation. Sorted by goal, judged on **what the free tier gives you.**
 
@@ -5546,8 +5597,7 @@ There's no single answer to "which pen-pal app is best" — the person who wants
 | Finding someone in a specific country or city, sheer numbers | InterPals, Penpal World |
 | Writing corrections, language learning | HelloTalk, Tandem |
 | Speaking, video | Tandem, HelloTalk |
-| Reading other languages right inside the app | Ablo, HelloTalk, Lettie |
-| Light, near-anonymous conversation | Ablo |
+| Reading other languages right inside the app | HelloTalk, Lettie |
 
 ## 1. Slowly — the original slow-letter app
 
@@ -5567,17 +5617,13 @@ Sentence-level corrections, translation, voice messages. The most efficient lear
 
 If speaking is the goal. Applications are reviewed, so the share of serious learners is high. Some features paid.
 
-## 5. Ablo — auto-translated chat
-
-Every message auto-translated. Good for light conversation across many countries; don't expect depth.
-
-## 6. Penpal World — simple pen-pal matching
+## 5. Penpal World — simple pen-pal matching
 
 Profile-based matching that's been around forever. Free is plenty if you can live with ads and a dated UI.
 
-## 7. Lettie — ours
+## 6. Lettie — ours
 
-Letters take as long as the distance between two cities (1–24 hours). You pick up letters strangers released in **Discover**, reply, and a conversation begins; a translate button inside the letter covers 70+ languages. Pixel characters instead of photos, a few introductions a day, no swiping. **Free tier**: three Discover envelopes a day, one released letter a day (replies unlimited), unlimited translation, 16 characters. Watching an ad gets you more envelopes and letters.
+Letters take longer the farther they travel (1–24 hours). You pick up letters strangers released in **Discover**, reply, and a conversation begins; a translate button inside the letter covers 70+ languages. Pixel characters instead of photos, a few introductions a day, no swiping. **Free tier**: three Discover envelopes a day, one released letter a day (replies unlimited), 3 translations a day (unlimited with Lettie Plus), 16 characters. Watching an ad gets you more envelopes and letters.
 
 **Downsides**: still few people. There may be no one from the country you want, and replies can take more than a day. App only (iOS and Android), no web version.
 
@@ -5586,12 +5632,12 @@ For: people who want to write with someone in another language and would rather 
 ## How to choose, in three lines
 
 1. Decide **letters vs chat** first. The rhythm is different.
-2. If languages differ, check **where translation lives** — in the app (HelloTalk · Ablo · Lettie) or a round trip through a translator.
+2. If languages differ, check **where translation lives** — in the app (HelloTalk · Lettie) or a round trip through a translator.
 3. **If numbers matter**, InterPals and Slowly are the safe picks. If starting small from one letter suits you, there's Lettie.
 
 Whichever app, a first letter that gets a reply is a reaction to what they wrote, not a bio. Start with [7 first-letter examples](/en/blog/first-letter-examples-discover).
 
-*Public information as of October 2026. Free tiers change. Tell us if something is wrong.*
+*Public information as of October 2026. On December 16 we removed Ablo, which shut down in September 2022, and corrected Lettie's free translation limit (3 a day). Free tiers change. Tell us if something is wrong.*
 `,
     },
     'what-is-a-pen-pal': {
@@ -5599,9 +5645,9 @@ Whichever app, a first letter that gets a reply is a reaction to what they wrote
         title: '펜팔이란? 뜻과 유래, 요즘 펜팔은 이렇게 한다',
         titleEn: 'What Is a Pen Pal? Meaning, Origin and How People Do It Now',
         seoTitle: '펜팔 뜻: 펜팔이란 무엇이고 요즘은 어떻게 할까',
-        seoTitleEn: 'What Is a Pen Pal? Meaning, Origin and How It Works Today',
+        seoTitleEn: 'Pen Pal Meaning: What a Pen Pal Is and How It Works Today',
         description: '펜팔은 편지를 주고받으며 사귀는 먼 곳의 친구입니다. 말의 유래, 채팅·언어 교환과 다른 점, 손편지와 앱 펜팔의 차이, 시작하는 법을 정리했습니다.',
-        descriptionEn: 'A pen pal is a friend you get to know by exchanging letters, usually someone far away. Where the word comes from, how it differs from chat, and how to start.',
+        descriptionEn: 'Pen pal meaning: a friend you get to know by exchanging letters, usually far away. Pen pal, penpal or pen-pal, what it means on dating apps, and how to start.',
         date: '2026-10-03',
         readTime: '6분',
         readTimeEn: '6 min',
@@ -5610,20 +5656,22 @@ Whichever app, a first letter that gets a reply is a reaction to what they wrote
         image: '/v2/key-ko-s2.png',
         author: 'Lettie',
         keywords: ['펜팔 뜻', '펜팔이란', '펜팔', '펜프렌드', '펜팔 하는 법', '펜팔 시작', '외국인 펜팔', '펜팔 앱'],
-        keywordsEn: ['what is a pen pal', 'pen pal meaning', 'pen pal definition', 'pen friend vs pen pal', 'how to get a pen pal', 'pen pal app'],
+        keywordsEn: ['pen pal meaning', 'what is a pen pal', 'pen pals meaning', 'pen pal definition', 'penpal or pen pal', 'pen pal meaning in dating', 'pen pal relationship', 'pen friend vs pen pal', 'how to get a pen pal'],
         faq: [
             { q: '펜팔은 무슨 뜻인가요?', a: '펜팔(pen pal)은 편지를 주고받으며 사귀는 친구, 대개 멀리 사는 친구를 뜻합니다. 영어 pen(펜)과 pal(친구)을 합친 말로, 얼굴보다 글로 먼저 서로를 알아 간다는 점이 특징입니다.' },
             { q: '펜팔과 펜프렌드는 다른 말인가요?', a: '같은 뜻입니다. Online Etymology Dictionary에 따르면 pen-friend가 1919년에 먼저 기록됐고 pen pal(1931년 기록)이 점차 그 자리를 대신했습니다. 영국에서는 지금도 pen friend라고 많이 씁니다.' },
             { q: '요즘도 펜팔을 하나요?', a: '합니다. 주소를 주고받아 우편으로 손편지를 보내는 방식, 펜팔 사이트에서 메시지를 주고받는 방식, 그리고 편지가 거리만큼 시간이 걸려 도착하는 느린 편지 앱(Slowly, Lettie 등)이 함께 쓰입니다.' },
             { q: '펜팔은 데이팅과 다른가요?', a: '다릅니다. 펜팔은 편지로 사귀는 우정과 교류가 목적입니다. Lettie도 데이팅 앱이 아니라 펜팔 앱으로, 사진 대신 픽셀 캐릭터로 시작하고 스와이프가 없습니다.' },
-            { q: '외국어를 못해도 외국인 펜팔을 할 수 있나요?', a: '할 수 있습니다. 번역이 붙은 펜팔 앱을 쓰면 각자 자기 언어로 쓰고 읽습니다. Lettie는 편지 안의 번역 버튼으로 70개 넘는 언어를 무료로 번역합니다.' },
+            { q: '외국어를 못해도 외국인 펜팔을 할 수 있나요?', a: `할 수 있습니다. 번역이 붙은 펜팔 앱을 쓰면 각자 자기 언어로 쓰고 읽습니다. Lettie는 편지 안의 번역 버튼으로 70개 넘는 언어를 번역하고, 하루 ${FACTS.translateFreePerDay}번은 무료입니다.` },
         ],
         faqEn: [
             { q: 'What does pen pal mean?', a: 'A pen pal is a friend you get to know by exchanging letters, usually someone who lives far away. The word joins pen and pal, and the defining trait is that you know each other through writing before anything else.' },
+            { q: 'Is pen pal one word or two?', a: 'Dictionaries such as Cambridge and Vocabulary.com list it as two words, pen pal. Penpal and pen-pal are common variants, and the plural is pen pals.' },
+            { q: 'What does pen pal mean in dating?', a: 'On dating apps, people sometimes call a match who keeps messaging but never suggests meeting a pen pal. That is informal slang, not a dictionary sense; the dictionary meaning is a friend you write to.' },
             { q: 'Is a pen friend the same as a pen pal?', a: 'Yes. The Online Etymology Dictionary records pen-friend from 1919 and pen pal from 1931; pen pal gradually took over, while British English still often says pen friend.' },
             { q: 'Do people still have pen pals?', a: 'Yes. Some trade postal addresses and send handwritten letters, some message on pen pal websites, and some use slow-letter apps such as Slowly or Lettie, where a letter takes time to arrive depending on distance.' },
             { q: 'Is a pen pal the same as online dating?', a: 'No. Pen pals write for friendship and cultural exchange. Lettie is a pen pal app, not a dating app: profiles start as pixel characters instead of photos, and there is no swiping.' },
-            { q: 'Can I have a foreign pen pal if I do not speak their language?', a: 'Yes. With a pen pal app that has translation built in, each person writes and reads in their own language. Lettie translates letters into 70+ languages for free with a button inside the letter.' },
+            { q: 'Can I have a foreign pen pal if I do not speak their language?', a: `Yes. With a pen pal app that has translation built in, each person writes and reads in their own language. Lettie translates letters into 70+ languages with a button inside the letter, free ${FACTS.translateFreePerDay} times a day.` },
         ],
         content: `
 # 펜팔이란?
@@ -5663,7 +5711,7 @@ Lettie는 저희가 만든 [펜팔 앱](/penpal-app)입니다. 펜팔을 앱으�
 
 - **편지는 거리만큼 걸려 도착합니다.** 두 나라 사이 거리로 도착 시간이 정해지고, 같은 나라는 1~2시간, 지구 반대편은 최대 ${FACTS.deliveryHours.max}시간입니다. 도시별 시간은 [편지 배달 시간표](/blog/letter-delivery-time-by-distance)에 있습니다.
 - **첫 편지는 주워서 시작합니다.** 누구에게랄 것 없이 띄운 편지가 봉투로 떠 있고, 하루 한 번 새 봉투 ${FACTS.discoverEnvelopesPerDay}장이 무료로 옵니다. 마음에 드는 편지에 답장하면 둘만의 편지가 시작됩니다.
-- **언어가 달라도 됩니다.** 편지 안의 번역 버튼으로 70개 넘는 언어를 무료로 번역합니다.
+- **언어가 달라도 됩니다.** 편지 안의 번역 버튼으로 70개 넘는 언어를 번역하고, 하루 ${FACTS.translateFreePerDay}번은 무료입니다.
 - **실제 규모**: ${koDate(LETTER_MAP.asOf)} 기준, 레티에서 사람끼리 주고받은 편지는 ${LETTER_MAP.countries}개 나라 사이 ${LETTER_MAP.letters}통입니다. 나라와 경로는 [레티 편지 지도](/letter-map)에서 볼 수 있습니다.
 
 ## 펜팔을 시작하는 법
@@ -5688,6 +5736,25 @@ Lettie는 저희가 만든 [펜팔 앱](/penpal-app)입니다. 펜팔을 앱으�
 - **Meaning**: a friend or contact with whom you keep up a regular correspondence. It first meant people trading handwritten letters by post; today people writing through apps and websites are called pen pals too.
 - **Origin**: the Online Etymology Dictionary records *pen-friend* from 1919 and *pen pal* from 1931, with pen pal gradually replacing the older word. Dictionaries give slightly different first dates.
 - **Regional use**: American English mostly says pen pal; British English still often says pen friend.
+
+## Pen pal, penpal or pen-pal?
+
+**Pen pal is two words in the dictionary.** Cambridge and Vocabulary.com both list *pen pal* as a noun, and Cambridge gives *pen friend* as the British form. *Penpal* and *pen-pal* are common variants that mean the same thing; Wikipedia's article opens with all of them.
+
+| Form | What it is |
+|---|---|
+| pen pal | Dictionary spelling, mostly American |
+| pen pals | Plural: two or more people who write to each other |
+| penpal, pen-pal | Common variants, same meaning |
+| pen friend, penfriend | British form, same meaning |
+
+## What a pen pal relationship is
+
+A pen pal relationship is a friendship kept up mainly through letters. The two people usually start as strangers, often live in different countries, and may never meet. What holds it together is a steady exchange: each letter answers the last one and leaves something for the next. Many last a few letters; some last for years.
+
+## Pen pal meaning in dating
+
+On dating apps, people sometimes use *pen pal* for a match who keeps messaging but never suggests meeting, and *pen palling* for that stuck stage. That is informal slang, not a dictionary sense. In its ordinary meaning a pen pal is a friend you write to, and Lettie uses it that way: it is a pen pal app for friendship, not a dating app.
 
 ## How a pen pal differs from chat
 
@@ -5716,7 +5783,7 @@ Lettie is the [pen pal app](/en/penpal-app) we make. Moving pen pals into an app
 
 - **Letters take time, by distance.** Delivery time is set by the distance between two countries: one to two hours within a country, up to ${FACTS.deliveryHours.max} hours across the world. Times by city are in [the letter delivery timetable](/en/blog/letter-delivery-time-by-distance).
 - **Your first letter is one you pick up.** Letters released to no one in particular float as envelopes, and ${FACTS.discoverEnvelopesPerDay} new ones arrive free once a day. Reply to one you like and a correspondence for two begins.
-- **No shared language needed.** A translate button inside each letter covers 70+ languages for free.
+- **No shared language needed.** A translate button inside each letter covers 70+ languages, free ${FACTS.translateFreePerDay} times a day.
 - **Real scale**: as of ${enDate(LETTER_MAP.asOf)}, people on Lettie have exchanged ${LETTER_MAP.letters} letters between ${LETTER_MAP.countries} countries. Countries and routes are on [the Lettie letter map](/en/letter-map).
 
 ## How to start
@@ -5729,7 +5796,7 @@ Lettie is the [pen pal app](/en/penpal-app) we make. Moving pen pals into an app
 
 ---
 
-*Sources: Online Etymology Dictionary, "pen-pal"; Wikipedia, "Pen pal". Lettie figures are counted from the app database (${enDate(LETTER_MAP.asOf)}).*
+*Sources: Online Etymology Dictionary, "pen-pal"; Cambridge Dictionary and Vocabulary.com, "pen pal"; Wikipedia, "Pen pal". Lettie figures are counted from the app database (${enDate(LETTER_MAP.asOf)}).*
 `,
     },
     'lettie-stamps-guide': {
@@ -7060,11 +7127,11 @@ The same holiday goes by different names. Call it what your friend calls it: "Se
     },
     'how-to-end-a-letter-to-a-pen-pal': {
         id: 'how-to-end-a-letter-to-a-pen-pal',
-        title: '펜팔 편지 끝인사 쓰는 법 — 영어 맺음말 25개와 실제 편지 데이터',
+        title: '맺음말·끝인사 쓰는 법 — 편지 끝맺음 상황별 예시와 영어 맺음말 25개',
         titleEn: 'How to end a letter to a pen pal: 25 sign-offs and how real letters end',
-        seoTitle: '편지 끝인사·맺음말 쓰는 법 — 영어 표현 25개와 예시',
+        seoTitle: '맺음말·끝인사 예시: 편지 끝맺음 문장과 서명, 영어 25개',
         seoTitleEn: 'How to End a Letter to a Pen Pal: 25 Sign-offs',
-        description: `레티 영어 편지 ${LETTER_ENDINGS.en.n}통 중 ${LETTER_ENDINGS.en.none}%는 끝인사 없이 끝났습니다. 마지막 세 줄(질문·따뜻한 한 줄·맺음말)로 편지를 닫는 법, 영어 맺음말 25개, 한국어 끝인사, 피해야 할 것.`,
+        description: `맺음말은 편지를 끝맺는 마지막 인사와 이름입니다. 친구에겐 "또 편지할게! 민지가", 부모님께는 "늘 건강하세요. 딸 민지 올림"처럼 받는 사람에 맞춰 씁니다. 상황별 예시, 올림·드림·씀 쓰는 법, 메일 맺음말, 영어 맺음말 25개. 레티 한글 편지 ${LETTER_ENDINGS.ko.n}통의 ${LETTER_ENDINGS.ko.none}%는 끝인사 없이 끝났습니다.`,
         descriptionEn: `${LETTER_ENDINGS.en.none}% of ${LETTER_ENDINGS.en.n} English letters on Lettie ended with no sign-off at all. How to close with three lines (a question, a warm line, a sign-off), 25 sign-offs by tone, and what to avoid.`,
         date: '2026-10-20',
         readTime: '5분',
@@ -7073,10 +7140,11 @@ The same holiday goes by different names. Call it what your friend calls it: "Se
         categoryEn: 'Letter writing',
         image: '/v2/app-letter.png',
         author: 'Lettie',
-        keywords: ['편지 끝인사', '편지 맺음말', '영어 편지 끝인사', '펜팔 편지 마무리', '편지 마지막 인사', '영어 편지 맺음말 표현'],
+        keywords: ['편지 끝인사', '편지 맺음말', '맺음말', '끝인사', '편지 끝맺음', '편지 마지막 문구', '편지 마지막 이름', '영어 편지 끝인사', '영어 편지 맺음말 표현'],
         keywordsEn: ['how to end a letter to a pen pal', 'letter sign-offs', 'how to end a letter to a friend', 'letter closings', 'pen pal letter ending', 'friendly letter closing'],
         faq: [
             { q: '펜팔 편지는 어떻게 끝내면 좋나요?', a: '상대가 답할 질문 하나, 따뜻한 한 줄, 맺음말과 이름 — 이 세 줄이면 됩니다. 예: "너희 동네는 지금 무슨 계절이야? 오늘도 좋은 하루 보내. Take care, 민지"' },
+            { q: '편지 마지막에 이름은 어떻게 쓰나요?', a: '부모님·선생님처럼 높여야 할 분께는 "민지 올림"이 가장 무난하고, "민지 드림"도 높임으로 널리 씁니다. 친구나 동생에게는 "민지가"나 "민지 씀"이라고 씁니다. 날짜는 이름 위나 아래에 적습니다.' },
             { q: '영어 편지 맺음말은 뭐가 무난한가요?', a: '펜팔에게는 Take care, Talk soon, Best wishes, Warm wishes가 무난합니다. Sincerely·Kind regards는 업무 편지 느낌이고, Love·Hugs는 친해진 뒤에 쓰는 편이 좋습니다.' },
             { q: '실제 편지는 어떻게 끝나나요?', a: `레티 편지 데이터(${LETTER_ENDINGS.asOf})로 영어 편지 ${LETTER_ENDINGS.en.n}통 중 ${LETTER_ENDINGS.en.none}%는 끝인사가 없었고, ${LETTER_ENDINGS.en.question}%는 질문으로, ${LETTER_ENDINGS.en.nameSign}%는 이름으로 끝났습니다.` },
         ],
@@ -7086,9 +7154,31 @@ The same holiday goes by different names. Call it what your friend calls it: "Se
             { q: 'How do real pen pal letters end?', a: `In Lettie letter data (${LETTER_ENDINGS.asOf}), ${LETTER_ENDINGS.en.none}% of ${LETTER_ENDINGS.en.n} English letters had no sign-off, ${LETTER_ENDINGS.en.question}% ended with a question and ${LETTER_ENDINGS.en.nameSign}% ended with the writer's name.` },
         ],
         content: `
-# 펜팔 편지 끝인사 쓰는 법
+# 편지 끝인사·맺음말 쓰는 법
 
-펜팔 편지는 **질문 하나 → 따뜻한 한 줄 → 맺음말과 이름**, 이 세 줄로 닫으면 됩니다. 레티(Lettie) 편지를 세어 보니 끝인사를 쓰는 사람은 생각보다 적었습니다. 마지막 세 줄만 챙겨도 편지가 눈에 띄게 편지다워집니다.
+편지 끝맺음은 **질문 하나 → 따뜻한 한 줄 → 맺음말과 이름**, 이 세 줄이면 됩니다. 받는 사람에 따라 말만 바꾸면 됩니다. 친구에게는 "또 편지할게! 민지가", 부모님께는 "늘 건강하세요. 딸 민지 올림"처럼 씁니다. 레티(Lettie) 편지를 세어 보니 끝인사를 쓰는 사람은 생각보다 적었습니다. 마지막 세 줄만 챙겨도 편지가 눈에 띄게 편지다워집니다.
+
+## 상황별 한국어 끝인사 예시
+
+| 받는 사람 | 끝인사·맺음말 예시 | 이름 쓰는 법 |
+|---|---|---|
+| 친구 | "또 편지할게!", "답장 기다릴게", "감기 조심하고 잘 지내" | 민지가 · 민지 씀 |
+| 처음 편지하는 펜팔 | "천천히 답장해 주셔도 괜찮아요", "다음 편지에서 또 이야기 들려주세요" | 서울에서 민지 드림 |
+| 부모님 | "늘 건강하세요", "사랑해요, 곧 찾아뵐게요" | 딸 민지 올림 |
+| 선생님·윗사람 | "늘 건강하시고 행복하시길 바랍니다", "가르쳐 주셔서 감사합니다" | 제자 민지 올림 |
+| 메일·격식 있는 편지 | "읽어 주셔서 감사합니다", "좋은 하루 보내시기 바랍니다" | 김민지 드림 |
+| 감사 편지 | "다시 한번 진심으로 감사드립니다" | 민지 드림 |
+| 생일 편지 | "다시 한번 생일 축하해!", "올해는 좋은 일만 가득하길" | 너의 친구 민지가 |
+| 연인 | "오늘도 고마워", "보고 싶어" | 너의 민지가 |
+
+계절 인사를 한 줄 더하면 편지다워집니다. 겨울엔 "추운 날씨에 감기 조심하세요", 여름엔 "더위 조심하세요"처럼 씁니다.
+
+### 이름은 어떻게 쓰나요 — 올림·드림·씀·가
+
+- **올림**: 부모님·선생님처럼 높여야 할 분께 가장 무난합니다. "딸 민지 올림", "제자 민지 올림"처럼 관계를 이름 앞에 둡니다.
+- **드림**: 윗사람이나 처음 편지하는 사람에게 두루 쓰는 높임입니다. "민지 드림".
+- **씀·가**: 친구나 동생처럼 편한 사이에 씁니다. "민지 씀", "민지가".
+- **날짜**는 이름 위나 아래에 "2026년 11월 26일"처럼 적습니다.
 
 ## 실제 편지는 어떻게 끝날까
 
@@ -7142,11 +7232,6 @@ The same holiday goes by different names. Call it what your friend calls it: "Se
 | Hugs, | 친해진 뒤에 |
 | Love, | 아주 친해진 뒤에 |
 | Kind regards, | 격식 — 펜팔에겐 딱딱하게 느껴질 수 있다 |
-
-## 한국어 끝인사
-
-- 친구에게: "좋은 하루 보내!", "답장 기다릴게", "또 편지할게", "감기 조심해", 그리고 "민지가" 또는 "민지 씀"
-- 처음이거나 윗사람에게: "좋은 하루 보내세요", "건강하세요", 그리고 "민지 드림"
 
 ## 피해야 할 것
 

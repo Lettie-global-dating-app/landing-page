@@ -1,16 +1,16 @@
 import Link from 'next/link';
 import { koEnAlternates } from '@/i18n/config';
-import Image from 'next/image';
 import { ArrowLeft, Heart, Users, Sparkles, MessageSquare, CheckCircle } from 'lucide-react';
 import { Metadata } from 'next';
 import ReadNext from '@/components/ReadNext';
+import { ArticleEnd, ArticleHeader, ArticleTitle } from '@/components/night/ArticleChrome';
 
 export const metadata: Metadata = {
   title: { absolute: '펜팔 우정 오래 이어가는 법 | Lettie' },
   description: '펜팔과 진정한 우정을 쌓는 방법. 신뢰 구축부터 갈등 해결까지, 오래 지속되는 펜팔 관계의 비결',
   keywords: ['펜팔 우정', '펜팔 관계', '친구 만들기', '신뢰 구축', '장기 펜팔'],
   alternates: {
-    canonical: 'https://lettie-dating.com/guide/building-friendship',
+    canonical: 'https://lettie-penpal.com/guide/building-friendship',
     languages: koEnAlternates('/guide/building-friendship'),
   },
 };
@@ -20,53 +20,24 @@ export default function BuildingFriendshipGuidePage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-dating.com' },
-      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-dating.com/guide' },
-      { '@type': 'ListItem', position: 3, name: '우정 쌓기', item: 'https://lettie-dating.com/guide/building-friendship' },
+      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-penpal.com' },
+      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-penpal.com/guide' },
+      { '@type': 'ListItem', position: 3, name: '우정 쌓기', item: 'https://lettie-penpal.com/guide/building-friendship' },
     ],
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <div className="lt min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      {/* Header */}
-      <header className="container mx-auto px-4 py-6">
-        <nav className="flex items-center justify-between md:pr-40">
-          <Link href="/" className="flex items-center space-x-3">
-            <Image
-              src="/lettie-icon.png"
-              alt="Lettie"
-              className="w-10 h-10 rounded-2xl"
-              width={40}
-              height={40}
-              priority
-            />
-            <span className="text-2xl font-bold text-gray-800">Lettie</span>
-          </Link>
-          <Link
-            href="/guide"
-            className="flex items-center gap-2 text-blue-500 hover:text-blue-600 font-semibold"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            가이드 메인으로
-          </Link>
-        </nav>
-      </header>
+      {/* 2026-12-20 리디자인: 홈과 같은 밤하늘 머리 + 제목 띠, 본문은 편지지 */}
+      <ArticleHeader lang="ko" back={{ href: '/guide', label: '가이드 메인으로' }} />
+      <ArticleTitle title={'우정 쌓기'} subtitle={'지속 가능한 펜팔 관계 만들기의 모든 것'}>
+        <span className="mt-6 inline-grid place-items-center w-12 h-12 rounded-xl bg-sky3 text-star [&_svg]:w-6 [&_svg]:h-6" aria-hidden><Heart /></span>
+      </ArticleTitle>
 
       {/* Content */}
-      <section className="container mx-auto px-4 py-16 max-w-4xl">
-        <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12">
-          <div className="mb-8">
-            <div className="w-16 h-16 bg-gradient-to-r from-red-400 to-red-600 rounded-2xl flex items-center justify-center mb-6">
-              <Heart className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl font-bold text-gray-800 mb-4">
-              우정 쌓기
-            </h1>
-            <p className="text-xl text-gray-600">
-              지속 가능한 펜팔 관계 만들기의 모든 것
-            </p>
-          </div>
+      <section className="lt-wrap max-w-[960px] -mt-16 relative">
+        <div className="lt-sheet p-6 sm:p-8 md:p-12">
 
           <div className="space-y-12">
             {/* 신뢰 관계 구축하기 */}
@@ -342,6 +313,8 @@ export default function BuildingFriendshipGuidePage() {
       </section>
 
       <ReadNext locale="ko" path="/guide/building-friendship" />
+
+      <ArticleEnd lang="ko" />
     </div>
   );
 }

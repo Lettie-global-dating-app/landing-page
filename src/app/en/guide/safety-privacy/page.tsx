@@ -17,17 +17,17 @@ export const metadata: Metadata = {
     'romance scam signs',
   ],
   alternates: {
-    canonical: 'https://lettie-dating.com/en/guide/safety-privacy',
+    canonical: 'https://lettie-penpal.com/en/guide/safety-privacy',
     languages: koEnAlternates('/guide/safety-privacy'),
   },
   openGraph: {
     title: 'Is Pen Palling Safe? Privacy Rules That Work | Lettie',
     description: 'What to share, what to hold back, and how to recognise a romance scam early.',
-    url: 'https://lettie-dating.com/en/guide/safety-privacy',
+    url: 'https://lettie-penpal.com/en/guide/safety-privacy',
     siteName: 'Lettie',
     locale: 'en_US',
     type: 'article',
-    images: [{ url: 'https://lettie-dating.com/lettie-og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://lettie-penpal.com/lettie-og-image.png', width: 1200, height: 630 }],
   },
 };
 

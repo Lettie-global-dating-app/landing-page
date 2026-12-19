@@ -32,7 +32,7 @@ export type FaqContent = {
  * 제품 사실(모든 언어 공통, 2026-09-30 기준 — 숫자의 정본은 src/data/facts.ts)
  * - 편지는 읽는 사람이 번역 버튼을 누르면 그 사람의 앱 언어로 번역된다(앱 언어 70개 넘음). 보낼 때 번역되는 게 아니다
  * - 연락처 교환에 정해진 통수 규칙은 없다(5통 규칙은 1.x 때 것, 2.0 에서 없어짐)
- * - 프로필 사진 대신 픽셀 캐릭터로 시작한다(기본 16종 무료, 사진이나 글로 내 캐릭터를 그려 준다 — 첫 캐릭터 무료, 2.0.17). 1.x 의 "사진이 점차 드러난다"는 없어졌다
+ * - 프로필 사진 대신 픽셀 캐릭터로 시작한다(기본 16종 무료, 사진이나 글로 내 캐릭터를 그려 준다 — 2.0.17, 첫 그리기 무료는 2026-11-16 에 꺼짐: 그리기는 젬·Plus 주 1회 무료). 1.x 의 "사진이 점차 드러난다"는 없어졌다
  * - iOS · Android, 다운로드 무료
  */
 export const localizedFaq: Record<string, FaqContent> = {
@@ -393,7 +393,7 @@ export const LOCALIZED_FAQ_NOINDEX = true;
  * 나머지는 `/[locale]/faq` 다. 없는 언어를 가리키면 404 를 제출하는 셈이다.
  */
 export function faqAlternates(): Record<string, string> {
-  const SITE = 'https://lettie-dating.com';
+  const SITE = 'https://lettie-penpal.com';
   const map: Record<string, string> = {
     ko: `${SITE}/faq`,
     en: `${SITE}/en/faq`,

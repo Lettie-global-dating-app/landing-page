@@ -9,72 +9,98 @@ import { FAQ_LOCALES } from '@/data/localizedFaq'
 import { listLocalizedPosts } from '@/data/localizedPosts'
 import { getArticle, localizedPathIfExists } from '@/data/articles/lookup'
 import type { Locale } from '@/i18n/config'
-import { STORE_SHOTS } from '@/data/storeShots'
 import FeaturedLetters from '@/components/FeaturedLetters'
 import { fetchFeaturedLetters } from '@/lib/featuredLetters'
+import { wishStrings, wishUiLang } from '@/lib/wishShareStrings'
+import NightGlobe from '@/components/night/NightGlobe'
+import { APP_STORE, PLAY, Brand, Greetings, LanguageMenu, MailboxArt, NightFonts, Postmark, SectionHead, StoreButtons } from '@/components/night/parts'
 
 /**
- * 2.0 「하늘의 편지」 홈. 12개 언어가 같은 구조를 쓰고 문구만 `src/i18n/home/<lang>.ts` 에서 온다.
- * 앱과 같은 밤하늘·종이·산호색 토큰(globals.css 의 --sky*, --paper*, --coral)으로 그리고,
- * 실제 앱 화면과 언어별 홍보 영상(`/v2/reel-<lang>.mp4`)을 그대로 쓴다.
+ * 홈 — 2026-12-20 리디자인 「밤하늘 지구본」(대표가 시안 A + B 소인·C 인사말 띠를 골랐다).
+ * 랜딩의 모든 언어 홈이 같은 구조를 쓰고 문구는 그대로 `src/i18n/home/<lang>.ts` 에서 온다(새 문구 없음 — 비행 카드·소인은 라틴 코드라 어느 언어에서나 같다).
+ * 그림은 실제 앱 화면(`/v2/screens/<lang>/`)·앱 도트 에셋(`/v2/px/`)·앱과 같은 점 지도 지구본만 쓴다.
  *
  * 링크 규칙: 블로그·가이드는 한국어/영어에만 있다. 다른 언어는 영어 페이지로 보내고 "영어" 표시를 붙인다.
- * FAQ 는 언어별 페이지가 있으면 그쪽, 없으면 영어.
+ * FAQ 는 언어별 페이지가 있으면 그쪽, 없으면 영어. 보이는 FAQ 와 FAQPage JSON-LD 는 같은 배열이다.
  */
-const APP_STORE = 'https://apps.apple.com/app/id6746454876'
-const PLAY = 'https://play.google.com/store/apps/details?id=com.dearglobe.dearglobe'
 const PRIVACY = 'https://lettie.co.kr/privacy'
 const TERMS = 'https://relic-baboon-412.notion.site/silverithm-13c766a8bb468082b91ddbd2dd6ce45d'
 
-const SCREENS = ['/v2/app-sky.png', '/v2/app-discover.png', '/v2/app-letter.png', '/v2/app-post-office.png']
+/** 크리스마스 소원 트리 — 2026-12-27 00:00 KST 에 닫힌다. 웹 트리 글자가 있는 언어에서만 띠를 보인다 */
+const TREE_UNTIL = Date.parse('2026-12-26T15:00:00Z')
 
-function StoreButtons({ size = 'lg' }: { size?: 'lg' | 'sm' }) {
-  const pad = size === 'lg' ? 'px-7 py-4 text-lg' : 'px-5 py-3 text-base'
-  return (
-    <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-      <a href={APP_STORE} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center justify-center gap-3 rounded-2xl bg-paper text-sky1 font-semibold ${pad} hover:-translate-y-0.5 transition-transform shadow-[0_18px_50px_-20px_rgba(245,236,216,0.45)]`}>
-        <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" /></svg>
-        App Store
-      </a>
-      <a href={PLAY} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center justify-center gap-3 rounded-2xl border border-line bg-sky2/60 text-paper font-semibold ${pad} hover:-translate-y-0.5 hover:bg-sky2 transition-all`}>
-        <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.5,12.92 20.16,13.19L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" /></svg>
-        Google Play
-      </a>
-    </div>
-  )
+const CREW = ['f1', 'm2', 'f3', 'm4', 'f6', 'm5', 'f8', 'm7']
+const SPRITE = { w: 192, h: 325 }
+
+function Sprite({ id, className = '', priority = false }: { id: string; className?: string; priority?: boolean }) {
+  return <Image src={`/v2/px/lettie_${id}.webp`} alt="" width={SPRITE.w} height={SPRITE.h} className={`lt-px h-auto ${className}`} priority={priority} />
 }
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.32em] text-sand mb-5">{children}</p>
+function Stamp({ id, className = '', style }: { id: string; className?: string; style?: React.CSSProperties }) {
+  return <Image src={`/v2/px/${id}.webp`} alt="" width={200} height={251} className={`lt-px h-auto ${className}`} style={style} loading="lazy" />
 }
 
-/** 언어 고르기 — 크롤러가 따라갈 수 있는 실제 링크. 헤더에서는 접히고, 푸터에서는 펼쳐진다. */
-function LanguageMenu({ current, label }: { current: string; label: string }) {
-  const all = [ROOT_LOCALE, ...LOCALES]
-  return (
-    <details className="relative group">
-      <summary className="list-none cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm text-ink2 hover:text-paper hover:border-paper/40 transition-colors [&::-webkit-details-marker]:hidden" aria-label={label}>
-        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18" /></svg>
-        {LOCALE_NAMES[current]}
-        <ChevronDown className="w-3.5 h-3.5 transition-transform group-open:rotate-180" />
-      </summary>
-      <ul className="absolute end-0 mt-2 w-48 max-h-80 overflow-auto rounded-2xl border border-line bg-sky1 p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] z-50">
-        {all.map((l) => (
-          <li key={l}>
-            <a href={l === ROOT_LOCALE ? '/' : `/${l}`} hrefLang={l} lang={l} data-set-lang={l} className={`block rounded-xl px-3 py-2 text-sm hover:bg-sky2 ${l === current ? 'text-star font-semibold' : 'text-ink2 hover:text-paper'}`}>
-              {LOCALE_NAMES[l]}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </details>
-  )
+/** 기능 카드 아래 그림 — 모두 언어와 상관없는 앱 도트 에셋 */
+function FeatureArt({ i }: { i: number }) {
+  switch (i) {
+    case 0: // 거리만큼 걸리는 편지: 점선 항로 위 봉투 + 소인
+      return (
+        <div className="relative h-full flex items-end justify-between gap-2" dir="ltr">
+          <svg className="absolute inset-x-0 top-2 h-24 w-full text-star/60" viewBox="0 0 300 90" preserveAspectRatio="none" fill="none" aria-hidden>
+            <path d="M8 84 Q150 -40 292 84" stroke="currentColor" strokeWidth="3" strokeDasharray="2 9" strokeLinecap="round" />
+          </svg>
+          <Image src="/v2/px/envelope.webp" alt="" width={320} height={278} className="lt-px absolute left-[42%] top-0 w-16 h-auto -rotate-6" loading="lazy" />
+          <span className="lt-pix text-[40px] font-bold leading-none text-window">1–24h</span>
+          <Postmark top="1–24H" bottom="LETTIE" mid="✉" className="lt-postmark-sm" />
+        </div>
+      )
+    case 1: // 발견: 떠 있는 봉투 세 장
+      return (
+        <div className="h-full flex items-end justify-center gap-3">
+          {[-8, 3, 10].map((r, k) => (
+            <Image key={k} src="/v2/px/envelope.webp" alt="" width={320} height={278} className="lt-px w-[30%] max-w-24 h-auto" style={{ transform: `rotate(${r}deg) translateY(${k === 1 ? -14 : 0}px)` }} loading="lazy" />
+          ))}
+        </div>
+      )
+    case 2: // 번역: 여러 나라 인사
+      return (
+        <div className="h-full flex flex-wrap content-end gap-2" dir="ltr" aria-hidden>
+          {['Hello', '안녕', 'Olá', 'こんにちは', 'Hola', 'Merhaba', 'Ciao', 'Jambo', 'Привет'].map((g) => (
+            <span key={g} className="lt-pix rounded-full bg-sky3 px-3 py-1.5 text-sm text-ink">{g}</span>
+          ))}
+        </div>
+      )
+    case 3: // 우표: 뽑기 우표 + 나라 우표
+      return (
+        <div className="relative h-full">
+          {['p_demo0', 'c_jp', 'p_demo5', 'c_br', 'p_demo3'].map((s, k) => (
+            <Stamp key={s} id={s} className="absolute bottom-0 w-[26%] max-w-[104px] shadow-[0_12px_24px_-8px_rgba(0,0,0,.5)]" style={{ insetInlineStart: `${k * 18.5}%`, transform: `rotate(${[-10, -4, 2, 7, 12][k]}deg) translateY(${[6, 0, -6, 0, 8][k]}px)` }} />
+          ))}
+        </div>
+      )
+    case 4: // 캐릭터: 기본 캐릭터 줄
+      return (
+        <div className="h-full flex items-end justify-center -mb-2">
+          {CREW.slice(0, 6).map((c) => <Sprite key={c} id={c} className="w-[17%] max-w-[76px] -mx-[1.5%]" />)}
+        </div>
+      )
+    default: // 오늘의 소개: 캐릭터 한 명을 편지지 카드에
+      return (
+        <div className="h-full flex items-end justify-center gap-3">
+          {['f5', 'm3', 'f7'].map((c, k) => (
+            <span key={c} className={`lt-paper grid place-items-end w-[30%] max-w-28 px-2 pt-3 ${k === 1 ? '-translate-y-3' : ''}`}>
+              <Sprite id={c} className="w-[78%] mx-auto" />
+            </span>
+          ))}
+        </div>
+      )
+  }
 }
 
 export default async function Home2({ lang }: { lang: string }) {
   const t = getHomeCopy(lang)
-  // 동의한 사람들의 진짜 편지 (2026-11-01) — 10분마다 새로 받는다(ISR). 없으면 칸이 숨는다
-  const featured = await fetchFeaturedLetters()
+  // 동의한 사람들의 진짜 편지 (2026-11-01, 11/23 부터 인스타 대기열이 거른 목록) — 10분마다 새로 받는다(ISR). 없으면 칸이 숨는다
+  const { letters: featured, total: featuredTotal } = await fetchFeaturedLetters()
   const isKo = lang === 'ko'
   const isEn = lang === 'en'
   const home = isKo ? '/' : `/${lang}`
@@ -84,7 +110,7 @@ export default async function Home2({ lang }: { lang: string }) {
   const faqHref = isKo ? '/faq' : isEn ? '/en/faq' : FAQ_LOCALES.includes(lang) ? `/${lang}/faq` : '/en/faq'
   const localizedPosts = foreignContent ? listLocalizedPosts(lang as Locale) : []
   const blogIndexHref = foreignContent && localizedPosts.length ? `/${lang}/blog/${localizedPosts[0].id}` : `${contentBase}/blog`
-  // 다른 언어 홈의 글 카드: 그 언어로 쓴 글을 먼저, 모자라면 영어 글. 전에는 「2026 추천」 다국어판이 어디서도 링크되지 않았다 (2026-10-07)
+  // 다른 언어 홈의 글 카드: 그 언어로 쓴 글을 먼저, 모자라면 영어 글 (2026-10-07)
   const localCards: { href: string; title: string; sub: string }[] = foreignContent
     ? [
         ...(['best-penpal-apps-2026', 'slowly-alternatives-2026'] as const).flatMap((slug) => {
@@ -95,138 +121,134 @@ export default async function Home2({ lang }: { lang: string }) {
       ].slice(0, 3)
     : []
   const englishCards = t.blog.slice(0, 3 - localCards.length)
-  const videoLang = lang
-  // 스토어 스크린샷 v3 (2026-10-07) — 그 언어 것이 없으면 영어
-  const shotLang = STORE_SHOTS[lang] ? lang : 'en'
+  const cards = [
+    ...localCards.map((c, i) => ({ ...c, stamp: ['p_demo1', 'p_demo4', 'p_demo2'][i], english: false })),
+    ...englishCards.map(([slug, title, sub], i) => ({ href: `${contentBase}/blog/${slug}`, title, sub, stamp: ['p_demo1', 'p_demo4', 'p_demo2'][localCards.length + i], english: foreignContent })),
+  ]
+  const shots = `/v2/screens/${lang}`
+  const showTree = wishUiLang(lang) === lang && Date.now() < TREE_UNTIL
+  const w = wishStrings(lang)
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: t.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   }
+  const steps = ['sky', 'discover', 'letter', 'stamps']
 
   return (
-    <div className="night min-h-screen text-paper" lang={lang}>
+    <div className="lt min-h-screen" lang={lang}>
+      <NightFonts />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      {/* Header */}
-      <header className="container mx-auto px-4 py-5">
-        <nav className="flex items-center justify-between gap-4">
-          <Link href={home} className="flex items-center gap-3 shrink-0">
-            <Image src="/lettie-icon.png" alt="Lettie" width={40} height={40} className="w-10 h-10 rounded-2xl" priority />
-            <span className="text-2xl font-bold tracking-tight">Lettie</span>
-          </Link>
-          <div className="hidden lg:flex items-center gap-7 text-ink2 text-[15px]">
-            <a href="#how" className="hover:text-paper transition-colors">{t.nav.how}</a>
-            <a href="#whats-new" className="hover:text-paper transition-colors">{t.nav.features}</a>
-            <a href="#compare" className="hover:text-paper transition-colors">{t.nav.compare}</a>
-            <Link href={blogIndexHref} className="hover:text-paper transition-colors">{t.nav.blog}</Link>
-            <Link href={faqHref} className="hover:text-paper transition-colors">{t.nav.faq}</Link>
-          </div>
-          <div className="flex items-center gap-3">
-            <LanguageMenu current={lang} label={t.footer.languages} />
-            <a href={APP_STORE} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex bg-coral text-paper px-5 py-2 rounded-full font-semibold hover:brightness-110 transition">
-              {t.nav.download}
-            </a>
-            <MobileMenu
-              items={[
-                { href: '#how', label: t.nav.how },
-                { href: '#whats-new', label: t.nav.features },
-                { href: '#compare', label: t.nav.compare },
-                { href: blogIndexHref, label: t.nav.blog },
-                { href: `${contentBase}/guide`, label: t.nav.guide },
-                { href: faqHref, label: t.nav.faq },
-              ]}
-              download={t.nav.download}
-            />
-          </div>
-        </nav>
-      </header>
-
-      {/* Hero */}
-      <section className="relative container mx-auto px-4 pt-10 pb-20 md:pt-16 md:pb-28 overflow-hidden">
+      {/* ── 첫 화면: 밤하늘 + 지구본 ── */}
+      <div className="relative overflow-hidden bg-[radial-gradient(120%_80%_at_80%_100%,#1F3A78_0%,#102040_45%,#0A142C_100%)]">
         <div className="stars pointer-events-none" aria-hidden />
-        <div className="relative grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center max-w-6xl mx-auto">
-          <div className="text-center lg:text-start">
-            <Eyebrow>{t.eyebrow}</Eyebrow>
-            <h1 className="text-[2.6rem] leading-[1.08] sm:text-5xl md:text-6xl xl:text-7xl font-bold md:leading-[1.05] tracking-tight mb-7 text-balance">
+        <header className="lt-wrap relative z-20">
+          <nav className="flex items-center gap-6 py-5">
+            <Brand href={home} />
+            <div className="hidden lg:flex items-center gap-6 ms-auto text-[15px] text-ink2">
+              <a href="#how" className="hover:text-paper transition-colors">{t.nav.how}</a>
+              <a href="#whats-new" className="hover:text-paper transition-colors">{t.nav.features}</a>
+              <a href="#compare" className="hover:text-paper transition-colors">{t.nav.compare}</a>
+              <Link href={blogIndexHref} className="hover:text-paper transition-colors">{t.nav.blog}</Link>
+              <Link href={faqHref} className="hover:text-paper transition-colors">{t.nav.faq}</Link>
+            </div>
+            <div className="flex items-center gap-3 ms-auto lg:ms-0">
+              <LanguageMenu current={lang} label={t.footer.languages} />
+              <a href={APP_STORE} target="_blank" rel="noopener noreferrer" className="lt-btn lt-btn-seal hidden sm:inline-flex min-h-11">{t.nav.download}</a>
+              <MobileMenu
+                items={[
+                  { href: '#how', label: t.nav.how },
+                  { href: '#whats-new', label: t.nav.features },
+                  { href: '#compare', label: t.nav.compare },
+                  { href: blogIndexHref, label: t.nav.blog },
+                  { href: `${contentBase}/guide`, label: t.nav.guide },
+                  { href: faqHref, label: t.nav.faq },
+                ]}
+                download={t.nav.download}
+              />
+            </div>
+          </nav>
+        </header>
+
+        <section className="lt-wrap relative grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] items-center lg:min-h-[640px] pt-4 lg:pt-6 pb-0 lg:pb-28">
+          <div className="relative z-10">
+            <p className="lt-label mb-5">{t.eyebrow}</p>
+            <h1 className="text-[2.6rem] leading-[1.08] sm:text-6xl xl:text-[4.6rem] xl:leading-[1.04] font-extrabold tracking-[-0.035em] text-paper text-balance">
               {t.h1a}
               <br />
               <span className="text-star">{t.h1b}</span>
-              <span className="block mt-5 h-1.5 w-24 rounded-full bg-coral mx-auto lg:mx-0" aria-hidden />
             </h1>
-            <p className="text-lg md:text-xl text-ink2 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-9 text-pretty">{t.sub}</p>
+            <p className="mt-6 mb-8 max-w-[34rem] text-lg md:text-[19px] leading-relaxed text-ink2 text-pretty">{t.sub}</p>
             <StoreButtons />
-            <p className="mt-5 text-sm text-ink3">{t.free}</p>
+            <p className="mt-4 text-sm text-ink3">{t.free}</p>
           </div>
 
-          {/* 홍보 영상 — 앱 그림으로 만든 20초 모션. 언어별로 있고, 소리 없이 반복 재생, 첫 프레임을 포스터로 */}
-          <div className="relative mx-auto w-[260px] sm:w-[300px] lg:w-[320px]">
-            <div className="absolute -inset-10 rounded-full bg-sea/20 blur-3xl" aria-hidden />
-            <div className="phone-float relative rounded-[2.4rem] border border-line bg-sky0 p-2 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.8)]">
-              <video
-                className="w-full rounded-[2rem] aspect-[9/16] object-cover bg-sky0"
-                src={`/v2/reel-${videoLang}.mp4`}
-                poster={`/v2/key-${videoLang}-s1.jpg`}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label={t.videoLabel}
-              />
+          {/* 지구본: 데스크톱은 오른쪽 끝으로 넘치게(핀·캐릭터는 화면 안에 — 1400 아래는 조금 작게·덜 넘치게), 폰은 글 아래 가득 */}
+          <NightGlobe
+            className="relative mt-6 -mx-5 h-[400px] sm:h-[460px] lg:absolute lg:mt-0 lg:mx-0 lg:top-[2%] lg:end-[-10%] lg:w-[64%] min-[87.5rem]:end-[-18%] min-[87.5rem]:w-[72%] lg:h-[104%]"
+            desktop={{ cx: 0.46, cy: 0.56, r: 0.38, lon0: 59, lat0: 18, hot: ['PT', 'KR'], arcs: [['lisbon', 'seoul', 0.56, 0.3]] }}
+            mobile={{ cx: 0.5, cy: 0.58, r: 0.44, lon0: 59, lat0: 18, hot: ['PT', 'KR'], arcs: [['lisbon', 'seoul', 0.56, 0.3]] }}
+          >
+            <span className="lt-pin" data-pin="lisbon" style={{ opacity: 0 }}>
+              <Sprite id="f5" className="lt-bob w-14 sm:w-20" priority />
+              <b dir="ltr">LISBOA</b>
+            </span>
+            <span className="lt-pin" data-pin="seoul" style={{ opacity: 0 }}>
+              <Sprite id="m3" className="lt-bob w-14 sm:w-20 [animation-delay:-2s]" priority />
+              <b dir="ltr">SEOUL</b>
+            </span>
+            {/* 비행 카드 + 소인 — 앱 스토어 그림 2번과 같은 항로(리스본 → 서울) */}
+            {/* 자리(start·end)는 페이지 방향을 따르고, 안의 LIS → SEL 은 늘 왼→오.
+                소인은 카드 안 오른쪽 위 정해진 칸에(물결선 없이) — 카드·화면 밖으로 나가는 것 0 (2026-12-20 정리) */}
+            <div className="absolute z-[3] end-5 bottom-6 lg:end-auto lg:start-[2%] lg:bottom-[19%] w-[236px] sm:w-[280px]" aria-hidden>
+            <div data-box="flight" className="relative rounded-2xl border border-line bg-sky2/95 p-4 sm:p-[18px] shadow-[0_30px_60px_-24px_rgba(0,0,0,.7)]" dir="ltr">
+              <div className="flex items-center gap-3">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between lt-pix text-[22px] font-bold text-paper">
+                    <span>LIS</span>
+                    <span className="text-sm text-star">✈</span>
+                    <span>SEL</span>
+                  </div>
+                  <div className="mt-1 flex justify-between lt-pix text-xs text-ink3"><span>Lisboa</span><span>Seoul</span></div>
+                </div>
+                <Postmark top="LISBOA" bottom="SEOUL" className="lt-postmark-xs shrink-0 p-1.5" />
+              </div>
+              <div className="my-3 h-1.5 rounded-full bg-sky3 overflow-hidden"><i className="block h-full w-[56%] bg-[linear-gradient(90deg,var(--sand),var(--star))]" /></div>
+              <div className="flex justify-between lt-pix text-sm text-ink2"><span>10,418 km</span><span className="text-window">14h 20m</span></div>
             </div>
-          </div>
-        </div>
+            </div>
+          </NightGlobe>
+        </section>
 
-        {/* Stats */}
-        <dl className="relative mt-16 md:mt-20 grid grid-cols-3 gap-3 md:gap-4 max-w-3xl mx-auto text-center">
+        {/* 숫자 — 숫자·단위는 오른쪽에서 왼쪽 언어에서도 왼→오로 */}
+        <dl className="lt-wrap relative z-10 grid grid-cols-3 gap-2.5 sm:gap-3 pb-10 lg:-mt-16 lg:pb-14">
           {t.stats.map(([n, l]) => (
-            <div key={l} className="rounded-2xl border border-line bg-sky2/40 px-2 py-4 md:px-3 md:py-5">
-              {/* 숫자·단위는 오른쪽에서 왼쪽 언어에서도 왼→오로 (안 그러면 "1–24h" 가 "24h-1", "70+" 가 "+70" 로 보인다) */}
-              <dt dir="ltr" className="font-mono text-xl sm:text-2xl md:text-4xl font-bold text-star whitespace-nowrap">{n}</dt>
-              <dd className="mt-1 text-[11px] sm:text-xs md:text-sm text-ink2 leading-snug">{l}</dd>
+            <div key={l} className="lt-card px-3 py-4 sm:px-5 sm:py-5">
+              <dt dir="ltr" className="lt-pix text-[26px] sm:text-[40px] font-bold leading-none text-window whitespace-nowrap">{n}</dt>
+              <dd className="mt-2 text-xs sm:text-[15px] leading-snug text-ink2">{l}</dd>
             </div>
           ))}
         </dl>
-      </section>
+      </div>
 
-      {/* 스토어 스크린샷 v3 — 앱스토어·플레이와 같은 여덟 장을 옆으로 넘겨 본다 (한 장의 밤하늘로 이어진다) */}
-      <section className="relative py-10 md:py-14 border-t border-line/60">
-        <ul className="flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory px-4 lg:px-[max(1rem,calc((100vw-72rem)/2))] pb-4" aria-label="Lettie">
-          {STORE_SHOTS[shotLang].map((alt, i) => (
-            <li key={i} className="snap-start shrink-0">
-              <Image
-                src={`/v2/store/${shotLang}-${i + 1}.webp`}
-                alt={alt}
-                width={645}
-                height={1398}
-                className="w-[62vw] sm:w-[250px] h-auto rounded-[1.4rem] border border-line/70 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]"
-                loading="lazy"
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Greetings />
 
-      {/* How it works — 실제 앱 화면 */}
-      <section id="how" className="py-20 md:py-24 border-t border-line/60 scroll-mt-20">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <Eyebrow>{t.nav.how}</Eyebrow>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 text-balance">{t.howTitle}</h2>
-            <p className="text-lg text-ink2">{t.howSub}</p>
-          </div>
-          <ol className="grid sm:grid-cols-2 xl:grid-cols-4 gap-10 xl:gap-8 max-w-7xl mx-auto">
+      {/* ── 이렇게 씁니다: 실제 앱 화면 네 장 (그 언어 화면) ── */}
+      <section id="how" className="lt-section scroll-mt-20" aria-labelledby="how-title">
+        <div className="lt-wrap">
+          <SectionHead id="how-title" label={t.nav.how} title={t.howTitle} sub={t.howSub} />
+          <ol className="flex lg:grid lg:grid-cols-4 gap-5 lg:gap-6 overflow-x-auto snap-x snap-mandatory -mx-[max(5vw,20px)] px-[max(5vw,20px)] scroll-px-[max(5vw,20px)] lg:mx-0 lg:px-0 lg:scroll-px-0 pb-2 lg:overflow-visible">
             {t.how.map((s, i) => (
-              <li key={s.t} className="group">
-                <div className="relative mx-auto w-full max-w-[260px] rounded-[2rem] border border-line bg-sky0 p-1.5 transition-transform duration-500 group-hover:-translate-y-2">
-                  <Image src={SCREENS[i]} alt={s.alt} width={720} height={1360} className="w-full aspect-[9/17] object-cover object-top rounded-[1.7rem]" loading="lazy" />
-                  <span className="absolute -top-3 -left-3 w-10 h-10 rounded-full bg-coral text-paper font-mono text-sm font-bold grid place-items-center shadow-[0_10px_30px_-10px_rgba(249,113,89,0.8)]" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
+              <li key={s.t} className="snap-start shrink-0 w-[74%] sm:w-[46%] lg:w-auto">
+                <div className="lt-phone">
+                  <Image src={`${shots}/${steps[i]}.webp`} alt={s.alt} width={540} height={1170} sizes="(min-width:1024px) 270px, 72vw" loading="lazy" />
                 </div>
-                <div className="mt-6 max-w-[300px] mx-auto">
-                  <h3 className="text-xl font-bold text-balance">{s.t}</h3>
-                  <p className="mt-2 text-ink2 leading-relaxed text-[15px]">{s.d}</p>
-                </div>
+                <h3 className="mt-5 flex items-baseline gap-2 text-xl font-bold text-paper text-balance">
+                  <span className="lt-pix text-sm text-sand" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
+                  {s.t}
+                </h3>
+                <p className="mt-2 text-[15.5px] leading-relaxed text-ink2">{s.d}</p>
               </li>
             ))}
           </ol>
@@ -234,45 +256,60 @@ export default async function Home2({ lang }: { lang: string }) {
       </section>
 
       {/* 레티 하늘에 떠 있는 편지 — 쓴 사람이 실어도 좋다고 한 진짜 편지 (2026-11-01) */}
-      <FeaturedLetters letters={featured} lang={lang} />
+      <FeaturedLetters letters={featured} total={featuredTotal} lang={lang} />
 
-      {/* What's new — 검색·답변엔진이 읽는 본문 */}
-      <section id="whats-new" className="py-20 md:py-24 border-t border-line/60 scroll-mt-20">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <Eyebrow>2.0</Eyebrow>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 text-balance">{t.newTitle}</h2>
-            <p className="text-lg text-ink2 max-w-2xl mx-auto text-pretty">{t.newSub}</p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
+      {/* ── 2.0 에서 생긴 것: 여섯 장, 모두 같은 카드 ── */}
+      <section id="whats-new" className="lt-section scroll-mt-20 bg-[linear-gradient(180deg,var(--sky0),var(--sky1))]" aria-labelledby="new-title">
+        <div className="lt-wrap">
+          <SectionHead id="new-title" label="LETTIE 2.0" title={t.newTitle} sub={t.newSub} />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {t.news.map(([h, d], i) => (
-              <article key={h} className="paper-card p-6 md:p-7 relative">
-                <span className="font-mono text-[11px] tracking-[0.3em] text-sand" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-2 text-xl font-bold text-paperInk mb-2 text-balance">{h}</h3>
-                <p className="text-paperInk2 leading-relaxed">{d}</p>
+              <article key={h} className="lt-card flex flex-col overflow-hidden p-6 md:p-7">
+                <span className="lt-pix text-sm text-sand" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-2 text-[22px] leading-snug font-bold text-paper text-balance">{h}</h3>
+                <p className="mt-2 text-[15.5px] leading-relaxed text-ink2">{d}</p>
+                <div className="mt-auto pt-6 h-[176px] box-content">
+                  <FeatureArt i={i} />
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Compare */}
-      <section id="compare" className="py-20 md:py-24 border-t border-line/60 scroll-mt-20">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <div className="text-center mb-12">
-            <Eyebrow>{t.nav.compare}</Eyebrow>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 text-balance">{t.cmpTitle}</h2>
-            <p className="text-lg text-ink2 text-pretty">{t.cmpSub}</p>
+      {/* ── 크리스마스 소원 트리 (12/26 까지) ── */}
+      {showTree && (
+        <section className="lt-section relative overflow-hidden bg-[radial-gradient(90%_120%_at_75%_30%,#1B3A3A_0%,#102040_55%,#0A142C_100%)]" aria-labelledby="tree-title">
+          <div className="lt-wrap grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <div>
+              <p className="lt-label mb-3 text-[#9EE3A0]" dir="ltr">~ 12.26</p>
+              <h2 id="tree-title" className="text-[2rem] leading-[1.15] sm:text-4xl md:text-[2.75rem] font-extrabold tracking-[-0.025em] text-paper text-balance">{w.introTitle}</h2>
+              <p className="mt-3 mb-8 text-[17px] md:text-lg text-ink2 leading-relaxed text-pretty max-w-xl">{w.introBody}</p>
+              <Link href="/open/tree" className="lt-btn lt-btn-paper">
+                {w.treeTitle} <ArrowRight className="w-4 h-4 rtl:-scale-x-100" aria-hidden />
+              </Link>
+            </div>
+            <Link href="/open/tree" className="relative block rounded-[24px] overflow-hidden border border-line" aria-label={w.treeTitle}>
+              <Image src="/v2/tree/village.webp" alt="" width={1080} height={743} sizes="(min-width:1024px) 560px, 92vw" className="w-full h-auto" loading="lazy" />
+              <Postmark top="LETTIE" bottom="2026" mid="★" className="lt-postmark-sm absolute top-4 end-4" />
+            </Link>
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-line">
+        </section>
+      )}
+
+      {/* ── Slowly 와 비교 ── */}
+      <section id="compare" className="lt-section scroll-mt-20" aria-labelledby="cmp-title">
+        <div className="lt-wrap max-w-[1000px]">
+          <SectionHead id="cmp-title" label={t.nav.compare} title={t.cmpTitle} sub={t.cmpSub} />
+          <div className="overflow-x-auto rounded-[20px] border border-line">
             <table className="w-full text-start text-[15px] min-w-[560px]">
-              <thead className="bg-sky2/60 text-ink2">
-                <tr>{t.cmpHead.map((h, i) => <th key={i} className={`px-5 py-4 font-semibold ${i === 1 ? 'text-star' : ''}`}>{h}</th>)}</tr>
+              <thead className="bg-sky2 text-ink2">
+                <tr>{t.cmpHead.map((h, i) => <th key={i} className={`px-5 py-4 text-start font-semibold ${i === 1 ? 'text-window lt-pix text-base' : ''}`}>{h}</th>)}</tr>
               </thead>
               <tbody>
                 {t.cmpRows.map(([k, a, b]) => (
-                  <tr key={k} className="border-t border-line/70">
-                    <th scope="row" className="px-5 py-4 font-semibold text-ink2 whitespace-nowrap align-top">{k}</th>
+                  <tr key={k} className="border-t border-line">
+                    <th scope="row" className="px-5 py-4 text-start font-semibold text-ink2 whitespace-nowrap align-top">{k}</th>
                     <td className="px-5 py-4 text-paper align-top">{a}</td>
                     <td className="px-5 py-4 text-ink2 align-top">{b}</td>
                   </tr>
@@ -281,87 +318,82 @@ export default async function Home2({ lang }: { lang: string }) {
             </table>
           </div>
           <p className="mt-4 text-sm text-ink3">{t.cmpNote}</p>
-          <div className="mt-6 text-center">
-            {/* 그 언어로 쓴 「Slowly 대안」 글이 있으면 그쪽으로 (2026-10-04), 없으면 영어 비교 글 */}
-            <Link href={localizedPathIfExists(lang, '/blog/slowly-alternatives-2026') ?? `${contentBase}/blog/lettie-vs-slowly`} className="inline-flex items-center gap-2 text-star font-semibold hover:underline">
-              {t.cmpLink}{foreignContent && !localizedPathIfExists(lang, '/blog/slowly-alternatives-2026') && <span className="text-ink3 font-normal text-sm">({t.inEnglish})</span>} <ArrowRight className="w-4 h-4 rtl:-scale-x-100" />
+          {/* 그 언어로 쓴 「Slowly 대안」 글이 있으면 그쪽으로 (2026-10-04), 없으면 영어 비교 글 */}
+          <Link href={localizedPathIfExists(lang, '/blog/slowly-alternatives-2026') ?? `${contentBase}/blog/lettie-vs-slowly`} className="mt-5 inline-flex items-center gap-2 font-semibold text-star hover:underline">
+            {t.cmpLink}{foreignContent && !localizedPathIfExists(lang, '/blog/slowly-alternatives-2026') && <span className="text-ink3 font-normal text-sm">({t.inEnglish})</span>} <ArrowRight className="w-4 h-4 rtl:-scale-x-100" aria-hidden />
+          </Link>
+        </div>
+      </section>
+
+      {/* ── 읽을거리 + 자주 묻는 질문 (보이는 FAQ 와 FAQPage JSON-LD 가 같은 데이터) ── */}
+      <section id="faq" className="lt-section scroll-mt-20 border-t border-line/60" aria-labelledby="faq-title">
+        <div className="lt-wrap grid lg:grid-cols-2 gap-14 lg:gap-16">
+          <div>
+            <h2 className="text-[2rem] leading-[1.15] sm:text-4xl font-extrabold tracking-[-0.025em] text-paper mb-6">
+              {t.blogTitle}
+              {foreignContent && englishCards.length > 0 && <span className="ms-3 text-sm font-normal text-ink3">({t.inEnglish})</span>}
+            </h2>
+            <div className="grid gap-3">
+              {cards.map((c) => (
+                <Link key={c.href} href={c.href} className="lt-card flex items-center gap-4 p-4 hover:bg-sky3 transition-colors">
+                  <Stamp id={c.stamp} className="w-14 shrink-0" />
+                  <span>
+                    <b className="block text-[17px] leading-snug text-paper text-balance">{c.title}</b>
+                    <span className="mt-1 block text-sm text-ink2">{c.sub}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+            <h3 className="mt-10 mb-4 text-lg font-bold text-paper">{t.guideTitle}{foreignContent && <span className="ms-2 text-sm font-normal text-ink3">({t.inEnglish})</span>}</h3>
+            <div className="flex flex-wrap gap-2">
+              {t.guides.map(([slug, label]) => (
+                <Link key={slug} href={localizedPathIfExists(lang, `/guide/${slug}`) ?? `${contentBase}/guide/${slug}`} className="inline-flex items-center min-h-10 rounded-full border border-line px-4 text-sm text-ink2 hover:text-paper hover:bg-sky2 transition-colors">{label}</Link>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h2 id="faq-title" className="text-[2rem] leading-[1.15] sm:text-4xl font-extrabold tracking-[-0.025em] text-paper mb-6">{t.faqTitle}</h2>
+            <div className="border-t border-line">
+              {t.faqs.map((f, i) => (
+                <details key={f.q} className="group border-b border-line" open={i === 0}>
+                  <summary className="list-none cursor-pointer py-5 flex items-start justify-between gap-4 text-[17px] font-bold text-paper [&::-webkit-details-marker]:hidden">
+                    <span className="text-balance">{f.q}</span>
+                    <ChevronDown className="w-5 h-5 mt-0.5 shrink-0 text-sand transition-transform group-open:rotate-180" aria-hidden />
+                  </summary>
+                  <p className="pb-5 -mt-1 text-[15.5px] leading-relaxed text-ink2">{f.a}</p>
+                </details>
+              ))}
+            </div>
+            <Link href={faqHref} className="mt-6 inline-flex items-center gap-2 font-semibold text-star hover:underline">
+              {t.nav.faq} <ArrowRight className="w-4 h-4 rtl:-scale-x-100" aria-hidden />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* FAQ — 보이는 글과 FAQPage JSON-LD 가 같은 데이터 */}
-      <section id="faq" className="py-20 md:py-24 border-t border-line/60 scroll-mt-20">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <div className="text-center mb-10">
-            <Eyebrow>FAQ</Eyebrow>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-balance">{t.faqTitle}</h2>
-          </div>
-          <div className="divide-y divide-line/70 rounded-2xl border border-line bg-sky2/30">
-            {t.faqs.map((f) => (
-              <details key={f.q} className="group px-5 md:px-6">
-                <summary className="list-none cursor-pointer py-5 flex items-start justify-between gap-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
-                  <span className="text-balance">{f.q}</span>
-                  <ChevronDown className="w-5 h-5 mt-1 shrink-0 text-ink3 transition-transform group-open:rotate-180" aria-hidden />
-                </summary>
-                <p className="pb-5 text-ink2 leading-relaxed">{f.a}</p>
-              </details>
-            ))}
-          </div>
-          <div className="mt-6 text-center">
-            <Link href={faqHref} className="inline-flex items-center gap-2 text-star font-semibold hover:underline">
-              {t.nav.faq} <ArrowRight className="w-4 h-4 rtl:-scale-x-100" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Blog + guides */}
-      <section className="py-20 md:py-24 border-t border-line/60">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="flex items-baseline justify-between gap-4 mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">{t.blogTitle}</h2>
-            {foreignContent && englishCards.length > 0 && <span className="text-sm text-ink3">{t.inEnglish}</span>}
-          </div>
-          <div className="grid md:grid-cols-3 gap-5 mb-14">
-            {localCards.map((c) => (
-              <Link key={c.href} href={c.href} className="rounded-2xl border border-star/40 bg-sky2/40 p-6 hover:bg-sky2/70 transition-colors group">
-                <h3 className="text-lg font-bold leading-snug group-hover:text-star text-balance">{c.title}</h3>
-                <p className="mt-2 text-sm text-ink2">{c.sub}</p>
-              </Link>
-            ))}
-            {englishCards.map(([slug, title, sub]) => (
-              <Link key={slug} href={`${contentBase}/blog/${slug}`} className="rounded-2xl border border-line bg-sky2/40 p-6 hover:bg-sky2/70 transition-colors group">
-                <h3 className="text-lg font-bold leading-snug group-hover:text-star text-balance">{title}</h3>
-                <p className="mt-2 text-sm text-ink2">{sub}</p>
-              </Link>
-            ))}
-          </div>
-          <h2 className="text-2xl font-bold tracking-tight mb-5">{t.guideTitle}{foreignContent && <span className="ms-2 text-sm font-normal text-ink3">({t.inEnglish})</span>}</h2>
-          <div className="flex flex-wrap gap-3">
-            {t.guides.map(([slug, label]) => (
-              <Link key={slug} href={localizedPathIfExists(lang, `/guide/${slug}`) ?? `${contentBase}/guide/${slug}`} className="rounded-full border border-line px-4 py-2 text-sm text-ink2 hover:text-paper hover:border-paper/40 transition-colors">{label}</Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="relative py-24 md:py-28 border-t border-line/60 text-center overflow-hidden">
+      {/* ── 마무리: 우체통 + 소인 ── */}
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,var(--sky1),#1A2752_60%,#2A2B5C)]" aria-labelledby="cta-title">
         <div className="stars pointer-events-none" aria-hidden />
-        <div className="relative container mx-auto px-4">
-          <Image src="/lettie-icon.png" alt="" width={96} height={96} className="mx-auto w-24 h-24 rounded-[1.6rem] shadow-[0_30px_70px_-20px_rgba(249,113,89,0.55)]" />
-          <h2 className="mt-8 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-balance">{t.ctaTitle}</h2>
-          <p className="mt-4 text-lg text-ink2 text-pretty">{t.ctaSub}</p>
-          <div className="mt-9 flex justify-center"><StoreButtons size="sm" /></div>
+        <div className="lt-wrap relative grid md:grid-cols-[minmax(0,1fr)_300px] items-end gap-6 pt-20 md:pt-24">
+          <div className="pb-16 md:pb-24">
+            <h2 id="cta-title" className="text-[2.4rem] leading-[1.1] sm:text-5xl md:text-[3.8rem] font-extrabold tracking-[-0.03em] text-paper text-balance">{t.ctaTitle}</h2>
+            <p className="mt-4 mb-8 text-lg text-ink2 text-pretty">{t.ctaSub}</p>
+            <StoreButtons />
+            <p className="mt-4 text-sm text-ink3">{t.free}</p>
+          </div>
+          <MailboxArt className="justify-self-center" />
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-line/60 py-12 text-sm text-ink2">
-        <div className="container mx-auto px-4 text-center space-y-6">
-          <p className="text-paper font-semibold">Lettie — {t.footer.tag}</p>
-          <div className="flex items-center justify-center gap-x-6 gap-y-2 flex-wrap">
+      {/* ── 푸터 ── */}
+      <footer className="border-t border-line/60 bg-sky0 py-12 text-sm text-ink2">
+        <div className="lt-wrap space-y-6">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Brand href={home} />
+            <span className="text-ink3">{t.footer.tag}</span>
+            <span className="lt-pix ms-auto text-ink2" dir="ltr">lettie-penpal.com</span>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href={blogIndexHref} className="hover:text-paper">{t.nav.blog}</Link>
             <Link href={`${contentBase}/guide`} className="hover:text-paper">{t.nav.guide}</Link>
             <Link href={faqHref} className="hover:text-paper">{t.nav.faq}</Link>
@@ -373,7 +405,7 @@ export default async function Home2({ lang }: { lang: string }) {
             <a href={TERMS} target="_blank" rel="noopener noreferrer" className="hover:text-paper">{t.footer.terms}</a>
           </div>
           {/* 언어 — 크롤러가 따라갈 수 있는 실제 링크로 둔다 */}
-          <nav aria-label={t.footer.languages} className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-ink3 max-w-2xl mx-auto">
+          <nav aria-label={t.footer.languages} className="flex flex-wrap gap-x-4 gap-y-2 text-ink3">
             {[ROOT_LOCALE, ...LOCALES].map((l) => (
               <a key={l} href={urlFor(l)} hrefLang={l} lang={l} data-set-lang={l} className={l === lang ? 'text-paper' : 'hover:text-paper'}>{LOCALE_NAMES[l]}</a>
             ))}

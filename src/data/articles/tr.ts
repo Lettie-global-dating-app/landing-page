@@ -19,8 +19,8 @@ Mektup arkadaşı uygulaması, farklı ülkelerden insanların mektup yazarak ta
 |---|---|
 | Mesafeye göre teslimat | Mektup küre üzerinde uçar, iki ülke arasındaki mesafeye göre 1 ile 24 saat arasında ulaşır. |
 | Keşfet | Yabancıların gökyüzüne saldığı mektupları toplar, size yakın gelenlere yanıt verirsiniz. |
-| Çeviri | Her mektupta bir çeviri düğmesi vardır: 70'in üzerinde dil, ücretsiz, metin olduğu yerde çevrilir. |
-| Profiller | Fotoğraf yerine piksel karakterlerle başlarsınız (16 ücretsiz temel karakter). Bir selfie ya da birkaç kelimelik tarifle kendi karakterinizi çizdirebilirsiniz; ilki ücretsizdir, fotoğraf saklanmaz. |
+| Çeviri | Her mektupta bir çeviri düğmesi vardır: 70'in üzerinde dil, günde 3 ücretsiz çeviri (Lettie Plus ile sınırsız), metin olduğu yerde çevrilir. |
+| Profiller | Fotoğraf yerine piksel karakterlerle başlarsınız (16 ücretsiz temel karakter). Bir selfie ya da birkaç kelimelik tarifle kendi karakterinizi çizdirebilirsiniz; fotoğraf saklanmaz. |
 | Pullar | Mektuplaştığınız ülkeler küreyi renklendirir; bir ülkenin pulu, o ülkeden insanlarla toplam en az 5 mektup (en az 2’si sizden, 2’si onlardan) olunca pasaportunuza girer. |
 | Tanışma kartları | Günde birkaç tanışma kartı gösterilir. Kaydırma yok, puanlama yok. |
 
@@ -35,20 +35,20 @@ Mektup arkadaşı uygulaması, farklı ülkelerden insanların mektup yazarak ta
 
 | Ücretsiz | İsteğe bağlı (gem veya Lettie Plus) |
 |---|---|
-| Mektup yazma, okuma, yanıtlama | Yanıt beklemeden yazmaya devam etme (Lettie Plus) |
-| 70'in üzerinde dile ücretsiz çeviri | Pul çekilişleri |
-| 16 temel piksel karakter + ilk özel karakteriniz | İkinci özel karakterden itibaren |
+| Mektup yazma, okuma, yanıtlama | Yanıt beklemeden yazmaya devam etme ve sınırsız çeviri (Lettie Plus) |
+| Günde 3 mektup çevirisi, 70'in üzerinde dilde | Pul çekilişleri |
+| 16 temel piksel karakter | Kendi karakterinizi çizdirmek (fotoğraf veya tarif ile) |
 | Keşfet'te her gün yeni mektuplar, reklam izleyerek daha fazlası | Ekstra mektup zarfları |
 
 Lettie küçük bir topluluktur, bu yüzden bir yanıtı beklemek zaman alabilir — bu da fikrin bir parçasıdır.
 
 ## Diğer mektup arkadaşı uygulamalarından farkı
 
-Slowly gibi uygulamalar da mesafeye göre teslimat yapar. Lettie'yi ayıran, yabancıların gönderdiği mektupları Keşfet'te toplayabilmeniz, uygulama içinde ücretsiz 70'in üzerinde dile çeviri yapılması ve bir fotoğraf ya da birkaç kelimelik tarifle çizilen piksel karakterler.`,
+Slowly gibi uygulamalar da mesafeye göre teslimat yapar. Lettie'yi ayıran, yabancıların gönderdiği mektupları Keşfet'te toplayabilmeniz, uygulama içinde 70'in üzerinde dile çeviri yapılması (günde 3 ücretsiz) ve bir fotoğraf ya da birkaç kelimelik tarifle çizilen piksel karakterler.`,
     faqs: [
       {
         q: 'Lettie ücretsiz bir mektup arkadaşı uygulaması mı?',
-        a: "Evet. Mektup yazmak, okumak, yanıtlamak, çeviri yapmak, 16 temel karakter ve ilk özel karakteriniz iPhone ve Android'de ücretsizdir. İsteğe bağlı gemler pul çekilişleri, ülke pulları ve ikinci bir özel karakter gibi ekstralar ekler; Lettie Plus ile yanıt beklemeden yazmaya devam edebilirsiniz.",
+        a: "Evet. Mektup yazmak, okumak, yanıtlamak, günde 3 mektup çevirisi ve 16 temel karakter iPhone ve Android'de ücretsizdir. İsteğe bağlı gemler pul çekilişleri, ülke pulları ve kendi karakterinizi çizdirmek gibi ekstralar ekler; Lettie Plus ile çeviri sınırsız olur ve yanıt beklemeden yazmaya devam edebilirsiniz.",
       },
       {
         q: 'Lettie mektup arkadaşı uygulamasını nereden indirebilirim?',
@@ -60,7 +60,7 @@ Slowly gibi uygulamalar da mesafeye göre teslimat yapar. Lettie'yi ayıran, yab
       },
       {
         q: "Lettie'yi kullanmak için İngilizce bilmem gerekir mi?",
-        a: "Hayır. Her mektupta 70'in üzerinde dili kapsayan bir çeviri düğmesi vardır ve metin bir dokunuşla olduğu yerde çevrilir, bir dokunuşla orijinale döner, böylece kendi dilinizde yazabilirsiniz.",
+        a: "Hayır. Her mektupta 70'in üzerinde dili kapsayan bir çeviri düğmesi vardır (günde 3 ücretsiz çeviri, Lettie Plus ile sınırsız) ve metin bir dokunuşla olduğu yerde çevrilir, bir dokunuşla orijinale döner, böylece kendi dilinizde yazabilirsiniz.",
       },
       {
         q: 'İletişim bilgilerimi ne zaman paylaşmalıyım?',
@@ -302,7 +302,7 @@ Düşünceli sorular ve hikayelerle sohbeti canlı tutun.`,
       },
       {
         q: 'Lettie fotoğrafsız mı başlar?',
-        a: 'Evet. Profiller piksel karakterlerle başlar; 16 temel karakter ücretsizdir ve bir selfie veya birkaç kelimelik tarifle kendi karakterinizi de çizdirebilirsiniz, ilki ücretsizdir.',
+        a: 'Evet. Profiller piksel karakterlerle başlar; 16 temel karakter ücretsizdir ve bir selfie veya birkaç kelimelik tarifle kendi karakterinizi de çizdirebilirsiniz.',
       },
       {
         q: 'İletişim bilgilerimi ne zaman paylaşmalıyım?',
