@@ -11,7 +11,7 @@ import { serp } from './serp.mjs';
 import { sleep } from './cdp.mjs';
 import { collect as gscCollect, analyze as gscAnalyze } from './gsc-analyze.mjs';
 
-const SITE = 'https://lettie-dating.com';
+const SITE = 'https://lettie-penpal.com'; // 12/20 새 도메인 (옛 주소는 넷리파이에 남아 있다)
 const STATE = join(homedir(), '.lettie-seo-daily');
 const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
 const args = new Set(process.argv.slice(2));
@@ -83,7 +83,7 @@ m.crawl = await safe('crawl', async () => {
     sitemapProblems: all.filter((x) => x.problems.length),
     keyProblems: keys.filter((x) => x.problems.length),
     robotsBlocksAll: /^Disallow:\s*\/\s*$/m.test(robotsTxt),
-    robotsHasSitemap: /Sitemap:\s*https:\/\/lettie-dating\.com\/sitemap\.xml/.test(robotsTxt),
+    robotsHasSitemap: /Sitemap:\s*https:\/\/lettie-penpal\.com\/sitemap\.xml/.test(robotsTxt),
     notFoundStatus: notFound,
   };
 });

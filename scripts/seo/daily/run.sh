@@ -29,8 +29,8 @@ exec >>"$LOG" 2>&1
 echo "=== $(date '+%F %T') 시작"
 
 # 맥이 잠든 사이 시각이 지나면 깨어난 순간(네트워크 없음)에 돈다 — 최대 60분 기다린다
-for i in $(seq 1 120); do curl -s -m 5 -o /dev/null https://lettie-dating.com/ && break; sleep 30; done
-curl -s -m 5 -o /dev/null https://lettie-dating.com/ || { echo "네트워크 없음"; notify "네트워크 없음 — 오늘 점검 못 함"; exit 1; }
+for i in $(seq 1 120); do curl -s -m 5 -o /dev/null https://lettie-penpal.com/ && break; sleep 30; done
+curl -s -m 5 -o /dev/null https://lettie-penpal.com/ || { echo "네트워크 없음"; notify "네트워크 없음 — 오늘 점검 못 함"; exit 1; }
 
 # 자동화 크롬(9333 — cdp_guard 중계기). 직접 띄우거나 끄지 않는다: com.richjun.chrome-keeper 가 1분마다 살려 둔다(12/8~ 맥 공통 규칙).
 # 응답이 없으면 5분까지 기다린다. 프로필은 지우거나 다시 복사하지 않는다(로그인이 날아간다).

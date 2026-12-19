@@ -9,9 +9,14 @@
 // 「최근 24시간」 보기는 잠정치라 쓰지 않는다 — 확정치는 2~3일 늦다.
 import { withTab, sleep } from './cdp.mjs';
 
-const R = 'resource_id=sc-domain%3Alettie-dating.com';
-const PERF = (breakdown, days, filter = '') =>
-  `https://search.google.com/search-console/performance/search-analytics?${R}&num_of_days=${days}&breakdown=${breakdown}${filter}`;
+// 12/20 도메인 이전(lettie-dating.com → lettie-penpal.com, 옛 주소도 살아 있고 canonical 은 새 주소): 두 속성을 다 읽어 합친다.
+// 옛 속성에 기록이 있고, 새 속성은 색인이 옮겨 가며 쌓인다. GSC_SITES=lettie-penpal.com 처럼 하나만 읽을 수도 있다.
+export const SITES = (process.env.GSC_SITES || 'lettie-dating.com,lettie-penpal.com').split(',').map((x) => x.trim()).filter(Boolean);
+const RES = (site) => `resource_id=sc-domain%3A${site}`;
+const PERF = (site, breakdown, days, filter = '') =>
+  `https://search.google.com/search-console/performance/search-analytics?${RES(site)}&num_of_days=${days}&breakdown=${breakdown}${filter}`;
+/** 키별 [클릭, 노출] 을 더한다 */
+const addRows = (into, rows) => { for (const [k, [c, i]] of rows) { const o = into.get(k) || [0, 0]; into.set(k, [o[0] + c, o[1] + i]); } return into; };
 
 async function readTable(url, rowRe, maxPages = 60) {
   return withTab(url, async ({ ev, click }) => {
@@ -37,29 +42,48 @@ const toIso = (k) => { const [y, m, d] = k.replace(/\.$/, '').split('. ').map(Nu
 export async function gscDays(days = 30, filter = '', minRows = 60) {
   // 표는 늘 3개월(90줄 안팎)이다. 덜 읽혔으면(쪽 넘기기 실패) 두 번까지 다시 읽는다 — 앞 7일 비교가 틀어진다(11/13)
   // 필터를 건 표는 노출 없는 날이 빠져 줄이 적은 게 정상이다 — minRows 를 낮춰 부른다
-  let rows = new Map();
-  for (let attempt = 0; attempt < 3 && rows.size < minRows; attempt++) {
-    const r = await readTable(PERF('date', days, filter), /^(20\d\d\. \d+\. \d+\.)\t(\d[\d,]*)\t(\d[\d,]*)$/gm, 20);
-    if (r.size > rows.size) rows = r;
+  // 새 속성은 처음엔 줄이 적은 게 정상이다 — 기록 있는 첫 속성만 minRows 로 다시 읽는다
+  const all = new Map();
+  for (const [si, site] of SITES.entries()) {
+    let rows = new Map();
+    const need = site === 'lettie-dating.com' ? minRows : 0;
+    for (let attempt = 0; attempt < 3 && (attempt === 0 || rows.size < need); attempt++) {
+      const r = await readTable(PERF(site, 'date', days, filter), /^(20\d\d\. \d+\. \d+\.)\t(\d[\d,]*)\t(\d[\d,]*)$/gm, 20);
+      if (r.size > rows.size) rows = r;
+    }
+    addRows(all, rows);
   }
-  return [...rows].map(([k, [clicks, impressions]]) => ({ date: toIso(k), clicks, impressions })).sort((a, b) => a.date.localeCompare(b.date));
+  return [...all].map(([k, [clicks, impressions]]) => ({ date: toIso(k), clicks, impressions })).sort((a, b) => a.date.localeCompare(b.date));
 }
 
 /** 쪽별 [{page, clicks, impressions}] 노출 많은 순 */
 export async function gscPages(days = 90, filter = '') {
-  const rows = await readTable(PERF('page', days, filter), /^(https:\/\/lettie-dating\.com\S*)\t(\d[\d,]*)\t(\d[\d,]*)$/gm);
+  const rows = new Map();
+  for (const site of SITES) addRows(rows, await readTable(PERF(site, 'page', days, filter), /^(https:\/\/lettie-(?:dating|penpal)\.com\S*)\t(\d[\d,]*)\t(\d[\d,]*)$/gm));
   return [...rows].map(([page, [clicks, impressions]]) => ({ page, clicks, impressions })).sort((a, b) => b.impressions - a.impressions);
 }
 
 /** 검색어별 [{query, clicks, impressions}] — 구글이 익명 처리한 검색어는 빠진다 */
 export async function gscQueries(days = 90, filter = '') {
-  const rows = await readTable(PERF('query', days, filter), /^([^\t\n]{1,120})\t(\d[\d,]*)\t(\d[\d,]*)$/gm, 10);
+  const rows = new Map();
+  for (const site of SITES) addRows(rows, await readTable(PERF(site, 'query', days, filter), /^([^\t\n]{1,120})\t(\d[\d,]*)\t(\d[\d,]*)$/gm, 10));
   return [...rows].filter(([q]) => !/^20\d\d\. /.test(q)).map(([query, [clicks, impressions]]) => ({ query, clicks, impressions })).sort((a, b) => b.impressions - a.impressions);
 }
 
 /** 색인 생성됨·안 됨 수와 이유별 수 */
 export async function gscIndex() {
-  return withTab(`https://search.google.com/search-console/index?${R}`, async ({ ev }) => {
+  // 속성마다 읽어 더한다 — bySite 에 속성별 값도 남긴다
+  const bySite = {};
+  for (const site of SITES) bySite[site] = await gscIndexOf(site);
+  const vals = Object.values(bySite);
+  const sumOf = (k) => (vals.every((v) => v[k] == null) ? null : vals.reduce((a, v) => a + (v[k] || 0), 0));
+  const reasons = {};
+  for (const v of vals) for (const [k, n] of Object.entries(v.reasons || {})) reasons[k] = (reasons[k] || 0) + n;
+  return { indexed: sumOf('indexed'), notIndexed: sumOf('notIndexed'), updated: vals.map((v) => v.updated).filter(Boolean)[0] || '', reasons, bySite };
+}
+
+async function gscIndexOf(site) {
+  return withTab(`https://search.google.com/search-console/index?${RES(site)}`, async ({ ev }) => {
     await sleep(9000);
     const L = ((await ev('document.body.innerText')) || '').split('\n').map((s) => s.trim());
     const after = (label) => { const i = L.indexOf(label); return i >= 0 ? Number((L[i + 1] || '').replace(/,/g, '')) : null; };
@@ -81,14 +105,18 @@ export async function gscIndex() {
 /** 수동 조치·보안 문제 — 둘 다 「감지된 문제 없음」이면 ok */
 export async function gscIssues() {
   // 화면이 늦게 뜨는 날이 있다(11/13 8초로는 보안 화면이 비어 「확인 필요」 오판) — 문구가 나올 때까지 25초까지 기다린다
-  const read = (path) => withTab(`https://search.google.com/search-console/${path}?${R}`, async ({ ev }) => {
+  const read = (path, site) => withTab(`https://search.google.com/search-console/${path}?${RES(site)}`, async ({ ev }) => {
     let t = '';
     for (let i = 0; i < 25; i++) { await sleep(1000); t = (await ev('document.body.innerText')) || ''; if (i > 4 && /감지된 문제 없음|No issues detected|문제가 감지|issues? detected/i.test(t)) break; }
     return t;
   });
-  const manual = await read('manual-actions');
-  const security = await read('security-issues');
-  return { manualActionsOk: /감지된 문제 없음|No issues detected/.test(manual), securityOk: /감지된 문제 없음|No issues detected/.test(security) };
+  const ok = (t) => /감지된 문제 없음|No issues detected/.test(t);
+  let manualActionsOk = true; let securityOk = true;
+  for (const site of SITES) {
+    manualActionsOk = ok(await read('manual-actions', site)) && manualActionsOk;
+    securityOk = ok(await read('security-issues', site)) && securityOk;
+  }
+  return { manualActionsOk, securityOk };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
