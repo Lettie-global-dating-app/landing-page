@@ -1,8 +1,7 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { getHomeCopy } from '@/i18n/home'
-import { APP_STORE, Brand, Greetings, NightFonts, Postmark, StoreButtons } from '@/components/night/parts'
+import { APP_STORE, Brand, Greetings, MailboxArt, NightFonts, Postmark, StoreButtons } from '@/components/night/parts'
 
 /**
  * 가이드·글 페이지의 머리와 끝 (2026-12-20 리디자인). 홈과 같은 밤하늘 위에 본문은 편지지(.lt-sheet)로 얹는다.
@@ -61,11 +60,7 @@ export function ArticleEnd({ lang }: { lang: string }) {
             <StoreButtons />
             <p className="mt-4 text-sm text-ink3">{t.free}</p>
           </div>
-          <div className="relative justify-self-center w-[170px] md:w-[200px]" aria-hidden>
-            <Image src="/v2/px/envelope.webp" alt="" width={320} height={278} className="lt-px absolute -start-16 top-2 w-24 h-auto -rotate-12" loading="lazy" />
-            <Postmark top="LETTIE" bottom="POST" className="lt-postmark-sm absolute -end-10 -top-12" />
-            <Image src="/v2/px/mailbox.webp" alt="" width={320} height={599} className="lt-px w-full h-auto" loading="lazy" />
-          </div>
+          <MailboxArt className="justify-self-center" small />
         </div>
       </section>
       <footer className="border-t border-line/60 bg-sky0 py-8 text-sm text-ink3">

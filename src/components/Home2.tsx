@@ -13,7 +13,7 @@ import FeaturedLetters from '@/components/FeaturedLetters'
 import { fetchFeaturedLetters } from '@/lib/featuredLetters'
 import { wishStrings, wishUiLang } from '@/lib/wishShareStrings'
 import NightGlobe from '@/components/night/NightGlobe'
-import { APP_STORE, PLAY, Brand, Greetings, LanguageMenu, NightFonts, Postmark, SectionHead, StoreButtons } from '@/components/night/parts'
+import { APP_STORE, PLAY, Brand, Greetings, LanguageMenu, MailboxArt, NightFonts, Postmark, SectionHead, StoreButtons } from '@/components/night/parts'
 
 /**
  * 홈 — 2026-12-20 리디자인 「밤하늘 지구본」(대표가 시안 A + B 소인·C 인사말 띠를 골랐다).
@@ -184,9 +184,9 @@ export default async function Home2({ lang }: { lang: string }) {
             <p className="mt-4 text-sm text-ink3">{t.free}</p>
           </div>
 
-          {/* 지구본: 데스크톱은 오른쪽 끝으로 넘치게, 폰은 글 아래 가득 */}
+          {/* 지구본: 데스크톱은 오른쪽 끝으로 넘치게(핀·캐릭터는 화면 안에 — 1400 아래는 조금 작게·덜 넘치게), 폰은 글 아래 가득 */}
           <NightGlobe
-            className="relative mt-6 -mx-5 h-[400px] sm:h-[460px] lg:absolute lg:mt-0 lg:mx-0 lg:top-[2%] lg:end-[-18%] lg:w-[72%] lg:h-[104%]"
+            className="relative mt-6 -mx-5 h-[400px] sm:h-[460px] lg:absolute lg:mt-0 lg:mx-0 lg:top-[2%] lg:end-[-10%] lg:w-[64%] min-[87.5rem]:end-[-18%] min-[87.5rem]:w-[72%] lg:h-[104%]"
             desktop={{ cx: 0.46, cy: 0.56, r: 0.38, lon0: 59, lat0: 18, hot: ['PT', 'KR'], arcs: [['lisbon', 'seoul', 0.56, 0.3]] }}
             mobile={{ cx: 0.5, cy: 0.58, r: 0.44, lon0: 59, lat0: 18, hot: ['PT', 'KR'], arcs: [['lisbon', 'seoul', 0.56, 0.3]] }}
           >
@@ -199,18 +199,23 @@ export default async function Home2({ lang }: { lang: string }) {
               <b dir="ltr">SEOUL</b>
             </span>
             {/* 비행 카드 + 소인 — 앱 스토어 그림 2번과 같은 항로(리스본 → 서울) */}
-            {/* 자리(start·end)는 페이지 방향을 따르고, 안의 LIS → SEL 은 늘 왼→오 */}
+            {/* 자리(start·end)는 페이지 방향을 따르고, 안의 LIS → SEL 은 늘 왼→오.
+                소인은 카드 안 오른쪽 위 정해진 칸에(물결선 없이) — 카드·화면 밖으로 나가는 것 0 (2026-12-20 정리) */}
             <div className="absolute z-[3] end-5 bottom-6 lg:end-auto lg:start-[2%] lg:bottom-[19%] w-[236px] sm:w-[280px]" aria-hidden>
-            <div className="relative rounded-2xl border border-line bg-sky2/95 p-4 sm:p-[18px] shadow-[0_30px_60px_-24px_rgba(0,0,0,.7)]" dir="ltr">
-              <div className="flex items-center justify-between lt-pix text-[22px] font-bold text-paper">
-                <span>LIS</span>
-                <span className="text-sm text-star">✈</span>
-                <span>SEL</span>
+            <div data-box="flight" className="relative rounded-2xl border border-line bg-sky2/95 p-4 sm:p-[18px] shadow-[0_30px_60px_-24px_rgba(0,0,0,.7)]" dir="ltr">
+              <div className="flex items-center gap-3">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between lt-pix text-[22px] font-bold text-paper">
+                    <span>LIS</span>
+                    <span className="text-sm text-star">✈</span>
+                    <span>SEL</span>
+                  </div>
+                  <div className="mt-1 flex justify-between lt-pix text-xs text-ink3"><span>Lisboa</span><span>Seoul</span></div>
+                </div>
+                <Postmark top="LISBOA" bottom="SEOUL" className="lt-postmark-xs shrink-0 p-1.5" />
               </div>
-              <div className="mt-1 flex justify-between lt-pix text-xs text-ink3"><span>Lisboa</span><span>Seoul</span></div>
               <div className="my-3 h-1.5 rounded-full bg-sky3 overflow-hidden"><i className="block h-full w-[56%] bg-[linear-gradient(90deg,var(--sand),var(--star))]" /></div>
               <div className="flex justify-between lt-pix text-sm text-ink2"><span>10,418 km</span><span className="text-window">14h 20m</span></div>
-              <Postmark top="LISBOA" bottom="SEOUL" className="lt-postmark-sm absolute -top-14 -end-6" />
             </div>
             </div>
           </NightGlobe>
@@ -233,7 +238,7 @@ export default async function Home2({ lang }: { lang: string }) {
       <section id="how" className="lt-section scroll-mt-20" aria-labelledby="how-title">
         <div className="lt-wrap">
           <SectionHead id="how-title" label={t.nav.how} title={t.howTitle} sub={t.howSub} />
-          <ol className="flex lg:grid lg:grid-cols-4 gap-5 lg:gap-6 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 lg:mx-0 lg:px-0 pb-2 lg:overflow-visible">
+          <ol className="flex lg:grid lg:grid-cols-4 gap-5 lg:gap-6 overflow-x-auto snap-x snap-mandatory -mx-[max(5vw,20px)] px-[max(5vw,20px)] scroll-px-[max(5vw,20px)] lg:mx-0 lg:px-0 lg:scroll-px-0 pb-2 lg:overflow-visible">
             {t.how.map((s, i) => (
               <li key={s.t} className="snap-start shrink-0 w-[74%] sm:w-[46%] lg:w-auto">
                 <div className="lt-phone">
@@ -376,11 +381,7 @@ export default async function Home2({ lang }: { lang: string }) {
             <StoreButtons />
             <p className="mt-4 text-sm text-ink3">{t.free}</p>
           </div>
-          <div className="relative justify-self-center w-[200px] md:w-[230px]" aria-hidden>
-            <Image src="/v2/px/envelope.webp" alt="" width={320} height={278} className="lt-px absolute -start-20 top-2 w-28 h-auto -rotate-12" loading="lazy" />
-            <Postmark top="LETTIE" bottom="POST" className="lt-postmark-sm absolute -end-10 -top-12" />
-            <Image src="/v2/px/mailbox.webp" alt="" width={320} height={599} className="lt-px w-full h-auto" loading="lazy" />
-          </div>
+          <MailboxArt className="justify-self-center" />
         </div>
       </section>
 
