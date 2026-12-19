@@ -6,7 +6,7 @@ import { fetchSiteLetters } from '@/lib/siteLetters';
 // Letters shared with the writer's permission (2026-11-23). The list changes daily, so the page is rebuilt every 10 minutes.
 export const revalidate = 600;
 
-const URL = 'https://lettie-dating.com/en/letters';
+const URL = 'https://lettie-penpal.com/en/letters';
 const TITLE = 'Real Pen Pal Letters from Around the World | Lettie';
 const DESC = "Real letters people on Lettie wrote to strangers, shared word for word with permission and without names, with Lettie's translation for other languages.";
 

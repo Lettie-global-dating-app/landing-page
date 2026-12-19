@@ -22,18 +22,18 @@ export const metadata: Metadata = {
     'how to write a pen pal',
   ],
   alternates: {
-    canonical: 'https://lettie-dating.com/en/guide/writing-tips',
+    canonical: 'https://lettie-penpal.com/en/guide/writing-tips',
     languages: { ...koEnAlternates('/guide/writing-tips'), ...localizedArticleAlternatesForPath('/guide/writing-tips') },
   },
   openGraph: {
     title: 'What to Write in a Pen Pal Letter - Writing Tips | Lettie',
     description:
       'What to write in your first letter, how long it should be, and the habit that keeps a correspondence alive.',
-    url: 'https://lettie-dating.com/en/guide/writing-tips',
+    url: 'https://lettie-penpal.com/en/guide/writing-tips',
     siteName: 'Lettie',
     locale: 'en_US',
     type: 'article',
-    images: [{ url: 'https://lettie-dating.com/lettie-og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://lettie-penpal.com/lettie-og-image.png', width: 1200, height: 630 }],
   },
 };
 

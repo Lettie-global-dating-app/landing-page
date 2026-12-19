@@ -6,7 +6,7 @@ import { blogPosts as blogPostsData } from '@/data/blogPosts';
 
 export const metadata = {
   alternates: {
-    canonical: 'https://lettie-dating.com/en/blog',
+    canonical: 'https://lettie-penpal.com/en/blog',
     languages: koEnAlternates('/blog'),
   },
 };

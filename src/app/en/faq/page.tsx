@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: 'Is Lettie free? Is it a dating app? Is there a web version? Answers about letters, translation, safety, stamps and characters on the Lettie pen pal app.',
   keywords: ['Lettie FAQ', 'pen pal app guide', 'letter app questions', 'pen pal help', 'Lettie support'],
   alternates: {
-    canonical: 'https://lettie-dating.com/en/faq',
+    canonical: 'https://lettie-penpal.com/en/faq',
     languages: faqAlternates(),
   },
 };

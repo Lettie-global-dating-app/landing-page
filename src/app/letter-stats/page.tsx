@@ -11,7 +11,7 @@ import { LETTER_STATS as S, WEEKDAY_KO, busiestDay } from '@/data/letterStats';
  * 레티 편지 통계 (2026-10-11 처음, 2026-11-02 갱신) — 레티 DB 에서만 나오는 숫자를 기준일·표본·정의와 함께 공개한다(1차 소스).
  * 숫자는 전부 src/data/letterStats.ts 에서 읽는다. 손으로 쓴 숫자를 두지 않는다.
  */
-const URL = 'https://lettie-dating.com/letter-stats';
+const URL = 'https://lettie-penpal.com/letter-stats';
 const PERIOD = `${koMonth(S.period.from)}부터 ${koMonth(S.period.to)}까지`;
 const [BUSY_DAY, BUSY_PCT] = busiestDay();
 const hourKo = (h: number) => `${h < 6 ? '새벽' : h < 12 ? '오전' : h < 18 ? '오후' : '밤'} ${h % 12 || 12}시`;

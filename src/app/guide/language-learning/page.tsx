@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: '펜팔을 통한 효과적인 언어 학습법. 실전 회화부터 문법까지, 자연스럽게 외국어를 익히는 방법',
   keywords: ['언어 학습', '언어 교환', '외국어 공부', '펜팔 언어', '언어 교환 파트너'],
   alternates: {
-    canonical: 'https://lettie-dating.com/guide/language-learning',
+    canonical: 'https://lettie-penpal.com/guide/language-learning',
     languages: koEnAlternates('/guide/language-learning'),
   },
 };
@@ -20,9 +20,9 @@ export default function LanguageLearningGuidePage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-dating.com' },
-      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-dating.com/guide' },
-      { '@type': 'ListItem', position: 3, name: '언어 학습', item: 'https://lettie-dating.com/guide/language-learning' },
+      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-penpal.com' },
+      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-penpal.com/guide' },
+      { '@type': 'ListItem', position: 3, name: '언어 학습', item: 'https://lettie-penpal.com/guide/language-learning' },
     ],
   };
 

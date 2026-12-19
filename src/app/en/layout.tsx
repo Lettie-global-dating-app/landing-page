@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { languageAlternates } from "@/i18n/config";
+import { SITE_URL, languageAlternates } from "@/i18n/config";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
 
@@ -13,13 +13,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL
-  ? process.env.NEXT_PUBLIC_SITE_URL + "/en"
-  : "https://lettie-dating.com/en";
+// 대표 주소 고정 — 환경변수를 읽지 않는다(src/i18n/config.ts SITE_URL, 2026-12-20)
+const baseUrl = `${SITE_URL}/en`;
 
-const koBaseUrl = process.env.NEXT_PUBLIC_SITE_URL
-  ? process.env.NEXT_PUBLIC_SITE_URL
-  : "https://lettie-dating.com";
+const koBaseUrl = SITE_URL;
 
 // OG/트위터 이미지는 절대 URL 로 지정한다.
 // metadataBase 가 ".../en" 이라 상대 경로("/lettie-og-image.png")를 주면

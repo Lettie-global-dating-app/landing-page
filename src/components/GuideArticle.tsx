@@ -72,7 +72,7 @@ export default function GuideArticle({
   cta,
   published = '2026-07-20',
 }: Props) {
-  const base = 'https://lettie-dating.com';
+  const base = 'https://lettie-penpal.com';
   const prefix = locale === 'en' ? '/en' : '';
   const url = `${base}${prefix}${path}`;
   const t = LABEL[locale];

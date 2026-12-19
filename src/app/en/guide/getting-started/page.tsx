@@ -12,13 +12,13 @@ export const metadata: Metadata = {
   description: 'Start your pen pal journey with Lettie - from creating your first profile to basic etiquette for successful pen palling',
   keywords: ['starting penpal', 'first letter', 'penpal profile', 'penpal etiquette', 'Lettie guide'],
   alternates: {
-    canonical: 'https://lettie-dating.com/en/guide/getting-started',
+    canonical: 'https://lettie-penpal.com/en/guide/getting-started',
     languages: { ...koEnAlternates('/guide/getting-started'), ...localizedArticleAlternatesForPath('/guide/getting-started') },
   },
   openGraph: {
     title: 'Getting Started with Pen Pals - Complete Guide | Lettie',
     description: 'Start your pen pal journey with Lettie - from creating your first profile to basic etiquette',
-    url: 'https://lettie-dating.com/en/guide/getting-started',
+    url: 'https://lettie-penpal.com/en/guide/getting-started',
     siteName: 'Lettie',
     locale: 'en_US',
     type: 'article',
@@ -35,19 +35,19 @@ export default function GettingStartedGuidePage() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://lettie-dating.com/en',
+        item: 'https://lettie-penpal.com/en',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Guide',
-        item: 'https://lettie-dating.com/en/guide',
+        item: 'https://lettie-penpal.com/en/guide',
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: 'Getting Started',
-        item: 'https://lettie-dating.com/en/guide/getting-started',
+        item: 'https://lettie-penpal.com/en/guide/getting-started',
       },
     ],
   };

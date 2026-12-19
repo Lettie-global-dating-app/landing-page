@@ -17,17 +17,17 @@ export const metadata: Metadata = {
     'cross cultural friendship',
   ],
   alternates: {
-    canonical: 'https://lettie-dating.com/en/guide/cultural-exchange',
+    canonical: 'https://lettie-penpal.com/en/guide/cultural-exchange',
     languages: koEnAlternates('/guide/cultural-exchange'),
   },
   openGraph: {
     title: 'Cultural Exchange With a Pen Pal - What to Ask | Lettie',
     description: 'Questions that produce real answers about another country, and ones that produce brochures.',
-    url: 'https://lettie-dating.com/en/guide/cultural-exchange',
+    url: 'https://lettie-penpal.com/en/guide/cultural-exchange',
     siteName: 'Lettie',
     locale: 'en_US',
     type: 'article',
-    images: [{ url: 'https://lettie-dating.com/lettie-og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://lettie-penpal.com/lettie-og-image.png', width: 1200, height: 630 }],
   },
 };
 

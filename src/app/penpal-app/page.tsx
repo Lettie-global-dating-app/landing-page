@@ -13,7 +13,7 @@ import GuideArticle, { GuideSection, GuideTable, GuideCallout } from '@/componen
  * 숫자는 운영 DB 기준일을 붙여서만 쓴다. 배달 시간은 서버 DeliveryTimeService 의 거리 구간 그대로.
  */
 const UPDATED = '2026-12-17';
-const URL = 'https://lettie-dating.com/penpal-app';
+const URL = 'https://lettie-penpal.com/penpal-app';
 const APP_STORE = 'https://apps.apple.com/app/id6746454876';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.dearglobe.dearglobe';
 
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: 'Lettie',
     locale: 'ko_KR',
     type: 'website',
-    images: [{ url: 'https://lettie-dating.com/og/ko.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://lettie-penpal.com/og/ko.png', width: 1200, height: 630 }],
   },
 };
 

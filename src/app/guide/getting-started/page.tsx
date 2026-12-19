@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: '첫 펜팔을 시작하는 방법부터 기본 에티켓까지, Lettie와 함께 성공적인 펜팔을 시작하세요',
   keywords: ['펜팔 시작', '첫 편지', '펜팔 프로필', '펜팔 에티켓', 'Lettie 사용법'],
   alternates: {
-    canonical: 'https://lettie-dating.com/guide/getting-started',
+    canonical: 'https://lettie-penpal.com/guide/getting-started',
     languages: { ...koEnAlternates('/guide/getting-started'), ...localizedArticleAlternatesForPath('/guide/getting-started') },
   },
 };
@@ -26,19 +26,19 @@ export default function GettingStartedGuidePage() {
         '@type': 'ListItem',
         position: 1,
         name: '홈',
-        item: 'https://lettie-dating.com',
+        item: 'https://lettie-penpal.com',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: '가이드',
-        item: 'https://lettie-dating.com/guide',
+        item: 'https://lettie-penpal.com/guide',
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: '펜팔 시작하기',
-        item: 'https://lettie-dating.com/guide/getting-started',
+        item: 'https://lettie-penpal.com/guide/getting-started',
       },
     ],
   };

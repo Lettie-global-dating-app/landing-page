@@ -9,7 +9,7 @@ import { COUNTRY_EN as C, LETTER_MAP as D, enMonth, topRoutes } from '@/data/let
 const PERIOD = `${enMonth(D.period.from)} to ${enMonth(D.period.to)}`;
 const TOP = topRoutes();
 
-const URL = 'https://lettie-dating.com/en/letter-map';
+const URL = 'https://lettie-penpal.com/en/letter-map';
 const TITLE = `Where Lettie's Letters Go: ${D.letters} Letters, ${D.countries} Countries`;
 const DESC = `Every letter one person sent another on Lettie, ${PERIOD}: ${D.letters} letters between ${D.countries} countries, the busiest routes, and how it was counted.`;
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   keywords: ['pen pal statistics', 'pen pal countries', 'where pen pals write from', 'Lettie letter map', 'pen pal app data'],
   alternates: { canonical: URL, languages: koEnAlternates('/letter-map') },
   openGraph: { title: TITLE, description: DESC, url: URL, siteName: 'Lettie', locale: 'en_US', type: 'article',
-    images: [{ url: `https://lettie-dating.com${D.image}`, width: 2400, height: 1500 }] },
+    images: [{ url: `https://lettie-penpal.com${D.image}`, width: 2400, height: 1500 }] },
 };
 
 /** 영어에서 the 를 붙이는 나라 이름 */

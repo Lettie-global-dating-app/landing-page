@@ -2,6 +2,7 @@
  * Android App Links 확인 파일 — https://lettie-dating.com/open/... 을 레티 앱으로 연다.
  * 지문은 Google Play 앱 서명 인증서(Play 가 다시 서명한 APK 에서 apksigner 로 뽑음, 2026-09-24).
  * 앱 AndroidManifest 의 autoVerify intent-filter(host lettie-dating.com, /open) 와 짝이다.
+ * 2026-12-20 새 대표 주소 lettie-penpal.com(Vercel)도 같은 파일을 낸다(이동 없이 200) — 2.0.81(144)부터 그 호스트도 확인한다.
  */
 export const dynamic = 'force-static';
 

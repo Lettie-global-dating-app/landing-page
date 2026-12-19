@@ -6,7 +6,7 @@
  * `/en` 도 기존 경로 그대로 유지되므로 색인 손실이 없다.
  */
 // 2026-10-04: 홍보 영상이 있는 16개 언어 추가(bn·fil·tr·vi·th·ms·sw·pl·nl·uk·ro·el·cs + 오른쪽에서 왼쪽 ar·fa·ur).
-// 새 언어를 넣으면 netlify/edge-functions/html-lang.mjs 목록과 next.config.ts 리다이렉트 정규식에도 넣는다.
+// 새 언어를 넣으면 netlify/edge-functions/html-lang.mjs 목록, src/middleware.ts matcher, next.config.ts 리다이렉트 정규식에도 넣는다.
 export const LOCALES = [
   'en', 'es', 'pt', 'ja', 'fr', 'zh', 'de', 'hi', 'id', 'ru', 'it',
   'bn', 'fil', 'tr', 'vi', 'th', 'ms', 'sw', 'pl', 'nl', 'uk', 'ro', 'el', 'cs',
@@ -20,7 +20,17 @@ export type Locale = (typeof LOCALES)[number];
 /** 루트(`/`)가 담당하는 언어. 경로 접두사가 없다. */
 export const ROOT_LOCALE = 'ko';
 
-export const SITE_URL = 'https://lettie-dating.com';
+/**
+ * 검색·공유에 쓰는 대표 주소 (2026-12-20 lettie-dating.com → lettie-penpal.com, Vercel).
+ * 옛 주소는 넷리파이에서 이동 없이 계속 돈다 — 두 곳이 같은 페이지를 내므로 canonical 은 늘 이 값(환경변수로 바꾸지 않는다).
+ */
+export const SITE_URL = 'https://lettie-penpal.com';
+
+/**
+ * 앱 링크(iOS applinks·안드로이드 autoVerify)가 확인된 주소. 2.0.81(144) 전 앱은 이 주소의 /open/* 만 앱으로 연다.
+ * 공유 링크·intent://·스마트 배너 appArgument 는 옛 앱도 열리도록 당분간 이 주소를 쓴다.
+ */
+export const APP_LINK_ORIGIN = 'https://lettie-dating.com';
 
 /** hreflang 에 쓰는 값. 지역까지 좁히지 않고 언어 단위로 잡는다. */
 export const HREFLANG: Record<string, string> = {

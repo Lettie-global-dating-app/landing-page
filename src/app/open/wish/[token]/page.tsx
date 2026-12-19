@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { countryName, fill } from '@/lib/letterShare';
-import { clampText, fetchPublicTree, fetchPublicWish, withWish, WISH_SHARE_BASE } from '@/lib/wishShare';
+import { clampText, fetchPublicTree, fetchPublicWish, withWish, WISH_CANONICAL_BASE, WISH_SHARE_BASE } from '@/lib/wishShare';
 import { wishStrings, wishUiLang } from '@/lib/wishShareStrings';
 import WishTreeExperience from '../_tree/WishTreeExperience';
 import { viewerOf, type Search } from '../_tree/server';
@@ -17,12 +17,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { token } = await params;
   const shared = await fetchPublicWish(token);
   const s = wishStrings(wishUiLang(shared?.wish.lang));
-  const url = `${WISH_SHARE_BASE}${token}`;
+  const url = `${WISH_CANONICAL_BASE}${token}`;
   const base: Metadata = {
     robots: { index: false, follow: false },
     alternates: { canonical: url },
     // 사파리 위쪽 앱 배너: 앱이 있으면 「열기」가 이 소원 주소를 앱에 넘긴다
-    itunes: { appId: '6746454876', appArgument: url },
+    itunes: { appId: '6746454876', appArgument: `${WISH_SHARE_BASE}${token}` },
   };
   if (!shared) return { ...base, title: { absolute: s.ogTitleTree } };
   const w = shared.wish;

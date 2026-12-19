@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: '펜팔을 안전하게 즐기는 방법. 개인정보 보호부터 위험 신호 알아차리기까지, 안전한 펜팔을 위한 필수 가이드',
   keywords: ['펜팔 안전', '개인정보 보호', '온라인 안전', '펜팔 프라이버시', '안전한 소통'],
   alternates: {
-    canonical: 'https://lettie-dating.com/guide/safety-privacy',
+    canonical: 'https://lettie-penpal.com/guide/safety-privacy',
     languages: koEnAlternates('/guide/safety-privacy'),
   },
 };
@@ -20,9 +20,9 @@ export default function SafetyPrivacyGuidePage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-dating.com' },
-      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-dating.com/guide' },
-      { '@type': 'ListItem', position: 3, name: '안전과 프라이버시', item: 'https://lettie-dating.com/guide/safety-privacy' },
+      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-penpal.com' },
+      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-penpal.com/guide' },
+      { '@type': 'ListItem', position: 3, name: '안전과 프라이버시', item: 'https://lettie-penpal.com/guide/safety-privacy' },
     ],
   };
 
