@@ -25,7 +25,7 @@ Aplikasi rakan pena menghubungkan kamu dengan orang di negara lain untuk bertuka
 |---|---|
 | Surat mengikut jarak | Surat terbang merentasi dunia dan tiba dalam 1 hingga 24 jam, bergantung pada jarak antara dua negara. |
 | Discover | Ambil surat yang dilepaskan oleh orang asing ke udara, dan balas yang menarik perhatian kamu. |
-| Terjemahan | Ada butang terjemahan dalam setiap surat, 70+ bahasa, percuma, dan teks terus diterjemah di tempatnya. |
+| Terjemahan | Ada butang terjemahan dalam setiap surat, 70+ bahasa, percuma 3 kali sehari (tanpa had dengan Lettie Plus), dan teks terus diterjemah di tempatnya; ketik lagi untuk kembali kepada teks asal. |
 | Profil | Kamu mula sebagai watak piksel (16 watak percuma), bukan gambar. Selfie atau beberapa ayat tentang rupa kamu boleh jadi watak sendiri (gambar tidak disimpan). |
 | Setem | Negara tempat kamu bertukar surat mewarnakan globe kamu; setem negara itu masuk ke pasport selepas sekurang-kurangnya 5 surat (sekurang-kurangnya 2 daripadamu, 2 daripada mereka). |
 | Kad pengenalan | Beberapa kad pengenalan setiap hari. Tiada swipe, tiada skor. |
@@ -43,18 +43,18 @@ Masa penghantaran dikira daripada jarak antara dua negara.
 
 | Percuma | Pilihan (gem atau Lettie Plus) |
 |---|---|
-| Menulis, membaca, dan membalas surat | Terus menulis tanpa menunggu balasan (Lettie Plus) |
-| Menterjemah surat ke 70+ bahasa | Cabutan setem piksel |
+| Menulis, membaca, dan membalas surat | Terjemahan tanpa had dan terus menulis tanpa menunggu balasan (Lettie Plus) |
+| Menterjemah surat 3 kali sehari (70+ bahasa) | Cabutan setem piksel |
 | 16 watak piksel asas | Melukis watak sendiri (dari gambar atau kata-kata) |
 | Discover: tiga sampul baharu setiap hari, percuma (tonton iklan untuk tambahan) | Sampul dan surat tambahan |
 
 ## Berbanding aplikasi rakan pena lain
 
-Lettie dan Slowly sama-sama menghantar surat mengikut jarak. Bezanya, Lettie menambah Discover untuk menemui surat orang asing, terjemahan automatik percuma dalam 70+ bahasa, dan watak piksel yang dilukis daripada gambar atau penerangan. Tiada peraturan tetap tentang bila patut bertukar maklumat peribadi — itu terpulang kepada kamu dan rakan surat kamu.`,
+Lettie dan Slowly sama-sama menghantar surat mengikut jarak. Bezanya, Lettie menambah Discover untuk menemui surat orang asing, terjemahan dalam surat dalam 70+ bahasa (percuma 3 kali sehari), dan watak piksel yang dilukis daripada gambar atau penerangan. Tiada peraturan tetap tentang bila patut bertukar maklumat peribadi — itu terpulang kepada kamu dan rakan surat kamu.`,
     faqs: [
       {
         q: 'Adakah Lettie aplikasi rakan pena percuma?',
-        a: 'Ya. Menulis, membaca, membalas, dan menterjemah surat, serta 16 watak asas percuma di iOS dan Android. Gem pilihan menambah cabutan setem, setem negara, dan melukis watak sendiri; dengan Lettie Plus, kamu boleh terus menulis tanpa menunggu balasan.',
+        a: 'Ya. Menulis, membaca, membalas surat, 3 terjemahan surat sehari, serta 16 watak asas percuma di iOS dan Android. Gem pilihan menambah cabutan setem, setem negara, dan melukis watak sendiri; dengan Lettie Plus, terjemahan tanpa had dan kamu boleh terus menulis tanpa menunggu balasan.',
       },
       {
         q: 'Di mana saya boleh muat turun aplikasi Lettie?',
@@ -66,7 +66,7 @@ Lettie dan Slowly sama-sama menghantar surat mengikut jarak. Bezanya, Lettie men
       },
       {
         q: 'Perlukah saya tahu bahasa Inggeris untuk guna Lettie?',
-        a: 'Tidak. Setiap surat ada butang terjemahan yang merangkumi 70+ bahasa, dan satu ketukan menterjemah teks di tempatnya (satu ketukan lagi kembali kepada teks asal), jadi kamu boleh menulis dalam bahasa sendiri.',
+        a: 'Tidak. Setiap surat ada butang terjemahan yang merangkumi 70+ bahasa (percuma 3 kali sehari, tanpa had dengan Lettie Plus), dan satu ketukan menterjemah teks di tempatnya (satu ketukan lagi kembali kepada teks asal), jadi kamu boleh menulis dalam bahasa sendiri.',
       },
       {
         q: 'Bilakah masa yang sesuai untuk bertukar maklumat peribadi dengan rakan pena?',

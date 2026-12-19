@@ -21,7 +21,7 @@ export const articles: ArticleSet = {
 |---|---|
 | Briefe nach Entfernung | Ein Brief fliegt über einen Globus und kommt je nach Entfernung zwischen zwei Ländern in 1 bis 24 Stunden an. |
 | Entdecken | Hol dir Briefe, die Fremde in den Himmel losgelassen haben, und antworte auf die, die dich ansprechen. |
-| Übersetzung | Ein Übersetzungsknopf in jedem Brief, über 70 Sprachen, kostenlos, mit Übersetzung direkt an Ort und Stelle. |
+| Übersetzung | Ein Übersetzungsknopf in jedem Brief, über 70 Sprachen, 3 Übersetzungen pro Tag kostenlos (unbegrenzt mit Lettie Plus), mit Übersetzung direkt an Ort und Stelle. |
 | Profile | Du startest als Pixel-Figur (16 kostenlose) statt mit einem Foto. Ein Selfie oder ein paar Worte über dein Aussehen werden zu deiner eigenen Figur (das Foto wird nicht gespeichert). |
 | Briefmarken | Länder, mit denen du Briefe tauschst, färben den Globus; die Marke eines Landes kommt in deinen Pass, sobald ihr mindestens 5 Briefe gewechselt habt (mindestens 2 von dir, 2 von ihnen). |
 | Vorstellungskarten | Ein paar Vorstellungskarten pro Tag. Kein Wischen, keine Punktzahlen. |
@@ -39,18 +39,18 @@ Die Dauer richtet sich nach der Entfernung zwischen den beiden Ländern.
 
 | Kostenlos | Optional (Gems oder Lettie Plus) |
 |---|---|
-| Briefe schreiben, lesen und beantworten | Weiterschreiben, ohne auf eine Antwort zu warten (Lettie Plus) |
-| Jeden Brief in über 70 Sprachen übersetzen | Briefmarken-Ziehungen |
+| Briefe schreiben, lesen und beantworten | Unbegrenzt übersetzen und weiterschreiben, ohne auf eine Antwort zu warten (Lettie Plus) |
+| 3 Briefübersetzungen pro Tag, über 70 Sprachen | Briefmarken-Ziehungen |
 | 16 Basis-Pixelfiguren | Deine eigene Figur zeichnen lassen (Foto oder Worte) |
 | Entdecken: drei neue Briefumschläge pro Tag, plus eine Werbeanzeige pro Tag für mehr | - |
 
 ## Lettie im Vergleich zu anderen Brieffreund-Apps
 
-Wie Slowly lässt Lettie Briefe nach der echten Entfernung zwischen zwei Ländern reisen. Der Unterschied liegt in drei Dingen: Lettie lässt dich zusätzlich Briefe aufheben, die Fremde losgelassen haben (Entdecken), bietet eine kostenlose, eingebaute Übersetzung in über 70 Sprachen, und ersetzt Fotos durch Pixelfiguren, die aus einem Selfie oder einer geschriebenen Beschreibung entstehen.`,
+Wie Slowly lässt Lettie Briefe nach der echten Entfernung zwischen zwei Ländern reisen. Der Unterschied liegt in drei Dingen: Lettie lässt dich zusätzlich Briefe aufheben, die Fremde losgelassen haben (Entdecken), bietet eine eingebaute Übersetzung in über 70 Sprachen (3 pro Tag kostenlos), und ersetzt Fotos durch Pixelfiguren, die aus einem Selfie oder einer geschriebenen Beschreibung entstehen.`,
     faqs: [
       {
         q: 'Ist Lettie eine kostenlose Brieffreund-App?',
-        a: 'Ja. Briefe schreiben, lesen und beantworten, sie übersetzen und die 16 Basisfiguren sind auf iOS und Android kostenlos. Optionale Gems fügen Extras wie Briefmarken-Ziehungen, Länder-Briefmarken und das Zeichnen deiner eigenen Figur hinzu; mit dem Lettie-Plus-Abo schreibst du weiter, ohne auf eine Antwort zu warten.',
+        a: 'Ja. Briefe schreiben, lesen und beantworten und die 16 Basisfiguren sind auf iOS und Android kostenlos, ebenso 3 Briefübersetzungen pro Tag. Optionale Gems fügen Extras wie Briefmarken-Ziehungen, Länder-Briefmarken und das Zeichnen deiner eigenen Figur hinzu; mit dem Lettie-Plus-Abo übersetzt du unbegrenzt und schreibst weiter, ohne auf eine Antwort zu warten.',
       },
       {
         q: 'Wo kann ich die Lettie Brieffreund-App herunterladen?',
@@ -62,11 +62,11 @@ Wie Slowly lässt Lettie Briefe nach der echten Entfernung zwischen zwei Länder
       },
       {
         q: 'Muss ich Englisch sprechen, um Lettie zu nutzen?',
-        a: 'Nein. Jeder Brief hat einen Übersetzungsknopf, der über 70 Sprachen abdeckt, und mit einem Tipp wird der Text direkt an Ort und Stelle übersetzt, sodass du in deiner eigenen Sprache schreiben kannst.',
+        a: 'Nein. Jeder Brief hat einen Übersetzungsknopf, der über 70 Sprachen abdeckt (3 kostenlose Übersetzungen pro Tag, unbegrenzt mit Lettie Plus). Ein Tipp übersetzt den Brief direkt an Ort und Stelle in deine Sprache, ein weiterer Tipp bringt das Original zurück. Du kannst in deiner eigenen Sprache schreiben.',
       },
       {
         q: 'Wie unterscheidet sich Lettie von Slowly?',
-        a: 'Beide liefern Briefe je nach Entfernung aus. Lettie fügt das Aufheben von Briefen hinzu, die Fremde losgelassen haben (Entdecken), eine kostenlose, eingebaute Übersetzung in über 70 Sprachen, und Pixelfiguren, die aus einem Foto oder einer geschriebenen Beschreibung entstehen.',
+        a: 'Beide liefern Briefe je nach Entfernung aus. Lettie fügt das Aufheben von Briefen hinzu, die Fremde losgelassen haben (Entdecken), eine eingebaute Übersetzung in über 70 Sprachen (3 pro Tag kostenlos), und Pixelfiguren, die aus einem Foto oder einer geschriebenen Beschreibung entstehen.',
       },
     ],
   },

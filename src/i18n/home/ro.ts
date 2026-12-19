@@ -39,7 +39,7 @@ export const ro: HomeCopy = {
   cmpHead: ['', 'Lettie', 'Slowly'],
   cmpRows: [
     ['Prima scrisoare', 'Iei scrisori trimise de alții (Descoperă)', 'Potrivire după interese · scrisori deschise'],
-    ['Traducere', 'În aplicație, o atingere, peste 70 de limbi, gratuit', 'Unelte externe sau funcție cu plată'],
+    ['Traducere', `În aplicație, o atingere, peste 70 de limbi. ${FACTS.translateFreePerDay} pe zi gratuit, nelimitat cu Plus`, 'Nu pare inclusă în aplicație (oamenii folosesc traducători externi)'],
     ['Profil', 'Personaj pixelat; al tău desenat dintr-o fotografie sau cuvinte', 'Creator de avatar'],
     ['Prezentări', 'Câteva carduri pe zi', 'Niciuna (căutare de corespondenți)'],
     ['Timbre', 'Timbre pictate pe loc la fiecare extragere + 103 timbre de țară, de lipit pe scrisori', 'Colecție de timbre pe țară'],
@@ -48,7 +48,7 @@ export const ro: HomeCopy = {
   cmpNote: 'Pe baza informațiilor publice din septembrie 2026. Slowly este o aplicație excelentă — încearcă-le pe amândouă și păstreaz-o pe cea care ți se potrivește.',
   faqTitle: 'Întrebări frecvente',
   faqs: [
-    { q: 'Lettie este gratuit?', a: 'Da. Scrisul, strângerea scrisorilor, traducerea și cele șaisprezece personaje de bază sunt gratuite. Gemele sunt doar pentru extra, precum extrageri de timbre, timbre de țări sau desenarea propriului tău personaj.' },
+    { q: 'Lettie este gratuit?', a: `Da. Scrisul, strângerea scrisorilor și cele șaisprezece personaje de bază sunt gratuite, la fel ca ${FACTS.translateFreePerDay} traduceri de scrisori pe zi (nelimitat cu Lettie Plus). Gemele sunt doar pentru extra, precum extrageri de timbre, timbre de țări sau desenarea propriului tău personaj.` },
     { q: 'Cât durează până ajunge o scrisoare?', a: 'Reiese din distanța dintre cele două țări. Una până la două ore în aceeași țară, câteva ore spre o țară vecină, aproape o zi pentru cealaltă parte a lumii. Poți urmări plicul pe glob cât aștepți.' },
     { q: 'Pot avea un prieten de corespondență fără să-i vorbesc limba?', a: 'Da. Fiecare scrisoare are un buton de traducere care traduce textul chiar pe loc, iar o nouă atingere te întoarce la original. Cu peste 70 de limbi, tu scrii în limba ta și celălalt citește în limba lui.' },
     { q: 'Cum cunosc pe cineva fără fotografii?', a: 'Un profil este un personaj pixelat, câteva interese și scrisorile în sine. Dintr-un selfie sau câteva cuvinte despre cum arăți poate rezulta un personaj în același stil (fotografia nu este păstrată). Afli cum gândește cineva înainte de a afla cum arată.' },

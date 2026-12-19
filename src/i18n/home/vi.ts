@@ -39,7 +39,7 @@ export const vi: HomeCopy = {
   cmpHead: ['', 'Lettie', 'Slowly'],
   cmpRows: [
     ['Lá thư đầu tiên', 'Nhận những lá thư người lạ đã thả đi (Khám phá)', 'Ghép theo sở thích · thư công khai'],
-    ['Dịch', 'Trong ứng dụng, một chạm, hơn 70 ngôn ngữ, miễn phí', 'Công cụ bên ngoài hoặc tính năng trả phí'],
+    ['Dịch', `Trong ứng dụng, một chạm, hơn 70 ngôn ngữ. Miễn phí ${FACTS.translateFreePerDay} lần mỗi ngày, không giới hạn với Plus`, 'Theo chúng tôi biết là không có sẵn (mọi người dùng công cụ dịch bên ngoài)'],
     ['Hồ sơ', 'Nhân vật pixel; của bạn được vẽ từ ảnh hoặc vài dòng chữ', 'Công cụ ghép hình đại diện'],
     ['Giới thiệu', 'Vài thẻ giới thiệu mỗi ngày', 'Không có (tìm bạn qua thư)'],
     ['Tem', 'Tem được vẽ mới cho mỗi lần rút + 103 con tem quốc gia để dán lên thư', 'Sưu tập tem theo quốc gia'],
@@ -48,7 +48,7 @@ export const vi: HomeCopy = {
   cmpNote: 'Dựa trên thông tin công khai tính đến tháng 9 năm 2026. Slowly là một ứng dụng hay — hãy thử cả hai và giữ lại ứng dụng phù hợp với bạn.',
   faqTitle: 'Câu hỏi thường gặp',
   faqs: [
-    { q: 'Lettie có miễn phí không?', a: 'Có. Viết thư, nhận thư, dịch, và mười sáu nhân vật cơ bản đều miễn phí. Đá quý chỉ dùng cho các tiện ích thêm như rút tem, tem các nước, hoặc vẽ nhân vật riêng của bạn.' },
+    { q: 'Lettie có miễn phí không?', a: `Có. Viết thư, nhận thư và mười sáu nhân vật cơ bản đều miễn phí, cũng như ${FACTS.translateFreePerDay} lượt dịch thư mỗi ngày (không giới hạn với Lettie Plus). Đá quý chỉ dùng cho các tiện ích thêm như rút tem, tem các nước, hoặc vẽ nhân vật riêng của bạn.` },
     { q: 'Một lá thư mất bao lâu để đến nơi?', a: 'Thời gian được tính từ khoảng cách thật giữa hai quốc gia. Một đến hai giờ trong cùng một nước, vài giờ đến nước láng giềng, gần một ngày cho phía bên kia thế giới. Bạn có thể theo dõi phong bì trên địa cầu trong lúc chờ.' },
     { q: 'Tôi có thể có bạn qua thư mà không biết ngôn ngữ của họ không?', a: 'Có. Mỗi lá thư đều có nút dịch, chạm một cái là văn bản được dịch ngay tại chỗ, chạm lần nữa là về bản gốc. Với hơn 70 ngôn ngữ, bạn viết bằng ngôn ngữ của mình và họ đọc bằng ngôn ngữ của họ.' },
     { q: 'Làm sao tôi hiểu một người mà không có ảnh?', a: 'Hồ sơ là một nhân vật pixel, vài sở thích, và chính những lá thư. Một tấm ảnh selfie hoặc vài dòng về ngoại hình có thể trở thành một nhân vật cùng phong cách (ảnh không được lưu lại). Bạn hiểu cách một người suy nghĩ trước khi biết họ trông như thế nào.' },

@@ -30,14 +30,28 @@ export const SITE_LETTERS_URL =
 const TOKEN = /^[A-Za-z0-9]{8,16}$/;
 const str = (v: unknown) => (typeof v === 'string' ? v : null);
 
-/** 10분마다 다시 받는다(ISR). 못 받으면 빈 목록 — 홈 칸은 숨고 편지 쪽은 noindex 가 된다. */
-export async function fetchSiteLetters(): Promise<SiteLetter[]> {
+/**
+ * 10분마다 다시 받는다(ISR). 목록이 정말 비면 빈 배열 — 홈 칸은 숨고 편지 쪽은 noindex 가 된다(동의 철회가 반영돼야 하므로).
+ *
+ * 못 받았을 때(S3 오류·깨진 JSON)는 둘로 나뉜다 (2026-12-16 교차 점검 · 12/19 대표 「개선」):
+ * - 기본(홈 칸): 빈 배열. 칸만 숨는다.
+ * - strict(편지 쪽 /letters·/en/letters): 운영 중 다시 그릴 때는 오류를 던진다. 그러면 ISR 이 마지막으로 잘 그린 쪽을 계속
+ *   내보낸다 — 빈 목록으로 그리면 noindex 쪽이 10분 동안 캐시돼, S3 장애 한 번으로 색인에서 빠질 수 있었다.
+ *   빌드 중에는 던지지 않는다(배포를 막지 않게, 다음 재검증에서 채워진다).
+ */
+export async function fetchSiteLetters(opts: { strict?: boolean } = {}): Promise<SiteLetter[]> {
+  let data: { letters?: unknown };
   try {
     const res = await fetch(SITE_LETTERS_URL, { next: { revalidate: 600 } });
-    if (!res.ok) return [];
-    const data = (await res.json()) as { letters?: unknown };
-    if (!Array.isArray(data?.letters)) return [];
-    return data.letters.flatMap((raw): SiteLetter[] => {
+    if (!res.ok) throw new Error(`site letters HTTP ${res.status}`);
+    data = (await res.json()) as { letters?: unknown };
+    if (!Array.isArray(data?.letters)) throw new Error('site letters: letters 배열 없음');
+  } catch (e) {
+    if (opts.strict && process.env.NEXT_PHASE !== 'phase-production-build') throw e;
+    return [];
+  }
+  {
+    return (data.letters as unknown[]).flatMap((raw): SiteLetter[] => {
       const l = raw as Record<string, unknown>;
       const token = str(l.token);
       const body = str(l.body)?.trim();
@@ -62,8 +76,6 @@ export async function fetchSiteLetters(): Promise<SiteLetter[]> {
         tr,
       }];
     });
-  } catch {
-    return [];
   }
 }
 

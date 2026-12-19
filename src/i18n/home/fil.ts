@@ -39,7 +39,7 @@ export const fil: HomeCopy = {
   cmpHead: ['', 'Lettie', 'Slowly'],
   cmpRows: [
     ['Unang sulat', 'Pulutin ang mga sulat na pinakawalan ng iba (Discover)', 'Interest matching · open letters'],
-    ['Translation', 'Sa loob ng app, isang tap, mahigit 70 wika, libre', 'External tools o paid feature'],
+    ['Translation', `Sa loob ng app, isang tap, mahigit 70 wika. ${FACTS.translateFreePerDay} libre kada araw, unlimited sa Plus`, 'Wala itong built-in hanggang sa alam namin (external translators ang gamit ng mga tao)'],
     ['Profile', 'Pixel character; ang sa iyo mula sa litrato o salita', 'Avatar builder'],
     ['Mga intro', 'Ilang intro card kada araw', 'Wala (pag-search ng penpal)'],
     ['Stamps', 'Bagong pintang stamp sa bawat bunot + 103 stamp ng bansa, idikit sa mga sulat', 'Pangkolekta ng stamp per bansa'],
@@ -48,7 +48,7 @@ export const fil: HomeCopy = {
   cmpNote: 'Base sa pampublikong impormasyon noong Setyembre 2026. Magandang app ang Slowly — subukan mong dalawa at panatilihin kung alin ang bagay sa iyo.',
   faqTitle: 'Mga tanong ng mga tao',
   faqs: [
-    { q: 'Libre ba ang Lettie?', a: 'Oo. Libre ang pagsulat, pagpulot ng sulat, translation, at ang labing-anim na base character. Para sa extra lang ang gems, gaya ng stamp draws, country stamps, o pagpapaguhit ng sarili mong character.' },
+    { q: 'Libre ba ang Lettie?', a: `Oo. Libre ang pagsulat, pagpulot ng sulat, at ang labing-anim na base character, pati ang ${FACTS.translateFreePerDay} translation ng sulat kada araw (unlimited sa Lettie Plus). Para sa extra lang ang gems, gaya ng stamp draws, country stamps, o pagpapaguhit ng sarili mong character.` },
     { q: 'Gaano katagal bago dumating ang isang sulat?', a: 'Base ito sa distansya ng dalawang bansa. Isa hanggang dalawang oras kung sa loob ng bansa, ilang oras kung sa karatig-bansa, malapit sa isang araw kung sa kabilang panig ng mundo. Habang naghihintay, makikita mo ang envelope sa globo.' },
     { q: 'Pwede ba akong magkaroon ng penpal kahit hindi ko kabisado ang wika niya?', a: 'Oo. Bawat sulat ay may translate button na nagta-translate ng teksto mismo sa kinaroroonan nito, at isang tap lang ay balik sa orihinal. Dahil mahigit 70 wika ang suportado, sumusulat ka sa wika mo at binabasa niya ito sa kanya.' },
     { q: 'Paano ko makikilala ang isang tao kung walang litrato?', a: 'Ang profile ay pixel character, ilang interes, at ang mga sulat mismo. Mula sa isang selfie o ilang salita tungkol sa hitsura mo, maiiguhit ang isang character sa parehong style (hindi itinatago ang litrato). Nakikilala mo muna kung paano mag-isip ang tao bago kung ano ang hitsura niya.' },

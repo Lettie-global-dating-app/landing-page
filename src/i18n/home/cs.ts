@@ -39,7 +39,7 @@ export const cs: HomeCopy = {
   cmpHead: ['', 'Lettie', 'Slowly'],
   cmpRows: [
     ['První dopis', 'Zvedáte dopisy vypuštěné jinými (Objevit)', 'Párování podle zájmů · otevřené dopisy'],
-    ['Překlad', 'V aplikaci, jedním dotykem, více než 70 jazyků, zdarma', 'Externí nástroje nebo placená funkce'],
+    ['Překlad', `V aplikaci, jedním dotykem, více než 70 jazyků. ${FACTS.translateFreePerDay} denně zdarma, s Plus bez omezení`, 'Pokud víme, není vestavěný (lidé používají externí překladače)'],
     ['Profil', 'Pixelová postava; vaše ze selfie nebo popisu', 'Tvorba avatara'],
     ['Seznámení', 'Několik karet denně', 'Žádné (hledání dopisovatelů)'],
     ['Známky', 'Nově namalovaná známka pro každé vylosování + 103 známek zemí, nalepíte na dopisy', 'Sbírka známek podle zemí'],
@@ -48,7 +48,7 @@ export const cs: HomeCopy = {
   cmpNote: 'Podle veřejných informací k září 2026. Slowly je skvělá aplikace — vyzkoušejte obě a zůstaňte u té, která vám sedne.',
   faqTitle: 'Časté otázky',
   faqs: [
-    { q: 'Je Lettie zdarma?', a: 'Ano. Psaní, zvedání dopisů, překlad a šestnáct základních postav jsou zdarma. Drahokamy jsou jen na nadstandardní věci jako losování známek, známky zemí nebo nakreslení vlastní postavy.' },
+    { q: 'Je Lettie zdarma?', a: `Ano. Psaní, zvedání dopisů a šestnáct základních postav jsou zdarma, stejně jako ${FACTS.translateFreePerDay} překlady dopisů denně (s Lettie Plus bez omezení). Drahokamy jsou jen na nadstandardní věci jako losování známek, známky zemí nebo nakreslení vlastní postavy.` },
     { q: 'Jak dlouho dopis putuje?', a: 'Počítá se to ze skutečné vzdálenosti mezi dvěma zeměmi. Jednu až dvě hodiny v rámci země, několik hodin do sousední, téměř den na druhý konec světa. Zatímco čekáte, vidíte obálku na glóbu.' },
     { q: 'Mohu mít dopisovatele, aniž bych uměl jeho jazyk?', a: 'Ano. Každý dopis má tlačítko překladu, které text přeloží přímo na místě, a dalším klepnutím se vrátí originál. Díky více než 70 jazykům píšete ve své řeči a druhá strana čte ve své.' },
     { q: 'Jak poznám někoho bez fotek?', a: 'Profil tvoří pixelová postava, pár zájmů a samotné dopisy. Ze selfie nebo pár slov o vzhledu může vzniknout postava ve stejném stylu (fotka se neukládá). Poznáte, jak člověk myslí, dřív než jak vypadá.' },

@@ -25,7 +25,7 @@ Lettie opiera się na tej idei, ale dodaje coś, czego nie miały starsze aplika
 |---|---|
 | Listy na odległość | List leci przez globus i dociera w 1–24 godziny — zależnie od odległości między krajami |
 | Discover | Podbierasz listy, które nieznajomi wypuścili „w niebo", i odpowiadasz na te, które cię zainteresowały |
-| Tłumaczenie | Przycisk tłumaczenia w każdym liście, 70+ języków, bezpłatnie, tekst tłumaczy się w tym samym miejscu |
+| Tłumaczenie | Przycisk tłumaczenia w każdym liście, 70+ języków, 3 tłumaczenia dziennie bezpłatnie (bez limitu z Lettie Plus), tekst tłumaczy się w tym samym miejscu |
 | Profile | Zamiast zdjęcia — pikselowa postać (16 bezpłatnych); własną postać można narysować na podstawie selfie lub opisu (zdjęcie nie jest zapisywane) |
 | Znaczki | Kraje, z którymi korespondujesz, kolorują się na globusie; znaczek kraju trafia do paszportu po co najmniej 5 listach łącznie (min. 2 od Ciebie, 2 od nich) |
 | Poznawanie | Kilka kart z propozycjami dziennie, bez przesuwania profili i bez punktów |
@@ -43,18 +43,18 @@ Czas dostawy zależy od odległości między krajami, nie od losowego licznika.
 
 | Bezpłatnie | Opcjonalnie (gemy lub Lettie Plus) |
 |---|---|
-| Pisanie, czytanie i odpowiadanie na listy | Pisanie dalej bez czekania na odpowiedź (Lettie Plus) |
-| Tłumaczenie na 70+ języków | Losowanie znaczków |
+| Pisanie, czytanie i odpowiadanie na listy | Tłumaczenie bez limitu i pisanie dalej bez czekania na odpowiedź (Lettie Plus) |
+| 3 tłumaczenia listów dziennie, 70+ języków | Losowanie znaczków |
 | 16 podstawowych postaci | Narysowanie własnej postaci (ze zdjęcia lub opisu) |
 | Discover: trzy nowe koperty dziennie, bezpłatnie | Więcej kopert — za obejrzenie reklamy lub gemy |
 
 ## Czym Lettie różni się od innych aplikacji
 
-Najstarszą aplikacją tego gatunku jest Slowly: również dostarcza listy na odległość, ale tłumaczenie jest tam osobnym krokiem, nie przyciskiem wewnątrz listu. Lettie dodaje Discover (listy od nieznajomych, a nie tylko wyszukiwanie po zainteresowaniach), bezpłatne tłumaczenie wewnątrz listu i postać narysowaną na podstawie zdjęcia lub opisu. Szczegółowe porównanie z innymi aplikacjami znajdziesz w artykule o najlepszych aplikacjach do korespondencji w 2026 roku.`,
+Najstarszą aplikacją tego gatunku jest Slowly: również dostarcza listy na odległość, ale nie udało nam się potwierdzić, że ma wbudowane tłumaczenie (jej społeczność korzysta z zewnętrznych tłumaczy, np. DeepL). Lettie dodaje Discover (listy od nieznajomych, a nie tylko wyszukiwanie po zainteresowaniach), tłumaczenie wewnątrz listu (3 bezpłatne dziennie) i postać narysowaną na podstawie zdjęcia lub opisu. Szczegółowe porównanie z innymi aplikacjami znajdziesz w artykule o najlepszych aplikacjach do korespondencji w 2026 roku.`,
     faqs: [
       {
         q: `Czy Lettie jest bezpłatną aplikacją do korespondencji?`,
-        a: `Tak. Pisanie, czytanie i odpowiadanie na listy, ich tłumaczenie i 16 podstawowych postaci — wszystko to jest bezpłatne na iOS i Androidzie. Gemy dodają opcjonalne funkcje: więcej listów dziennie, losowanie znaczków, znaczki krajów i narysowanie własnej postaci; dzięki subskrypcji Lettie Plus piszesz dalej bez czekania na odpowiedź.`,
+        a: `Tak. Pisanie, czytanie i odpowiadanie na listy oraz 16 podstawowych postaci są bezpłatne na iOS i Androidzie, podobnie jak 3 tłumaczenia listów dziennie. Gemy dodają opcjonalne funkcje: więcej listów dziennie, losowanie znaczków, znaczki krajów i narysowanie własnej postaci; dzięki subskrypcji Lettie Plus tłumaczysz bez limitu i piszesz dalej bez czekania na odpowiedź.`,
       },
       {
         q: `Gdzie można pobrać Lettie?`,
@@ -66,11 +66,11 @@ Najstarszą aplikacją tego gatunku jest Slowly: również dostarcza listy na od
       },
       {
         q: `Czy trzeba znać język rozmówcy, aby pisać w Lettie?`,
-        a: `Nie. Każdy list ma przycisk tłumaczenia obejmujący ponad 70 języków, a jedno dotknięcie tłumaczy tekst w tym samym miejscu (kolejne przywraca oryginał) — można pisać w swoim własnym języku.`,
+        a: `Nie. Każdy list ma przycisk tłumaczenia obejmujący ponad 70 języków (3 bezpłatne tłumaczenia dziennie, bez limitu z Lettie Plus), a jedno dotknięcie tłumaczy list na Twój język w tym samym miejscu (kolejne przywraca oryginał) — można pisać w swoim własnym języku.`,
       },
       {
         q: `Czym Lettie różni się od Slowly?`,
-        a: `Obie aplikacje dostarczają listy z opóźnieniem zależnym od odległości. Lettie dodaje Discover (listy od nieznajomych, które można podebrać), bezpłatne tłumaczenie wewnątrz listu na 70+ języków oraz pikselowe postacie, które można narysować ze zdjęcia lub opisu.`,
+        a: `Obie aplikacje dostarczają listy z opóźnieniem zależnym od odległości. Lettie dodaje Discover (listy od nieznajomych, które można podebrać), tłumaczenie wewnątrz listu na 70+ języków (3 bezpłatne dziennie) oraz pikselowe postacie, które można narysować ze zdjęcia lub opisu.`,
       },
     ],
   },

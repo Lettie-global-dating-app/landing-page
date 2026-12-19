@@ -21,7 +21,7 @@ export const articles: ArticleSet = {
 |---|---|
 | Cartas por distância | A carta voa sobre um globo e chega entre 1 e 24 horas depois, dependendo da distância entre os dois países. |
 | Descobrir | Todo dia, três novos envelopes de cartas que outras pessoas soltaram se aproximam; você pega e responde às que chamarem sua atenção. Grátis; assistir a um anúncio libera mais. |
-| Tradução | Um botão de traduzir em cada carta, mais de 70 idiomas, grátis, com tradução no próprio lugar. |
+| Tradução | Um botão de traduzir em cada carta, mais de 70 idiomas, 3 traduções grátis por dia (ilimitadas com Lettie Plus), com tradução no próprio lugar. |
 | Perfis | Você começa como um personagem pixel (16 grátis) em vez de uma foto. Uma selfie ou algumas palavras sobre sua aparência se tornam o seu próprio personagem; a foto não é guardada. |
 | Selos | Os países com os quais você troca cartas pintam o globo; o selo de um país entra no passaporte depois de pelo menos 5 cartas no total (ao menos 2 suas e 2 deles). |
 | Apresentações | Alguns cartões de apresentação por dia. Sem arrastar para os lados, sem pontuação. |
@@ -41,8 +41,8 @@ O tempo de entrega depende da distância entre os pontos centrais dos dois país
 
 | Grátis | Opcional (gemas) |
 |---|---|
-| Escrever, ler e responder cartas | Continuar escrevendo sem esperar resposta (Lettie Plus) |
-| Traduzir qualquer carta para mais de 70 idiomas | Sorteios de selos de coleção |
+| Escrever, ler e responder cartas | Tradução ilimitada e continuar escrevendo sem esperar resposta (Lettie Plus) |
+| 3 traduções de cartas por dia, mais de 70 idiomas | Sorteios de selos de coleção |
 | 16 personagens pixel básicos | Desenhar seu próprio personagem (foto ou palavras) |
 | Descobrir: três envelopes novos por dia | Envelopes extras |
 
@@ -58,11 +58,11 @@ Lettie não define um momento exato para trocar número de telefone ou redes soc
 
 ## Comparado com outros apps de amigo por correspondência
 
-Se você está escolhendo entre vários apps, o que diferencia Lettie é a combinação de **Descobrir** (pegar cartas soltas por estranhos), tradução grátis dentro da própria carta e personagens pixel em vez de fotos. Apps como Slowly compartilham a entrega por distância, mas não têm Descobrir nem tradução incluída da mesma forma.`,
+Se você está escolhendo entre vários apps, o que diferencia Lettie é a combinação de **Descobrir** (pegar cartas soltas por estranhos), tradução dentro da própria carta (3 grátis por dia) e personagens pixel em vez de fotos. Apps como Slowly compartilham a entrega por distância, mas não têm Descobrir, e não conseguimos confirmar que ofereçam tradução dentro do app (a comunidade delas usa tradutores externos, como o DeepL).`,
     faqs: [
       {
         q: 'Lettie é um app gratuito de amigo por correspondência?',
-        a: 'Sim. Escrever, ler e responder cartas, traduzi-las, os 16 personagens básicos são gratuitos no iOS e no Android. Gemas opcionais adicionam extras como mais cartas por dia, sorteios de selos, selos de países e o desenho do seu próprio personagem; com a assinatura Lettie Plus, você continua escrevendo sem esperar resposta.',
+        a: 'Sim. Escrever, ler e responder cartas e os 16 personagens básicos são gratuitos no iOS e no Android, assim como 3 traduções de cartas por dia. Gemas opcionais adicionam extras como mais cartas por dia, sorteios de selos, selos de países e o desenho do seu próprio personagem; com a assinatura Lettie Plus, a tradução é ilimitada e você continua escrevendo sem esperar resposta.',
       },
       {
         q: 'Onde posso baixar o app de amigo por correspondência Lettie?',
@@ -74,11 +74,11 @@ Se você está escolhendo entre vários apps, o que diferencia Lettie é a combi
       },
       {
         q: 'Eu preciso saber inglês para usar o Lettie?',
-        a: 'Não. Toda carta tem um botão de traduzir que cobre mais de 70 idiomas, e com um toque o texto é traduzido ali mesmo (com outro toque, volta ao original), então você pode escrever no seu próprio idioma.',
+        a: 'Não. Toda carta tem um botão de traduzir que cobre mais de 70 idiomas (3 traduções grátis por dia, ilimitadas com Lettie Plus), e com um toque o texto é traduzido para o seu idioma ali mesmo (com outro toque, volta ao original), então você pode escrever no seu próprio idioma.',
       },
       {
         q: 'Qual é a diferença entre Lettie e Slowly?',
-        a: 'Os dois entregam cartas de acordo com a distância. Lettie adiciona o Descobrir (pegar cartas soltas por estranhos), tradução integrada e gratuita em mais de 70 idiomas, e personagens pixel gerados a partir de uma foto ou de uma descrição escrita.',
+        a: 'Os dois entregam cartas de acordo com a distância. Lettie adiciona o Descobrir (pegar cartas soltas por estranhos), tradução integrada em mais de 70 idiomas (3 grátis por dia), e personagens pixel gerados a partir de uma foto ou de uma descrição escrita.',
       },
     ],
   },

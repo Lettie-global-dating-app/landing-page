@@ -27,6 +27,9 @@ export const FACTS = {
   discoverEnvelopesPerDay: 3,
   deliveryHours: { min: 1, max: 24 },
   freeLettersPerDay: 1,
+  /** 오늘의 프로필(소개 카드): 무료 하루 5장, Plus 15장 — 서버 lettie.matching.cards-per-day / cards-per-day-plus (2026-12-11: 3→5, 5→15) */
+  introCardsPerDay: 5,
+  introCardsPerDayPlus: 15,
   baseCharacters: 16,
   /** 첫 그리기(사진·글) 무료 — 2.0.17 에 생겼고 2026-11-16 에 꺼졌다(backend #104). 그리기는 젬, Plus 주 1회 무료 */
   firstOwnCharacterFree: false,

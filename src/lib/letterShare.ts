@@ -274,7 +274,7 @@ const BASE = {
     released: 'Released %date',
     about1: 'Letters fly as far as the distance',
     about2: 'Translated into 70+ languages',
-    about3: 'A stamp for every country',
+    about3: 'Stamps that differ by country',
     tagline: 'Make friends around the world with slow letters',
     goneTitle: 'This letter has left the sky',
     goneBody: 'The writer took it down. Find other letters on Lettie.',

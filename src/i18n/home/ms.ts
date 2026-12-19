@@ -39,7 +39,7 @@ export const ms: HomeCopy = {
   cmpHead: ['', 'Lettie', 'Slowly'],
   cmpRows: [
     ['Surat pertama', 'Pungut surat yang dilepaskan orang lain (Temui)', 'Padanan minat · surat terbuka'],
-    ['Terjemahan', 'Dalam aplikasi, satu ketukan, lebih 70 bahasa, percuma', 'Alat luaran atau ciri berbayar'],
+    ['Terjemahan', `Dalam aplikasi, satu ketukan, lebih 70 bahasa. Percuma ${FACTS.translateFreePerDay} kali sehari, tanpa had dengan Plus`, 'Setakat yang kami tahu tiada terbina dalam (orang guna penterjemah luar)'],
     ['Profil', 'Watak piksel; milikmu daripada gambar atau kata-kata', 'Pembina avatar'],
     ['Pengenalan', 'Beberapa kad sehari', 'Tiada (carian sahabat pena)'],
     ['Setem', 'Setem dilukis baharu untuk setiap cabutan + 103 setem negara, boleh ditampal pada surat', 'Kutipan setem mengikut negara'],
@@ -48,7 +48,7 @@ export const ms: HomeCopy = {
   cmpNote: 'Berdasarkan maklumat awam setakat September 2026. Slowly aplikasi yang bagus — cuba kedua-duanya dan kekalkan yang paling sesuai.',
   faqTitle: 'Soalan yang sering ditanya',
   faqs: [
-    { q: 'Adakah Lettie percuma?', a: 'Ya. Menulis surat, memungut surat, terjemahan, dan enam belas watak asas semuanya percuma. Gem hanya untuk tambahan seperti cabutan setem, setem negara atau melukis watak sendiri.' },
+    { q: 'Adakah Lettie percuma?', a: `Ya. Menulis surat, memungut surat dan enam belas watak asas percuma, begitu juga ${FACTS.translateFreePerDay} terjemahan surat sehari (tanpa had dengan Lettie Plus). Gem hanya untuk tambahan seperti cabutan setem, setem negara atau melukis watak sendiri.` },
     { q: 'Berapa lama surat mengambil masa untuk tiba?', a: 'Masanya dikira daripada jarak sebenar antara dua negara. Satu hingga dua jam dalam negara yang sama, beberapa jam ke negara jiran, hampir sehari ke hujung dunia yang lain. Sambil menunggu, kamu boleh lihat sampul itu di atas glob.' },
     { q: 'Bolehkah saya ada sahabat pena tanpa tahu bahasanya?', a: 'Boleh. Setiap surat ada butang terjemah yang menterjemah teks di tempatnya, dan satu ketukan lagi kembali kepada teks asal. Dengan lebih 70 bahasa, kamu menulis dalam bahasa kamu dan dia membaca dalam bahasanya.' },
     { q: 'Bagaimana saya mengenali seseorang tanpa gambar?', a: 'Profil terdiri daripada watak piksel, beberapa minat, dan surat itu sendiri. Daripada gambar selfie atau beberapa patah kata tentang rupamu, satu watak boleh dilukis dengan gaya yang sama (gambar itu tidak disimpan). Kamu kenal cara seseorang berfikir dahulu sebelum tahu rupanya.' },

@@ -21,7 +21,7 @@ export const articles: ArticleSet = {
 |---|---|
 | Brieven op afstand | Een brief vliegt over een wereldbol en komt afhankelijk van de afstand tussen twee landen aan in 1 tot 24 uur. |
 | Ontdekken | Raap brieven op die vreemden in de lucht hebben losgelaten en reageer op degene die je aanspreken. |
-| Vertaling | Een vertaalknop in elke brief, meer dan 70 talen, gratis, vertaald op de plek zelf. |
+| Vertaling | Een vertaalknop in elke brief, meer dan 70 talen, 3 vertalingen per dag gratis (onbeperkt met Lettie Plus), vertaald op de plek zelf; met nog een tik is het origineel terug. |
 | Profielen | Je begint als pixelkarakter (16 gratis) in plaats van met een foto. Een selfie of een paar woorden over je uiterlijk worden je eigen karakter (de foto wordt niet bewaard). |
 | Postzegels | Landen waarmee je brieven uitwisselt kleuren de wereldbol; de postzegel van een land komt in je paspoort na minstens 5 brieven samen (minstens 2 van jou, 2 van hen). |
 | Introductiekaarten | Een paar introductiekaarten per dag. Geen swipen, geen scores. |
@@ -39,18 +39,18 @@ De duur hangt af van de afstand tussen de twee landen.
 
 | Gratis | Optioneel (gems of Lettie Plus) |
 |---|---|
-| Brieven schrijven, lezen en beantwoorden | Blijven schrijven zonder op een antwoord te wachten (Lettie Plus) |
-| Elke brief vertalen in meer dan 70 talen | Postzegeltrekkingen |
+| Brieven schrijven, lezen en beantwoorden | Onbeperkt vertalen en blijven schrijven zonder op een antwoord te wachten (Lettie Plus) |
+| 3 briefvertalingen per dag, meer dan 70 talen | Postzegeltrekkingen |
 | 16 basis-pixelkarakters | Je eigen karakter laten tekenen (foto of woorden) |
 | Ontdekken: drie nieuwe enveloppen per dag, plus een advertentie per dag voor meer | - |
 
 ## Lettie versus andere penvriendenapps
 
-Net als Slowly laat Lettie brieven reizen op basis van de echte afstand tussen twee landen. Het verschil zit in drie dingen: bij Lettie kun je ook brieven oprapen die vreemden hebben losgelaten (Ontdekken), is er gratis, ingebouwde vertaling in meer dan 70 talen, en vervangen pixelkarakters de foto, getekend op basis van een selfie of een geschreven beschrijving.`,
+Net als Slowly laat Lettie brieven reizen op basis van de echte afstand tussen twee landen. Het verschil zit in drie dingen: bij Lettie kun je ook brieven oprapen die vreemden hebben losgelaten (Ontdekken), is er ingebouwde vertaling in meer dan 70 talen (3 per dag gratis), en vervangen pixelkarakters de foto, getekend op basis van een selfie of een geschreven beschrijving.`,
     faqs: [
       {
         q: 'Is Lettie een gratis penvriendenapp?',
-        a: 'Ja. Brieven schrijven, lezen en beantwoorden, ze vertalen en de 16 basiskarakters zijn gratis op iOS en Android. Optionele gems voegen extra\'s toe, zoals postzegeltrekkingen, landenpostzegels en je eigen karakter laten tekenen; met het Lettie Plus-abonnement blijf je schrijven zonder op een antwoord te wachten.',
+        a: 'Ja. Brieven schrijven, lezen en beantwoorden en de 16 basiskarakters zijn gratis op iOS en Android, net als 3 briefvertalingen per dag. Optionele gems voegen extra\'s toe, zoals postzegeltrekkingen, landenpostzegels en je eigen karakter laten tekenen; met het Lettie Plus-abonnement vertaal je onbeperkt en blijf je schrijven zonder op een antwoord te wachten.',
       },
       {
         q: 'Waar kan ik de Lettie penvriendenapp downloaden?',
@@ -62,11 +62,11 @@ Net als Slowly laat Lettie brieven reizen op basis van de echte afstand tussen t
       },
       {
         q: 'Moet ik Engels spreken om Lettie te gebruiken?',
-        a: 'Nee. Elke brief heeft een vertaalknop die meer dan 70 talen dekt, en met één tik wordt de tekst ter plekke vertaald (met nog een tik is het origineel terug), zodat je in je eigen taal kunt schrijven.',
+        a: 'Nee. Elke brief heeft een vertaalknop die meer dan 70 talen dekt (3 gratis vertalingen per dag, onbeperkt met Lettie Plus), en met één tik wordt de brief ter plekke naar jouw taal vertaald (met nog een tik is het origineel terug), zodat je in je eigen taal kunt schrijven.',
       },
       {
         q: 'Hoe verschilt Lettie van Slowly?',
-        a: 'Beide leveren brieven af op basis van afstand. Lettie voegt het oprapen van brieven toe die vreemden hebben losgelaten (Ontdekken), gratis ingebouwde vertaling in meer dan 70 talen, en pixelkarakters getekend op basis van een foto of een geschreven beschrijving.',
+        a: 'Beide leveren brieven af op basis van afstand. Lettie voegt het oprapen van brieven toe die vreemden hebben losgelaten (Ontdekken), ingebouwde vertaling in meer dan 70 talen (3 per dag gratis), en pixelkarakters getekend op basis van een foto of een geschreven beschrijving.',
       },
     ],
   },

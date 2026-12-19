@@ -21,7 +21,7 @@ export const articles: ArticleSet = {
 |---|---|
 | Lettere per distanza | Una lettera vola su un globo e arriva da 1 a 24 ore dopo, in base alla distanza tra i due paesi. |
 | Scopri | Ogni giorno si avvicinano tre nuove buste con lettere che altre persone hanno lasciato andare; le raccogli e rispondi a quelle che ti colpiscono. Gratis; guardare una pubblicità ne sblocca altre. |
-| Traduzione | Un pulsante di traduzione in ogni lettera, oltre 70 lingue, gratis, con il testo tradotto proprio dov’è. |
+| Traduzione | Un pulsante di traduzione in ogni lettera, oltre 70 lingue, 3 traduzioni al giorno gratis (illimitate con Lettie Plus), con il testo tradotto proprio dov’è. |
 | Profili | Inizi come personaggio pixel (16 gratis) invece che con una foto. Un selfie o poche parole sul tuo aspetto diventano il tuo personaggio personale; la foto non viene conservata. |
 | Francobolli | I paesi con cui scambi lettere colorano il globo; il francobollo di un paese entra nel passaporto dopo almeno 5 lettere in tutto (almeno 2 tue e 2 loro). |
 | Presentazioni | Poche schede di presentazione al giorno. Niente da scorrere, niente punteggi. |
@@ -41,8 +41,8 @@ Il tempo di consegna dipende dalla distanza tra i punti centrali dei due paesi. 
 
 | Gratis | Opzionale (gemme) |
 |---|---|
-| Scrivere, leggere e rispondere alle lettere | Continuare a scrivere senza aspettare una risposta (Lettie Plus) |
-| Tradurre qualsiasi lettera in oltre 70 lingue | Estrazioni di francobolli |
+| Scrivere, leggere e rispondere alle lettere | Traduzione illimitata e continuare a scrivere senza aspettare una risposta (Lettie Plus) |
+| 3 traduzioni di lettere al giorno, oltre 70 lingue | Estrazioni di francobolli |
 | 16 personaggi pixel base | Far disegnare il tuo personaggio (foto o parole) |
 | Scopri: tre nuove buste al giorno | Buste aggiuntive |
 
@@ -58,11 +58,11 @@ Lettie non impone un momento preciso per scambiarsi numero di telefono o social 
 
 ## Confronto con altre app di amici di penna
 
-Se stai scegliendo tra diverse app, ciò che distingue Lettie è la combinazione di **Scopri** (raccogliere lettere lasciate andare da estranei), traduzione gratuita integrata nella lettera e personaggi pixel invece di foto. App come Slowly condividono la consegna in base alla distanza, ma non hanno Scopri né una traduzione integrata allo stesso modo.`,
+Se stai scegliendo tra diverse app, ciò che distingue Lettie è la combinazione di **Scopri** (raccogliere lettere lasciate andare da estranei), traduzione integrata nella lettera (3 gratis al giorno) e personaggi pixel invece di foto. App come Slowly condividono la consegna in base alla distanza, ma non hanno Scopri, e non abbiamo potuto confermare che offrano una traduzione integrata nell’app (la loro community usa traduttori esterni come DeepL).`,
     faqs: [
       {
         q: 'Lettie è un’app gratuita di amici di penna?',
-        a: 'Sì. Scrivere, leggere e rispondere alle lettere, tradurle, i 16 personaggi base sono gratuiti su iOS e Android. Le gemme opzionali aggiungono extra come più lettere al giorno, estrazioni di francobolli, francobolli dei paesi e il disegno del tuo personaggio personale; con l’abbonamento Lettie Plus puoi continuare a scrivere senza aspettare una risposta.',
+        a: 'Sì. Scrivere, leggere e rispondere alle lettere e i 16 personaggi base sono gratuiti su iOS e Android, come le 3 traduzioni di lettere al giorno. Le gemme opzionali aggiungono extra come più lettere al giorno, estrazioni di francobolli, francobolli dei paesi e il disegno del tuo personaggio personale; con l’abbonamento Lettie Plus la traduzione è illimitata e puoi continuare a scrivere senza aspettare una risposta.',
       },
       {
         q: 'Dove si scarica l’app di amici di penna Lettie?',
@@ -74,11 +74,11 @@ Se stai scegliendo tra diverse app, ciò che distingue Lettie è la combinazione
       },
       {
         q: 'Devo parlare inglese per usare Lettie?',
-        a: 'No. Ogni lettera ha un pulsante di traduzione che copre oltre 70 lingue, e con un tocco il testo si traduce proprio dov’è (con un altro torni all’originale), così puoi scrivere nella tua lingua.',
+        a: 'No. Ogni lettera ha un pulsante di traduzione che copre oltre 70 lingue (3 traduzioni gratis al giorno, illimitate con Lettie Plus), e con un tocco il testo si traduce nella tua lingua proprio dov’è (con un altro torni all’originale), così puoi scrivere nella tua lingua.',
       },
       {
         q: 'In cosa Lettie è diversa da Slowly?',
-        a: 'Entrambe consegnano le lettere in base alla distanza. Lettie aggiunge Scopri (raccogliere lettere lasciate andare da estranei), una traduzione integrata e gratuita in oltre 70 lingue, e personaggi pixel generati a partire da una foto o da una descrizione scritta.',
+        a: 'Entrambe consegnano le lettere in base alla distanza. Lettie aggiunge Scopri (raccogliere lettere lasciate andare da estranei), una traduzione integrata in oltre 70 lingue (3 gratis al giorno), e personaggi pixel generati a partire da una foto o da una descrizione scritta.',
       },
     ],
   },

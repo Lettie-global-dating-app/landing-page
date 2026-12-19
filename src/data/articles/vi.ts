@@ -13,7 +13,7 @@ export const articles: ArticleSet = {
 |---|---|
 | Thư bay theo khoảng cách | Lá thư bay qua một địa cầu và đến nơi sau 1 đến 24 giờ, tùy khoảng cách giữa hai nước |
 | Discover (Khám phá) | Nhặt những lá thư người lạ thả ra và trả lời lá thư nào khiến bạn thấy đồng cảm |
-| Dịch thuật | Mỗi lá thư đều có nút dịch, hỗ trợ hơn 70 ngôn ngữ, miễn phí, dịch ngay tại chỗ |
+| Dịch thuật | Mỗi lá thư đều có nút dịch, hỗ trợ hơn 70 ngôn ngữ, miễn phí 3 lần mỗi ngày (không giới hạn với Lettie Plus), dịch ngay tại chỗ và chạm lần nữa để về bản gốc |
 | Hồ sơ | Bạn bắt đầu bằng một nhân vật pixel thay vì ảnh thật (16 nhân vật cơ bản miễn phí). Một tấm ảnh selfie hoặc vài dòng mô tả cũng tạo ra nhân vật riêng của bạn (ảnh không được lưu lại) |
 | Tem | Các quốc gia bạn trao đổi thư sẽ tô màu địa cầu; tem của một quốc gia vào hộ chiếu sau ít nhất 5 lá thư (ít nhất 2 lá của bạn, 2 lá của họ) |
 | Thẻ giới thiệu | Mỗi ngày nhận vài thẻ giới thiệu. Không vuốt, không chấm điểm |
@@ -32,7 +32,7 @@ export const articles: ArticleSet = {
 | Miễn phí | Tùy chọn (đá quý hoặc Lettie Plus) |
 |---|---|
 | Viết, đọc và trả lời thư | Tăng số thư thả ra mỗi ngày |
-| Dịch bất kỳ lá thư nào sang hơn 70 ngôn ngữ | Viết tiếp mà không cần chờ thư trả lời (Lettie Plus) |
+| Dịch thư 3 lần mỗi ngày (hơn 70 ngôn ngữ) | Dịch không giới hạn, viết tiếp mà không cần chờ thư trả lời (Lettie Plus) |
 | 16 nhân vật pixel cơ bản | Vẽ nhân vật riêng của bạn (từ ảnh hoặc mô tả) |
 | Discover: ba lá thư mới mỗi ngày (miễn phí) | Quay tem và thêm thư |
 
@@ -44,7 +44,7 @@ Nếu bạn đang so sánh với các ứng dụng khác như Slowly, có thể 
     faqs: [
       {
         q: `Lettie có phải ứng dụng kết bạn qua thư miễn phí không?`,
-        a: `Có. Viết, đọc, trả lời thư, dịch thư, và 16 nhân vật pixel cơ bản đều miễn phí trên cả iPhone và Android. Đá quý là tùy chọn thêm, giúp tăng số thư mỗi ngày, mở khóa quay tem, tem các nước và vẽ nhân vật riêng của bạn; còn Lettie Plus cho phép bạn viết tiếp mà không cần chờ thư trả lời.`,
+        a: `Có. Viết, đọc, trả lời thư, 3 lượt dịch thư mỗi ngày, và 16 nhân vật pixel cơ bản đều miễn phí trên cả iPhone và Android. Đá quý là tùy chọn thêm, giúp tăng số thư mỗi ngày, mở khóa quay tem, tem các nước và vẽ nhân vật riêng của bạn; còn Lettie Plus giúp dịch không giới hạn và cho phép bạn viết tiếp mà không cần chờ thư trả lời.`,
       },
       {
         q: `Tải Lettie ở đâu?`,
@@ -56,11 +56,11 @@ Nếu bạn đang so sánh với các ứng dụng khác như Slowly, có thể 
       },
       {
         q: `Tôi có cần biết ngoại ngữ để dùng Lettie không?`,
-        a: `Không. Mỗi lá thư đều có nút dịch sang hơn 70 ngôn ngữ, và chạm một cái là văn bản được dịch ngay tại chỗ (chạm lần nữa là về bản gốc), nên bạn có thể viết bằng ngôn ngữ của mình.`,
+        a: `Không. Mỗi lá thư đều có nút dịch sang hơn 70 ngôn ngữ (miễn phí 3 lần mỗi ngày, không giới hạn với Lettie Plus), và chạm một cái là văn bản được dịch ngay tại chỗ (chạm lần nữa là về bản gốc), nên bạn có thể viết bằng ngôn ngữ của mình.`,
       },
       {
         q: `Lettie khác Slowly ở điểm nào?`,
-        a: `Cả hai đều gửi thư theo khoảng cách. Lettie có thêm tính năng nhặt thư người lạ thả ra (Discover), dịch thuật miễn phí trong ứng dụng với hơn 70 ngôn ngữ, và nhân vật pixel thay cho ảnh thật.`,
+        a: `Cả hai đều gửi thư theo khoảng cách. Lettie có thêm tính năng nhặt thư người lạ thả ra (Discover), dịch ngay trong thư với hơn 70 ngôn ngữ (miễn phí 3 lần mỗi ngày), và nhân vật pixel thay cho ảnh thật.`,
       },
     ],
   },
