@@ -393,7 +393,7 @@ export const LOCALIZED_FAQ_NOINDEX = true;
  * 나머지는 `/[locale]/faq` 다. 없는 언어를 가리키면 404 를 제출하는 셈이다.
  */
 export function faqAlternates(): Record<string, string> {
-  const SITE = 'https://lettie-dating.com';
+  const SITE = 'https://lettie-penpal.com';
   const map: Record<string, string> = {
     ko: `${SITE}/faq`,
     en: `${SITE}/en/faq`,

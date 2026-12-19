@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: '펜팔과 진정한 우정을 쌓는 방법. 신뢰 구축부터 갈등 해결까지, 오래 지속되는 펜팔 관계의 비결',
   keywords: ['펜팔 우정', '펜팔 관계', '친구 만들기', '신뢰 구축', '장기 펜팔'],
   alternates: {
-    canonical: 'https://lettie-dating.com/guide/building-friendship',
+    canonical: 'https://lettie-penpal.com/guide/building-friendship',
     languages: koEnAlternates('/guide/building-friendship'),
   },
 };
@@ -20,9 +20,9 @@ export default function BuildingFriendshipGuidePage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-dating.com' },
-      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-dating.com/guide' },
-      { '@type': 'ListItem', position: 3, name: '우정 쌓기', item: 'https://lettie-dating.com/guide/building-friendship' },
+      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-penpal.com' },
+      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-penpal.com/guide' },
+      { '@type': 'ListItem', position: 3, name: '우정 쌓기', item: 'https://lettie-penpal.com/guide/building-friendship' },
     ],
   };
 

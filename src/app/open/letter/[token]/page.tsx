@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
+import { SITE_URL } from '@/i18n/config';
 import {
+  SHARE_BASE,
   STRINGS,
   countryCenter,
   countryName,
@@ -26,9 +28,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const base: Metadata = {
     robots: { index: false, follow: false },
     // 루트 레이아웃의 canonical(홈)을 물려받으면 noindex 와 엇갈린 신호가 된다 — 자기 주소로 (2026-11-02)
-    alternates: { canonical: `https://lettie-dating.com/open/letter/${token}` },
+    alternates: { canonical: `${SITE_URL}/open/letter/${token}` },
     // 사파리 위쪽 앱 배너: 앱이 있으면 「열기」가 이 편지 주소를 앱에 넘긴다(같은 도메인 안 링크는 유니버설 링크가 안 열린다)
-    itunes: { appId: '6746454876', appArgument: `https://lettie-dating.com/open/letter/${token}` },
+    itunes: { appId: '6746454876', appArgument: `${SHARE_BASE}${token}` },
   };
   if (!letter) return { ...base, title: { absolute: 'Lettie' } };
   const name = letter.author.nickname || 'Lettie';
@@ -40,7 +42,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     ...base,
     title: { absolute: title },
     description,
-    openGraph: { type: 'article', title, description, siteName: 'Lettie', url: `https://lettie-dating.com/open/letter/${token}` },
+    openGraph: { type: 'article', title, description, siteName: 'Lettie', url: `${SITE_URL}/open/letter/${token}` },
     twitter: { card: 'summary_large_image', title, description },
   };
 }

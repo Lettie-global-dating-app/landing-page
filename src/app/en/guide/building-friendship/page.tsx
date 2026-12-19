@@ -17,17 +17,17 @@ export const metadata: Metadata = {
     'maintaining correspondence',
   ],
   alternates: {
-    canonical: 'https://lettie-dating.com/en/guide/building-friendship',
+    canonical: 'https://lettie-penpal.com/en/guide/building-friendship',
     languages: koEnAlternates('/guide/building-friendship'),
   },
   openGraph: {
     title: 'How to Keep a Pen Pal Friendship Going | Lettie',
     description: 'Why correspondences die at the third letter, and the habits that carry them into years.',
-    url: 'https://lettie-dating.com/en/guide/building-friendship',
+    url: 'https://lettie-penpal.com/en/guide/building-friendship',
     siteName: 'Lettie',
     locale: 'en_US',
     type: 'article',
-    images: [{ url: 'https://lettie-dating.com/lettie-og-image.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://lettie-penpal.com/lettie-og-image.png', width: 1200, height: 630 }],
   },
 };
 

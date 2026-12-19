@@ -6,7 +6,7 @@ import MobileMenu from '@/components/MobileMenu';
 
 export const metadata = {
   alternates: {
-    canonical: 'https://lettie-dating.com/blog',
+    canonical: 'https://lettie-penpal.com/blog',
     languages: koEnAlternates('/blog'),
   },
 };

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: '매력적이고 의미 있는 편지 작성법을 배워보세요. 흥미로운 주제 선정부터 감정 표현까지 완벽 가이드',
   keywords: ['편지 작성법', '펜팔 편지', '편지 쓰기', '감정 표현', '스토리텔링'],
   alternates: {
-    canonical: 'https://lettie-dating.com/guide/writing-tips',
+    canonical: 'https://lettie-penpal.com/guide/writing-tips',
     languages: { ...koEnAlternates('/guide/writing-tips'), ...localizedArticleAlternatesForPath('/guide/writing-tips') },
   },
 };
@@ -21,9 +21,9 @@ export default function WritingTipsGuidePage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-dating.com' },
-      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-dating.com/guide' },
-      { '@type': 'ListItem', position: 3, name: '편지 작성 마스터', item: 'https://lettie-dating.com/guide/writing-tips' },
+      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-penpal.com' },
+      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-penpal.com/guide' },
+      { '@type': 'ListItem', position: 3, name: '편지 작성 마스터', item: 'https://lettie-penpal.com/guide/writing-tips' },
     ],
   };
 

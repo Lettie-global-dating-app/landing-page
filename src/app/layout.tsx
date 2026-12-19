@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { languageAlternates } from "@/i18n/config";
+import { SITE_URL, languageAlternates } from "@/i18n/config";
 import { siteGraph } from "@/lib/schema";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -16,10 +16,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// 환경에 따른 base URL 설정
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL
-  ? process.env.NEXT_PUBLIC_SITE_URL
-  : "https://lettie-dating.com";
+// 대표 주소. 넷리파이(옛 주소)는 NEXT_PUBLIC_SITE_URL 이 옛 주소라 환경변수를 읽지 않는다 (2026-12-20)
+const baseUrl = SITE_URL;
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),

@@ -9,7 +9,7 @@ import { COUNTRY_KO as C, LETTER_MAP as D, koMonth, topRoutes } from '@/data/let
 const PERIOD = `${koMonth(D.period.from)}부터 ${koMonth(D.period.to)}까지`;
 const TOP = topRoutes();
 
-const URL = 'https://lettie-dating.com/letter-map';
+const URL = 'https://lettie-penpal.com/letter-map';
 const TITLE = `레티 편지 지도: ${D.countries}개국 사이 편지 ${D.letters}통`;
 const DESC = `${PERIOD} 레티에서 사람끼리 주고받은 편지 ${D.letters}통이 ${D.countries}개 나라 사이를 어떻게 오갔는지, 가장 많이 오간 경로와 집계 방법.`;
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   keywords: ['펜팔 통계', '펜팔 나라', '레티 편지 지도', '펜팔 앱 데이터'],
   alternates: { canonical: URL, languages: koEnAlternates('/letter-map') },
   openGraph: { title: TITLE, description: DESC, url: URL, siteName: 'Lettie', locale: 'ko_KR', type: 'article',
-    images: [{ url: `https://lettie-dating.com${D.image}`, width: 2400, height: 1500 }] },
+    images: [{ url: `https://lettie-penpal.com${D.image}`, width: 2400, height: 1500 }] },
 };
 
 const FAQS = [

@@ -7,6 +7,7 @@
  * 데이터는 서버 공개 API `/api/v2/public/wishes/…` (backend feat/wish-tree-1219) — 회원 번호·이메일은 오지 않는다.
  * 사용자 글이라 검색에는 내보내지 않는다(noindex, 편지 웹 공유와 같다).
  */
+import { APP_LINK_ORIGIN, SITE_URL } from '@/i18n/config';
 import { API_BASE, demoEnabled } from '@/lib/letterShare';
 import { DEMO_TREE, DEMO_TRANSLATIONS } from './wishShareDemo';
 
@@ -35,8 +36,12 @@ export type PublicWishResponse = { wish: PublicWish; tree: { count: number; coun
 export type WishTranslation = { text: string; from: string | null };
 
 export const TOKEN_RE = /^[A-Za-z0-9-]{4,32}$/;
-export const WISH_SHARE_BASE = 'https://lettie-dating.com/open/wish/';
-export const TREE_URL = 'https://lettie-dating.com/open/tree';
+/** 공유·앱 열기용 — 옛 앱(144 전)도 앱 링크로 열리게 앱 링크 주소를 쓴다 (2026-12-20) */
+export const WISH_SHARE_BASE = `${APP_LINK_ORIGIN}/open/wish/`;
+export const TREE_URL = `${APP_LINK_ORIGIN}/open/tree`;
+/** canonical·og:url — 대표 주소 */
+export const WISH_CANONICAL_BASE = `${SITE_URL}/open/wish/`;
+export const TREE_CANONICAL = `${SITE_URL}/open/tree`;
 /** 소원 글은 서버가 200자로 막는다. 화면에서도 한 번 더 자른다. */
 export const MAX_WISH_CHARS = 240;
 

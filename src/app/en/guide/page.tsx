@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: 'Complete guide for successful pen pals: how to start, letter writing tips, cultural exchange guide, language learning methods',
   keywords: ['pen pal guide', 'letter writing', 'making global friends', 'language exchange', 'cultural exchange', 'pen pal etiquette', 'international friends'],
   alternates: {
-    canonical: 'https://lettie-dating.com/en/guide',
+    canonical: 'https://lettie-penpal.com/en/guide',
     languages: koEnAlternates('/guide'),
   },
 };
@@ -120,7 +120,7 @@ export default function GuidePage() {
     '@type': 'HowTo',
     name: 'Starting a Successful Pen Pal Relationship',
     description: 'How to communicate with friends around the world through letters and build meaningful relationships',
-    image: 'https://lettie-dating.com/lettie-og-image.png',
+    image: 'https://lettie-penpal.com/lettie-og-image.png',
     totalTime: 'PT30M',
     estimatedCost: {
       '@type': 'MonetaryAmount',

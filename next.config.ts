@@ -90,6 +90,14 @@ const nextConfig: NextConfig = {
         destination: 'https://lettie-dating.com/:path*',
         permanent: true,
       },
+      // 2026-12-20 새 대표 주소: www 는 맨주소로 301 (Vercel 도메인 설정에도 같은 이동이 있다 — 이건 예비).
+      // 옛 주소(lettie-dating.com, 넷리파이)에서 새 주소로 가는 이동은 넣지 않는다(대표 결정) — 앱 링크·/get 이 옛 주소에 있다.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.lettie-penpal.com' }],
+        destination: 'https://lettie-penpal.com/:path*',
+        statusCode: 301,
+      },
       // 언어 주소 오타·관습형 (2026-10-04): /ko 는 루트, /pt-br·/zh-cn 같은 지역 코드는 언어로, 번역 없는 하위 경로는 영어판으로
       { source: '/ko', destination: '/', permanent: true },
       { source: '/ko/:path*', destination: '/:path*', permanent: true },
@@ -123,6 +131,11 @@ const nextConfig: NextConfig = {
       // 잘못된 URL 패턴 수정
       {
         source: '/https\\://lettie-dating.com/:path*',
+        destination: '/:path*',
+        permanent: true,
+      },
+      {
+        source: '/https\\://lettie-penpal.com/:path*',
         destination: '/:path*',
         permanent: true,
       },

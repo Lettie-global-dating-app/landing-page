@@ -37,6 +37,7 @@ const TAU = Math.PI * 2;
 /** 앱이 있으면 그 화면으로, 없으면 스토어로 (편지 웹 storeHref 와 같다) */
 function appHref(platform: Platform, path: string, channel: Channel): string {
   if (platform === 'android')
+    // 옛 앱(144 전)의 intent-filter 는 lettie-dating.com 만 안다 — 대표 주소가 바뀌어도 여기는 앱 링크 주소 (2026-12-20)
     return `intent://lettie-dating.com${path}#Intent;scheme=https;package=com.dearglobe.dearglobe;S.browser_fallback_url=${encodeURIComponent(playLink(channel))};end`;
   if (platform === 'ios') return appStoreLink(channel);
   return '#get';

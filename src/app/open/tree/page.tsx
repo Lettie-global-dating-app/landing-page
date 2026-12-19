@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { fetchPublicTree, withWish, TREE_URL } from '@/lib/wishShare';
+import { fetchPublicTree, withWish, TREE_CANONICAL, TREE_URL } from '@/lib/wishShare';
 import { wishStrings, wishUiLang } from '@/lib/wishShareStrings';
 import WishTreeExperience from '../wish/_tree/WishTreeExperience';
 import { viewerOf, type Search } from '../wish/_tree/server';
@@ -26,9 +26,9 @@ export async function generateMetadata({ searchParams }: Params): Promise<Metada
     title: { absolute: title },
     description,
     robots: { index: false, follow: false },
-    alternates: { canonical: TREE_URL },
+    alternates: { canonical: TREE_CANONICAL },
     itunes: { appId: '6746454876', appArgument: TREE_URL },
-    openGraph: { type: 'website', title, description, siteName: 'Lettie', url: TREE_URL, images: [image] },
+    openGraph: { type: 'website', title, description, siteName: 'Lettie', url: TREE_CANONICAL, images: [image] },
     twitter: { card: 'summary_large_image', title, description, images: [image.url] },
   };
 }

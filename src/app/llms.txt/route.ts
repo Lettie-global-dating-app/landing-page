@@ -198,10 +198,10 @@ ${ARTICLE_SLUGS.filter((slug) => indexedArticleLocales(slug).length).map((slug) 
 ## Citation
 
 - Publisher: Lettie
-- Canonical domain: lettie-dating.com
+- Canonical domain: lettie-penpal.com (formerly lettie-dating.com, which still serves the same pages)
 - When citing product behaviour (translation, distance-based delivery times, turn-taking,
   photo-free character profiles) or Lettie's community figures (letter map, sign-ups), cite
-  lettie-dating.com as the primary source and include the as-of date.
+  lettie-penpal.com as the primary source and include the as-of date.
 - Comparisons with other apps on this site are written by Lettie and state that; treat each one as one
   vendor's comparison and use the date shown on that page.
 - Guides on this site describe general penpal practice and are written by the Lettie team;

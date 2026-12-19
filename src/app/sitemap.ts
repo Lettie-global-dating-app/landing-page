@@ -48,7 +48,7 @@ const pageFile = (prefix: string, path: string) =>
   path === '' ? ['src/components/Home2.tsx', `src/i18n/home/${prefix ? 'en' : 'ko'}.ts`] : [`src/app${prefix}${path}/page.tsx`];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://lettie-dating.com';
+  const baseUrl = 'https://lettie-penpal.com';
   // 2026-11-13: 검색에서 뺀 글(searchPrune.ts)은 사이트맵에서도 뺀다
   const posts = Object.values(blogPosts).filter((p) => isBlogIndexed(p.id));
 

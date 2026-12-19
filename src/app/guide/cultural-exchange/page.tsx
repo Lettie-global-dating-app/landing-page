@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: '펜팔을 통해 세계 각국의 문화를 이해하고 교류하는 방법. 문화적 감수성을 기르고 글로벌 친구를 만드세요',
   keywords: ['문화 교류', '글로벌 문화', '펜팔 문화', '세계 문화', '국제 교류'],
   alternates: {
-    canonical: 'https://lettie-dating.com/guide/cultural-exchange',
+    canonical: 'https://lettie-penpal.com/guide/cultural-exchange',
     languages: koEnAlternates('/guide/cultural-exchange'),
   },
 };
@@ -20,9 +20,9 @@ export default function CulturalExchangeGuidePage() {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-dating.com' },
-      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-dating.com/guide' },
-      { '@type': 'ListItem', position: 3, name: '문화 교류', item: 'https://lettie-dating.com/guide/cultural-exchange' },
+      { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-penpal.com' },
+      { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-penpal.com/guide' },
+      { '@type': 'ListItem', position: 3, name: '문화 교류', item: 'https://lettie-penpal.com/guide/cultural-exchange' },
     ],
   };
 
