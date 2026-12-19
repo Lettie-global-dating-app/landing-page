@@ -1,6 +1,6 @@
 import Link from 'next/link';
+import { ArticleEnd, ArticleHeader } from '@/components/night/ArticleChrome';
 import { faqAlternates } from '@/data/localizedFaq';
-import Image from 'next/image';
 import { ChevronDown, HelpCircle, Mail, Shield, Globe, Users } from 'lucide-react';
 import { Metadata } from 'next';
 
@@ -156,30 +156,10 @@ export default function FAQPage() {
       />
 
       {/* Header */}
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
-        <header className="container mx-auto px-4 py-6">
-          <nav className="flex items-center justify-between md:pr-40">
-            <Link href="/" className="flex items-center space-x-3">
-              <div className="w-10 h-10">
-                <Image
-                  src="/lettie-icon.png"
-                  alt="Lettie 앱 아이콘"
-                  className="w-10 h-10 rounded-2xl"
-                  width={40}
-                  height={40}
-                  priority
-                />
-              </div>
-              <span className="text-2xl font-bold text-gray-800">Lettie</span>
-            </Link>
-            <div className="hidden md:flex items-center space-x-8">
-              <Link href="/" className="text-gray-600 hover:text-blue-500 transition-colors">홈</Link>
-              <Link href="/blog" className="text-gray-600 hover:text-blue-500 transition-colors">블로그</Link>
-              <Link href="/faq" className="text-blue-500 font-semibold">FAQ</Link>
-              <Link href="/guide" className="text-gray-600 hover:text-blue-500 transition-colors">가이드</Link>
-            </div>
-          </nav>
-        </header>
+      <div className="lt min-h-screen">
+        {/* 2026-12-20 리디자인: 홈과 같은 밤하늘 머리, 내용은 편지지 한 장 */}
+        <ArticleHeader lang="ko" />
+        <div className="lt-wrap max-w-[1160px] pt-4"><div className="lt-sheet overflow-hidden">
 
         {/* Hero Section */}
         <section className="container mx-auto px-4 py-16 text-center">
@@ -287,6 +267,8 @@ export default function FAQPage() {
             </div>
           </div>
         </section>
+      </div></div>
+        <ArticleEnd lang="ko" />
       </div>
     </>
   );

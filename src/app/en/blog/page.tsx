@@ -1,6 +1,6 @@
 import Link from 'next/link';
+import { ArticleEnd, ArticleHeader } from '@/components/night/ArticleChrome';
 import { koEnAlternates } from '@/i18n/config';
-import Image from 'next/image';
 import { Calendar, Clock, ArrowRight, Mail, Feather, Globe } from 'lucide-react';
 import { blogPosts as blogPostsData } from '@/data/blogPosts';
 
@@ -29,39 +29,10 @@ const blogPosts = Object.values(blogPostsData)
 
 export default function BlogPage() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="container mx-auto px-4 py-6">
-        <nav className="flex items-center justify-between md:pr-40">
-          <Link href="/en" className="flex items-center space-x-3">
-            <div className="w-10 h-10">
-              <Image
-                src="/lettie-icon.png"
-                alt="Lettie app icon"
-                className="w-10 h-10 rounded-2xl"
-                width={40}
-                height={40}
-                priority
-              />
-            </div>
-            <span className="text-2xl font-bold text-foreground">Lettie</span>
-          </Link>
-          <div className="hidden md:flex items-center space-x-8">
-            <Link href="/en/blog" className="text-primary font-semibold">Blog</Link>
-            <Link href="/en/faq" className="text-muted-foreground hover:text-primary transition-colors">FAQ</Link>
-            <Link href="/en/guide" className="text-muted-foreground hover:text-primary transition-colors">Guide</Link>
-            <Link href="/en/penpal-app" className="text-muted-foreground hover:text-primary transition-colors">About</Link>
-            <a
-              href={appStoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-primary text-primary-foreground px-6 py-2 rounded-full hover:bg-primary-dark transition-colors"
-            >
-              Download
-            </a>
-          </div>
-        </nav>
-      </header>
+    <div className="lt min-h-screen">
+      {/* 2026-12-20 리디자인: 홈과 같은 밤하늘 머리, 내용은 편지지 한 장 */}
+        <ArticleHeader lang="en" />
+        <div className="lt-wrap max-w-[1160px] pt-4"><div className="lt-sheet overflow-hidden">
 
       {/* Hero Section */}
       <section className="relative container mx-auto px-4 py-24 md:py-32 text-center overflow-hidden">
@@ -228,6 +199,8 @@ export default function BlogPage() {
           </div>
         </div>
       </section>
-    </div>
+    </div></div>
+        <ArticleEnd lang="en" />
+      </div>
   );
 }

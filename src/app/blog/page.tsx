@@ -1,8 +1,7 @@
 import Link from 'next/link';
+import { ArticleEnd, ArticleHeader } from '@/components/night/ArticleChrome';
 import { koEnAlternates } from '@/i18n/config';
-import Image from 'next/image';
 import { Calendar, Clock, ArrowRight, Mail, Feather, Globe } from 'lucide-react';
-import MobileMenu from '@/components/MobileMenu';
 
 export const metadata = {
   alternates: {
@@ -18,43 +17,12 @@ const blogPosts = Object.values(blogPostsData).sort((a, b) => {
 });
 
 export default function BlogPage() {
-  const appStoreUrl = "https://apps.apple.com/kr/app/%EB%A0%88%ED%8B%B0/id6746454876";
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="container mx-auto px-4 py-6">
-        <nav className="flex items-center justify-between md:pr-40">
-          <Link href="/" className="flex items-center space-x-3">
-            <div className="w-10 h-10">
-              <Image
-                src="/lettie-icon.png"
-                alt="Lettie 앱 아이콘"
-                className="w-10 h-10 rounded-2xl"
-                width={40}
-                height={40}
-                priority
-              />
-            </div>
-            <span className="text-2xl font-bold text-foreground">Lettie</span>
-          </Link>
-          <div className="hidden md:flex items-center space-x-8">
-            <Link href="/#features" className="text-muted-foreground hover:text-primary transition-colors">기능</Link>
-            <Link href="/blog" className="text-primary font-semibold">블로그</Link>
-            <Link href="/guide" className="text-muted-foreground hover:text-primary transition-colors">가이드</Link>
-            <Link href="/faq" className="text-muted-foreground hover:text-primary transition-colors">FAQ</Link>
-            <a
-              href={appStoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-primary text-primary-foreground px-6 py-2 rounded-full hover:bg-primary-dark transition-colors"
-            >
-              다운로드
-            </a>
-          </div>
-          <MobileMenu />
-        </nav>
-      </header>
+    <div className="lt min-h-screen">
+      {/* 2026-12-20 리디자인: 홈과 같은 밤하늘 머리, 내용은 편지지 한 장 */}
+        <ArticleHeader lang="ko" />
+        <div className="lt-wrap max-w-[1160px] pt-4"><div className="lt-sheet overflow-hidden">
 
       {/* Hero Section */}
       <section className="relative container mx-auto px-4 py-24 md:py-32 text-center overflow-hidden">
@@ -215,6 +183,8 @@ export default function BlogPage() {
           </div>
         </div>
       </section>
-    </div>
+    </div></div>
+        <ArticleEnd lang="ko" />
+      </div>
   );
 }

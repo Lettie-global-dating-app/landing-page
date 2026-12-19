@@ -62,20 +62,23 @@
   justify-content: space-between;
   padding: 16px 0 4px;
 }
+/* 사이트 머리(Brand)와 같은 모양 — 아이콘 + 픽셀 글꼴 「Lettie」 (2026-12-20 리디자인) */
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  min-height: 44px;
   color: var(--ink);
   text-decoration: none;
+  font-family: var(--lt-pix, var(--pixel));
   font-weight: 700;
-  font-size: 17px;
-  letter-spacing: -0.2px;
+  font-size: 20px;
+  line-height: 1;
 }
 .brand img {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
 }
 .iconBtnDark {
   width: 40px;
@@ -329,7 +332,8 @@
   margin-top: 12px;
   padding: 0 16px;
   border-radius: 12px;
-  background: var(--seal);
+  /* 사이트 버튼과 같은 인주 빨강 — 흰 글자 대비 4.5:1 이상(옛 #D9473A 는 4.0) */
+  background: #c63d31;
   color: #fff;
   font-size: 16px;
   font-weight: 700;
@@ -486,4 +490,14 @@
   .toast {
     animation: none;
   }
+}
+
+/* ── 사이트 공통 장식 (2026-12-20 리디자인): 카드 끝에 떠 있는 소인, 맨 아래 인사말 띠 ── */
+.mark {
+  float: inline-end;
+  margin: 2px -4px 2px 6px;
+}
+.greet {
+  position: relative;
+  margin-top: 8px;
 }

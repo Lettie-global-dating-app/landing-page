@@ -13,23 +13,24 @@ export default function FeaturedLetters({ letters, total, lang }: { letters: Fea
   const c = FEATURED_COPY[lang] ?? FEATURED_COPY.en
   const s = STRINGS[lang] ?? STRINGS.en
   return (
-    <section id="letters" className="py-20 md:py-24 border-t border-line/60 scroll-mt-20">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <p className="font-mono text-[11px] tracking-[0.3em] text-sand mb-4">{c.eyebrow}</p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 text-balance">{c.title}</h2>
-          <p className="text-lg text-ink2 max-w-2xl mx-auto text-pretty">{c.sub}</p>
+    <section id="letters" className="lt-section scroll-mt-20 border-t border-line/60" aria-labelledby="letters-title">
+      <div className="lt-wrap">
+        {/* 2026-12-20 리디자인: 다른 섹션과 같은 머리(도트 라벨·큰 제목) */}
+        <div className="mb-10 md:mb-12">
+          <p className="lt-label mb-3">{c.eyebrow}</p>
+          <h2 id="letters-title" className="text-[2rem] leading-[1.15] sm:text-4xl md:text-[2.75rem] font-extrabold tracking-[-0.025em] text-paper text-balance">{c.title}</h2>
+          <p className="mt-3 text-[17px] md:text-lg text-ink2 leading-relaxed max-w-2xl text-pretty">{c.sub}</p>
         </div>
         {/* 편지가 몇 통 안 될 때도 가운데로 모이고, 카드는 글 길이만큼만 (밑이 비지 않게) */}
-        <ul className="flex flex-wrap justify-center items-start gap-6 max-w-6xl mx-auto">
+        <ul className="columns-1 sm:columns-2 lg:columns-3 gap-5">
           {letters.map((l, i) => {
             const place = countryName(l.countryCode, lang)
             const who = place ? fill(s.anonName, { place }) : 'Lettie'
             return (
-              <li key={l.token} className="w-full sm:w-[340px]">
+              <li key={l.token} className={`break-inside-avoid mb-5 ${i >= 4 ? "hidden sm:block" : ""}`}>
                 <a
                   href={`/open/letter/${l.token}`}
-                  className="paper-card group relative flex flex-col p-6 md:p-7 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sand"
+                  className="lt-paper group relative flex flex-col p-6 md:p-7 transition-colors hover:bg-[#FBF4E4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sand"
                 >
                   {l.stamp && (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -46,7 +47,7 @@ export default function FeaturedLetters({ letters, total, lang }: { letters: Fea
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={l.imageUrl} alt="" loading="lazy" className="mt-5 w-full aspect-[4/3] object-cover rounded-md" />
                   )}
-                  <span className="pt-6 inline-flex items-center gap-1 font-semibold text-coral group-hover:gap-2 transition-all">
+                  <span className="pt-6 inline-flex items-center gap-1 font-bold text-[#B23A2F]">
                     {c.read} <span aria-hidden>→</span>
                   </span>
                 </a>
@@ -55,8 +56,8 @@ export default function FeaturedLetters({ letters, total, lang }: { letters: Fea
           })}
         </ul>
         {/* 편지 쪽(/letters · /en/letters)에 동의 편지 전부가 전문·번역과 함께 있다 (2026-11-23) */}
-        <div className="mt-12 text-center">
-          <Link href={lettersPath(lang)} className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-semibold text-paper hover:border-paper/40 hover:bg-sky2/50 transition-colors">
+        <div className="mt-10">
+          <Link href={lettersPath(lang)} className="lt-btn lt-btn-ghost">
             {fill(c.all ?? FEATURED_COPY.en.all!, { n: String(total) })} <span aria-hidden>→</span>
           </Link>
         </div>
