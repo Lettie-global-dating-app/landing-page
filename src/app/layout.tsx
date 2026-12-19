@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     default: "Lettie 레티 — 지구본 위를 날아가는 편지, 70개 넘는 언어 펜팔 앱",
     template: "%s | Lettie"
   },
-  description: "편지가 지구본 위를 날아가 거리만큼 걸려 도착하는 펜팔 앱. 남이 띄운 편지를 주워 읽고 70개 넘는 언어로 번역해 답장하세요. 사진 대신 캐릭터, 나라마다 우표. iOS·Android 무료.",
+  description: "편지가 지구본 위를 날아가 거리만큼 걸려 도착하는 펜팔 앱. 남이 띄운 편지를 주워 읽고 70개 넘는 언어로 번역해 답장하세요. 사진 대신 캐릭터, 나라 우표 모으기. iOS·Android 무료.",
   keywords: [
     "편지", "펜팔", "펜팔앱", "편지앱", "글로벌 펜팔", "글로벌 친구", "글로벌", "친구", "소통", "문화교류", "외국인친구", "언어교환",
     "글로벌친구", "해외친구", "문화체험", "Lettie", "레티",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     siteName: "Lettie",
     // 루트를 그대로 공유하는 해외 사용자를 위해 제목은 한·영을 같이 쓴다. 언어별 링크(/en, /es …)는 각자 자기 언어로 뜬다.
     title: "Lettie 레티 — 오늘 쓴 편지는 내일 도착합니다 | A letter you write today lands tomorrow",
-    description: "편지가 지구본 위를 날아가 거리만큼 걸려 도착하는 펜팔 앱. 남이 띄운 편지를 주워 읽고 70개 넘는 언어로 번역해 답장하세요. 사진 대신 캐릭터, 나라마다 우표. iOS·Android 무료.",
+    description: "편지가 지구본 위를 날아가 거리만큼 걸려 도착하는 펜팔 앱. 남이 띄운 편지를 주워 읽고 70개 넘는 언어로 번역해 답장하세요. 사진 대신 캐릭터, 나라 우표 모으기. iOS·Android 무료.",
     images: [
       {
         url: "/og/ko.png",
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     creator: "@lettie_app",
     // 루트를 그대로 공유하는 해외 사용자를 위해 제목은 한·영을 같이 쓴다. 언어별 링크(/en, /es …)는 각자 자기 언어로 뜬다.
     title: "Lettie 레티 — 오늘 쓴 편지는 내일 도착합니다 | A letter you write today lands tomorrow",
-    description: "편지가 지구본 위를 날아가 거리만큼 걸려 도착하는 펜팔 앱. 남이 띄운 편지를 주워 읽고 70개 넘는 언어로 번역해 답장하세요. 사진 대신 캐릭터, 나라마다 우표. iOS·Android 무료.",
+    description: "편지가 지구본 위를 날아가 거리만큼 걸려 도착하는 펜팔 앱. 남이 띄운 편지를 주워 읽고 70개 넘는 언어로 번역해 답장하세요. 사진 대신 캐릭터, 나라 우표 모으기. iOS·Android 무료.",
     images: ["/og/ko.png"],
   },
 

@@ -39,7 +39,7 @@ export const es: HomeCopy = {
   cmpHead: ['', 'Lettie', 'Slowly'],
   cmpRows: [
     ['Primera carta', 'Recoges cartas que otros lanzaron (Descubrir)', 'Emparejar por intereses · cartas abiertas'],
-    ['Traducción', 'Dentro de la app, un toque, más de 70 idiomas, gratis', 'Herramientas externas o función de pago'],
+    ['Traducción', `Dentro de la app, un toque, más de 70 idiomas. ${FACTS.translateFreePerDay} gratis al día, ilimitadas con Plus`, 'Que sepamos, no viene integrada (se usan traductores externos)'],
     ['Perfil', 'Personaje pixelado; el tuyo desde una foto o palabras', 'Creador de avatares'],
     ['Presentaciones', 'Unas pocas tarjetas al día', 'No hay (búsqueda de amigos)'],
     ['Sellos', 'Sellos pintados al momento al dibujarlos + 103 sellos de países, para pegar en tus cartas', 'Colección de sellos por país'],
@@ -48,9 +48,9 @@ export const es: HomeCopy = {
   cmpNote: 'Basado en información pública a septiembre de 2026. Slowly es una app estupenda: prueba las dos y quédate con la que te encaje.',
   faqTitle: 'Preguntas frecuentes',
   faqs: [
-    { q: '¿Lettie es gratis?', a: 'Sí. Escribir, recoger cartas, traducir y los dieciséis personajes básicos son gratis. Las gemas solo sirven para extras como sacar sellos, sellos de países, más sobres o dibujar tu propio personaje.' },
+    { q: '¿Lettie es gratis?', a: `Sí. Escribir, recoger cartas y los dieciséis personajes básicos son gratis, y también ${FACTS.translateFreePerDay} traducciones de cartas al día (ilimitadas con Lettie Plus). Las gemas solo sirven para extras como sacar sellos, sellos de países, más sobres o dibujar tu propio personaje.` },
     { q: '¿Cuánto tarda en llegar una carta?', a: 'Se calcula con la distancia real entre dos ciudades. De una a dos horas dentro del país, unas horas hasta un país vecino y casi un día hasta el otro lado del mundo. Mientras esperas puedes ver el sobre en el globo.' },
-    { q: '¿Puedo tener un amigo por carta sin hablar su idioma?', a: 'Sí. Cada carta tiene un botón de traducir que traduce el texto justo donde está, y con otro toque vuelve al original. Con más de 70 idiomas, tú escribes en el tuyo y la otra persona lee en el suyo.' },
+    { q: '¿Puedo tener un amigo por carta sin hablar su idioma?', a: 'Sí. Cada carta tiene un botón de traducir que traduce la carta a tu idioma justo donde está, y con otro toque ves el original. Con más de 70 idiomas, tú escribes en el tuyo y la otra persona lee en el suyo.' },
     { q: '¿Cómo conozco a alguien sin fotos?', a: 'El perfil es un personaje pixelado, unos intereses y las propias cartas. Con una foto o unas palabras sobre tu aspecto dibujamos un personaje con el mismo estilo (no guardamos la foto). Sabes cómo piensa alguien antes de saber cómo es.' },
   ],
   blogTitle: 'Para leer',

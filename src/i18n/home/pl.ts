@@ -39,7 +39,7 @@ export const pl: HomeCopy = {
   cmpHead: ['', 'Lettie', 'Slowly'],
   cmpRows: [
     ['Pierwszy list', 'Podnosisz listy wypuszczone przez innych (Odkryj)', 'Dopasowanie według zainteresowań · listy otwarte'],
-    ['Tłumaczenie', 'W aplikacji, jednym dotknięciem, ponad 70 języków, bezpłatnie', 'Narzędzia zewnętrzne lub funkcja płatna'],
+    ['Tłumaczenie', `W aplikacji, jednym dotknięciem, ponad 70 języków. ${FACTS.translateFreePerDay} dziennie bezpłatnie, bez limitu z Plus`, 'O ile wiemy, nie jest wbudowane (używa się zewnętrznych tłumaczy)'],
     ['Profil', 'Pikselowa postać; twoja ze zdjęcia lub opisu', 'Kreator awatara'],
     ['Przedstawienia', 'Kilka kart przedstawień dziennie', 'Brak (szukanie korespondentów)'],
     ['Znaczki', 'Znaczki malowane na nowo przy każdym losowaniu + 103 znaczki krajowe do przyklejenia na listy', 'Kolekcja znaczków według kraju'],
@@ -48,9 +48,9 @@ export const pl: HomeCopy = {
   cmpNote: 'Na podstawie informacji publicznych z września 2026. Slowly to świetna aplikacja — wypróbuj obie i zostań przy tej, która ci pasuje.',
   faqTitle: 'Najczęstsze pytania',
   faqs: [
-    { q: 'Czy Lettie jest bezpłatne?', a: 'Tak. Pisanie, podnoszenie listów, tłumaczenie i szesnaście podstawowych postaci — wszystko to jest bezpłatne. Klejnoty są tylko do dodatków, takich jak losowanie znaczków, znaczki krajów czy narysowanie własnej postaci.' },
+    { q: 'Czy Lettie jest bezpłatne?', a: `Tak. Pisanie, podnoszenie listów i szesnaście podstawowych postaci są bezpłatne, tak samo jak ${FACTS.translateFreePerDay} tłumaczenia listów dziennie (bez limitu z Lettie Plus). Klejnoty są tylko do dodatków, takich jak losowanie znaczków, znaczki krajów czy narysowanie własnej postaci.` },
     { q: 'Jak długo list dociera?', a: 'Zależy to od odległości między dwoma krajami. Od jednej do dwóch godzin w obrębie kraju, kilka godzin do sąsiedniego, blisko doby na drugi koniec świata. Czekając, możesz śledzić kopertę na globusie.' },
-    { q: 'Czy mogę mieć korespondenta, nie znając jego języka?', a: 'Tak. Każdy list ma przycisk tłumaczenia, który tłumaczy tekst w tym samym miejscu, a kolejne dotknięcie przywraca oryginał. Dzięki ponad 70 językom piszesz w swoim, a druga osoba czyta w swoim.' },
+    { q: 'Czy mogę mieć korespondenta, nie znając jego języka?', a: 'Tak. Każdy list ma przycisk tłumaczenia, który tłumaczy list na twój język w tym samym miejscu, a kolejne dotknięcie pokazuje oryginał. Dzięki ponad 70 językom piszesz w swoim, a druga osoba czyta w swoim.' },
     { q: 'Jak poznać kogoś bez zdjęć?', a: 'Profil to pikselowa postać, kilka zainteresowań i same listy. Z selfie lub kilku słów o twoim wyglądzie może powstać postać w tym samym stylu (zdjęcie nie jest zachowywane). Poznajesz sposób myślenia drugiej osoby, zanim poznasz jej wygląd.' },
   ],
   blogTitle: 'Do czytania',

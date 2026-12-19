@@ -39,7 +39,7 @@ export const it: HomeCopy = {
   cmpHead: ['', 'Lettie', 'Slowly'],
   cmpRows: [
     ['Prima lettera', 'Raccogli lettere lanciate da altri (Scopri)', 'Abbinamento per interessi · lettere aperte'],
-    ['Traduzione', 'Nell’app, un tocco, oltre 70 lingue, gratis', 'Strumenti esterni o funzione a pagamento'],
+    ['Traduzione', `Nell’app, un tocco, oltre 70 lingue. ${FACTS.translateFreePerDay} al giorno gratis, illimitate con Plus`, 'Per quanto ne sappiamo non è integrata (si usano traduttori esterni)'],
     ['Profilo', 'Personaggio pixel; il tuo da una foto o da parole', 'Editor di avatar'],
     ['Presentazioni', 'Poche carte al giorno', 'Nessuna (ricerca di corrispondenti)'],
     ['Francobolli', 'Francobolli dipinti sul momento a ogni pesca + 103 francobolli di paesi, da attaccare alle lettere', 'Collezione di francobolli per paese'],
@@ -48,9 +48,9 @@ export const it: HomeCopy = {
   cmpNote: 'In base a informazioni pubbliche a settembre 2026. Slowly è un’ottima app: provale entrambe e tieni quella che fa per te.',
   faqTitle: 'Domande frequenti',
   faqs: [
-    { q: 'Lettie è gratis?', a: 'Sì. Scrivere, raccogliere lettere, tradurre e i sedici personaggi base sono gratis. Le gemme servono solo per gli extra: pesca di francobolli, francobolli dei paesi o il disegno del tuo personaggio.' },
+    { q: 'Lettie è gratis?', a: `Sì. Scrivere, raccogliere lettere e i sedici personaggi base sono gratis, come le ${FACTS.translateFreePerDay} traduzioni di lettere al giorno (illimitate con Lettie Plus). Le gemme servono solo per gli extra: pesca di francobolli, francobolli dei paesi o il disegno del tuo personaggio.` },
     { q: 'Quanto ci mette una lettera ad arrivare?', a: 'Si calcola sulla distanza reale tra due città. Da una a due ore nello stesso paese, qualche ora verso un paese vicino, quasi un giorno per l’altra parte del mondo. Mentre aspetti vedi la busta sul mappamondo.' },
-    { q: 'Posso avere un amico di penna senza parlare la sua lingua?', a: 'Sì. Ogni lettera ha un pulsante per tradurre che traduce il testo proprio lì dov’è, e con un altro tocco torni all’originale. Con oltre 70 lingue, tu scrivi nella tua e l’altro legge nella sua.' },
+    { q: 'Posso avere un amico di penna senza parlare la sua lingua?', a: 'Sì. Ogni lettera ha un pulsante per tradurre che traduce la lettera nella tua lingua proprio lì dov’è, e con un altro tocco vedi l’originale. Con oltre 70 lingue, tu scrivi nella tua e l’altro legge nella sua.' },
     { q: 'Come conosco qualcuno senza foto?', a: 'Un profilo è un personaggio pixel, qualche interesse e le lettere stesse. Da una foto o poche parole sul tuo aspetto disegniamo un personaggio nello stesso stile (la foto non viene conservata). Scopri come pensa una persona prima di sapere com’è fatta.' },
   ],
   blogTitle: 'Da leggere',

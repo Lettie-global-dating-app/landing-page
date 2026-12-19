@@ -39,7 +39,7 @@ export const tr: HomeCopy = {
   cmpHead: ['', 'Lettie', 'Slowly'],
   cmpRows: [
     ['İlk mektup', 'Yabancıların bıraktığı mektupları al (Keşfet)', 'İlgi alanına göre eşleşme · açık mektuplar'],
-    ['Çeviri', 'Uygulama içinde, bir dokunuş, 70’ten fazla dil, ücretsiz', 'Dış araçlar veya ücretli özellik'],
+    ['Çeviri', `Uygulama içinde, bir dokunuş, 70’ten fazla dil. Günde ${FACTS.translateFreePerDay} ücretsiz, Plus ile sınırsız`, 'Bildiğimiz kadarıyla yerleşik değil (insanlar dış çeviri araçları kullanıyor)'],
     ['Profil', 'Piksel karakter; fotoğraf veya kelimelerden kendi karakterin', 'Avatar oluşturucu'],
     ['Tanışma', 'Günde birkaç tanışma kartı', 'Yok (mektup arkadaşı arama)'],
     ['Pullar', 'Her çekilişte baştan boyanan pullar + 103 ülke pulu, mektuplara yapıştırılır', 'Ülke bazlı pul koleksiyonu'],
@@ -48,7 +48,7 @@ export const tr: HomeCopy = {
   cmpNote: "Eylül 2026 itibarıyla kamuya açık bilgilere dayanır. Slowly da güzel bir uygulama — ikisini de dene, sana uyanı kullan.",
   faqTitle: 'Sorulan sorular',
   faqs: [
-    { q: 'Lettie ücretsiz mi?', a: 'Evet. Mektup yazmak, mektup almak, çeviri ve on altı temel karakter; hepsi ücretsiz. Elmaslar sadece pul çekilişi, ülke pulları veya kendi karakterini çizdirmek gibi ekstralar için.' },
+    { q: 'Lettie ücretsiz mi?', a: `Evet. Mektup yazmak, mektup almak ve on altı temel karakter ücretsiz; günde ${FACTS.translateFreePerDay} mektup çevirisi de öyle (Lettie Plus ile sınırsız). Elmaslar sadece pul çekilişi, ülke pulları veya kendi karakterini çizdirmek gibi ekstralar için.` },
     { q: 'Bir mektup ulaşmak için ne kadar sürer?', a: 'İki ülke arasındaki mesafeden hesaplanır. Aynı ülke içinde bir iki saat, komşu bir ülkeye birkaç saat, dünyanın diğer ucuna yaklaşık bir gün. Beklerken zarfı kürede izleyebilirsin.' },
     { q: 'Dilini bilmediğim biriyle mektuplaşabilir miyim?', a: 'Evet. Her mektupta bir çeviri düğmesi var; metin olduğu yerde çevrilir ve bir dokunuşla orijinale döner. 70’ten fazla dille, sen kendi dilinde yazarsın, karşı taraf kendi dilinde okur.' },
     { q: 'Fotoğraf olmadan birini nasıl tanırım?', a: 'Profil bir piksel karakter, birkaç ilgi alanı ve mektupların kendisidir. Bir selfie veya görünümünle ilgili birkaç kelime aynı stilde bir karaktere dönüşebilir (fotoğraf saklanmaz). Birinin neye benzediğinden önce nasıl düşündüğünü öğrenirsin.' },

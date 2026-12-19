@@ -11,7 +11,7 @@ const TITLE = 'Real Pen Pal Letters from Around the World | Lettie';
 const DESC = "Real letters people on Lettie wrote to strangers, shared word for word with permission and without names, with Lettie's translation for other languages.";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const letters = await fetchSiteLetters();
+  const letters = await fetchSiteLetters({ strict: true });
   return {
     title: { absolute: TITLE },
     description: DESC,
@@ -22,5 +22,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  return <LettersPage lang="en" letters={await fetchSiteLetters()} />;
+  return <LettersPage lang="en" letters={await fetchSiteLetters({ strict: true })} />;
 }

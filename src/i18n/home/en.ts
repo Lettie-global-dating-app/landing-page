@@ -39,7 +39,7 @@ export const en: HomeCopy = {
   cmpHead: ['', 'Lettie', 'Slowly'],
   cmpRows: [
     ['First letter', 'Pick up letters strangers released (Discover)', 'Interest matching · open letters'],
-    ['Translation', `In-app, one tap, 70+ languages. ${FACTS.translateFreePerDay} a day free, unlimited with Plus`, 'External tools or a paid feature'],
+    ['Translation', `In-app, one tap, 70+ languages. ${FACTS.translateFreePerDay} a day free, unlimited with Plus`, 'Not built in as far as we can tell (people use outside translators)'],
     ['Profile', 'Pixel character; yours drawn from a photo or words', 'Avatar builder'],
     ['Introductions', 'A few introduction cards a day', 'None (pen-pal search)'],
     ['Stamps', 'Stamps painted fresh for each draw + 103 country stamps, stick them on letters', 'Per-country stamp collecting'],

@@ -17,7 +17,7 @@ Lettie imejengwa juu ya wazo rahisi: barua inapaswa kusafiri. Badala ya ujumbe w
 |---|---|
 | Uwasilishaji kwa umbali | Barua huruka juu ya dunia na kufika ndani ya saa 1 hadi 24, kulingana na umbali kati ya nchi mbili |
 | Gundua (Discover) | Bahasha tatu mpya za barua kutoka watu wasiowajua zinakaribia kwako kila siku bila malipo; tazama tangazo kupata zaidi |
-| Tafsiri | Kitufe cha tafsiri kwenye kila barua, lugha zaidi ya 70, bila malipo, na maandishi hutafsiriwa palepale yalipo |
+| Tafsiri | Kitufe cha tafsiri kwenye kila barua, lugha zaidi ya 70, tafsiri 3 za bure kila siku na bila kikomo ukiwa na Lettie Plus; maandishi hutafsiriwa palepale yalipo na mgusa mwingine hurudisha asili |
 | Wasifu | Chagua mhusika wa pikseli badala ya picha (wahusika 16 wa msingi bila malipo), au tengeneza mhusika wako kutoka selfie au maneno machache ya maelezo (picha haihifadhiwi) |
 | Stempu | Nchi unazobadilishana nazo barua hupakwa rangi kwenye dunia yako; stempu ya nchi huingia kwenye pasipoti baada ya barua zisizopungua 5 kwa jumla (angalau 2 kutoka kwako na 2 kutoka kwao) |
 | Kadi za utangulizi | Kadi chache za utangulizi kila siku, hakuna kusogeza, hakuna alama |
@@ -28,9 +28,9 @@ Muda wa uwasilishaji unategemea umbali kati ya vituo vya nchi mbili. Ndani ya nc
 
 ## Kinachokuwa bure na kinachokuwa cha hiari
 
-Kuandika, kusoma, na kujibu barua ni bure, kama vile tafsiri ya lugha zaidi ya 70, na wahusika 16 wa msingi. Gundua inakupa bahasha tatu mpya bila malipo kila siku, na unaweza kutazama tangazo kupata zaidi.
+Kuandika, kusoma, na kujibu barua ni bure, kama vile tafsiri 3 za barua kila siku (lugha zaidi ya 70), na wahusika 16 wa msingi. Gundua inakupa bahasha tatu mpya bila malipo kila siku, na unaweza kutazama tangazo kupata zaidi.
 
-Almasi (gems) za hiari zinafungua vitu vya ziada: michezo ya kubahatisha stempu, stempu za nchi, na mhusika wa pili wa ziada. Usajili wa Lettie Plus hukuruhusu kuendelea kuandika bila kusubiri jibu. Hakuna kipengele hicho kinachohitajika kuandika barua na kufahamiana na watu wapya — ni ziada tu kwa wale wanaotaka zaidi.
+Almasi (gems) za hiari zinafungua vitu vya ziada: michezo ya kubahatisha stempu, stempu za nchi, na mhusika wa pili wa ziada. Usajili wa Lettie Plus hufanya tafsiri kuwa bila kikomo na hukuruhusu kuendelea kuandika bila kusubiri jibu. Hakuna kipengele hicho kinachohitajika kuandika barua na kufahamiana na watu wapya — ni ziada tu kwa wale wanaotaka zaidi.
 
 ## Hakuna sheria maalum ya wakati wa kubadilishana mawasiliano
 
@@ -42,7 +42,7 @@ Programu hii inafaa watu wanaopenda mdundo wa kuandika barua, wanaotaka kufahami
     faqs: [
       {
         q: 'Je Lettie ni bure?',
-        a: 'Ndiyo. Kuandika, kusoma, na kujibu barua, tafsiri ya lugha zaidi ya 70, na wahusika 16 wa msingi ni bure kwenye iOS na Android. Almasi za hiari huongeza vitu vya ziada kama michezo ya kubahatisha stempu, stempu za nchi, na kuchorewa mhusika wako mwenyewe; kwa usajili wa Lettie Plus unaweza kuendelea kuandika bila kusubiri jibu.',
+        a: 'Ndiyo. Kuandika, kusoma, na kujibu barua, tafsiri 3 za barua kila siku, na wahusika 16 wa msingi ni bure kwenye iOS na Android. Almasi za hiari huongeza vitu vya ziada kama michezo ya kubahatisha stempu, stempu za nchi, na kuchorewa mhusika wako mwenyewe; kwa usajili wa Lettie Plus tafsiri huwa bila kikomo na unaweza kuendelea kuandika bila kusubiri jibu.',
       },
       {
         q: 'Naweza kupakua Lettie wapi?',
@@ -54,11 +54,11 @@ Programu hii inafaa watu wanaopenda mdundo wa kuandika barua, wanaotaka kufahami
       },
       {
         q: 'Je, lazima niongee Kiingereza kutumia Lettie?',
-        a: 'Hapana. Kila barua ina kitufe cha tafsiri kinachofunika lugha zaidi ya 70, na mbofyo mmoja hutafsiri maandishi palepale yalipo (mbofyo mwingine unarudisha asili) — hivyo unaweza kuandika kwa lugha yako mwenyewe.',
+        a: 'Hapana. Kila barua ina kitufe cha tafsiri kinachofunika lugha zaidi ya 70 (tafsiri 3 za bure kila siku, bila kikomo ukiwa na Lettie Plus), na mbofyo mmoja hutafsiri maandishi palepale yalipo (mbofyo mwingine unarudisha asili) — hivyo unaweza kuandika kwa lugha yako mwenyewe.',
       },
       {
         q: 'Lettie inatofautiana na Slowly jinsi gani?',
-        a: 'Programu zote mbili zinawasilisha barua kwa umbali. Lettie inaongeza kuokota barua za watu wasiowajua (Gundua), tafsiri ya ndani ya programu ya bure ya lugha zaidi ya 70, na wahusika wa pikseli waliotengenezwa kutoka picha au maelezo.',
+        a: 'Programu zote mbili zinawasilisha barua kwa umbali. Lettie inaongeza kuokota barua za watu wasiowajua (Gundua), tafsiri ndani ya barua ya lugha zaidi ya 70 (3 za bure kila siku), na wahusika wa pikseli waliotengenezwa kutoka picha au maelezo.',
       },
     ],
   },

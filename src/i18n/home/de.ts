@@ -39,7 +39,7 @@ export const de: HomeCopy = {
   cmpHead: ['', 'Lettie', 'Slowly'],
   cmpRows: [
     ['Erster Brief', 'Du hebst Briefe auf, die andere losgelassen haben (Entdecken)', 'Interessen-Matching · offene Briefe'],
-    ['Übersetzung', 'In der App, ein Tipp, über 70 Sprachen, kostenlos', 'Externe Tools oder Bezahlfunktion'],
+    ['Übersetzung', `In der App, ein Tipp, über 70 Sprachen. ${FACTS.translateFreePerDay} am Tag kostenlos, unbegrenzt mit Plus`, 'Soweit wir wissen nicht integriert (man nutzt externe Übersetzer)'],
     ['Profil', 'Pixel-Charakter; deiner aus Foto oder Worten', 'Avatar-Baukasten'],
     ['Vorstellungen', 'Ein paar Karten am Tag', 'Keine (Brieffreund-Suche)'],
     ['Briefmarken', 'Frisch gemalte Briefmarken bei jedem Ziehen + 103 Länder-Briefmarken, kleb sie auf deine Briefe', 'Markensammlung pro Land'],
@@ -48,9 +48,9 @@ export const de: HomeCopy = {
   cmpNote: 'Nach öffentlichen Informationen, Stand September 2026. Slowly ist eine schöne App – probier beide und behalte die, die passt.',
   faqTitle: 'Häufige Fragen',
   faqs: [
-    { q: 'Ist Lettie kostenlos?', a: 'Ja. Schreiben, Briefe aufheben, Übersetzen und die sechzehn Basis-Charaktere sind kostenlos. Edelsteine braucht man nur für Extras wie Markenziehungen, Länder-Marken oder das Zeichnen deines eigenen Charakters.' },
+    { q: 'Ist Lettie kostenlos?', a: `Ja. Schreiben, Briefe aufheben und die sechzehn Basis-Charaktere sind kostenlos, ebenso ${FACTS.translateFreePerDay} Briefübersetzungen am Tag (unbegrenzt mit Lettie Plus). Edelsteine braucht man nur für Extras wie Markenziehungen, Länder-Marken oder das Zeichnen deines eigenen Charakters.` },
     { q: 'Wie lange braucht ein Brief?', a: 'Die Zeit wird aus der echten Entfernung zwischen zwei Städten berechnet. Ein bis zwei Stunden im eigenen Land, ein paar Stunden ins Nachbarland, fast ein Tag ans andere Ende der Welt. Während du wartest, siehst du den Umschlag auf dem Globus.' },
-    { q: 'Geht ein Brieffreund auch ohne dessen Sprache?', a: 'Ja. Jeder Brief hat einen Übersetzen-Knopf, der den Text direkt an Ort und Stelle übersetzt, und mit einem Tipp ist das Original zurück. Mit über 70 Sprachen schreibst du in deiner und der andere liest in seiner.' },
+    { q: 'Geht ein Brieffreund auch ohne dessen Sprache?', a: 'Ja. Jeder Brief hat einen Übersetzen-Knopf, der den Brief direkt an Ort und Stelle in deine Sprache übersetzt; ein zweiter Tipp zeigt das Original. Mit über 70 Sprachen schreibst du in deiner und der andere liest in seiner.' },
     { q: 'Wie lerne ich jemanden ohne Fotos kennen?', a: 'Ein Profil besteht aus einem Pixel-Charakter, ein paar Interessen und den Briefen selbst. Aus einem Foto oder ein paar Worten über dein Aussehen zeichnen wir einen Charakter im selben Stil (das Foto wird nicht gespeichert). Du erfährst, wie jemand denkt, bevor du weißt, wie er aussieht.' },
   ],
   blogTitle: 'Zum Lesen',
