@@ -1508,7 +1508,9 @@ For what to say in the letters after the first one, see [What to Write to a Pen 
         seoTitleEn: 'Letter Etiquette Around the World for Pen Pals',
         description: '나라마다 다른 편지 문화와 인사법을 알아보고, 글로벌 펜팔과 더 깊은 관계를 만들어보세요.',
         descriptionEn: 'Discover different letter cultures and greetings from each country, and build deeper relationships with global penpals.',
-        date: '2025-01-15',
+        date: '2025-09-18',
+        updated: '2026-12-20',
+        updatedEn: '2026-12-20',
         readTime: '7분',
         readTimeEn: '7 min',
         category: '문화',
@@ -1525,7 +1527,7 @@ For what to say in the letters after the first one, see [What to Write to a Pen 
 ## 아시아 지역의 편지 문화
 
 ### 일본
-일본에서는 계절 인사를 중요하게 생각합니다. 여름에는 '서중견문(暑中見舞い)', 겨울에는 '연하장(年賀状)'을 보내는 전통이 있습니다.
+일본에서는 계절 인사를 중요하게 생각합니다. 여름에는 '쇼추미마이(暑中見舞い)', 겨울에는 '연하장(年賀状)'을 보내는 전통이 있습니다.
 
 ### 한국
 한국은 정중한 인사와 안부를 묻는 것으로 편지를 시작합니다. 상대방의 건강과 안녕을 기원하는 마음을 표현하는 것이 중요합니다.
@@ -1536,7 +1538,7 @@ For what to say in the letters after the first one, see [What to Write to a Pen 
 ## 유럽의 편지 전통
 
 ### 영국
-영국은 격식 있는 편지 문화를 가지고 있습니다. 'Dear'로 시작하고 'Yours sincerely' 또는 'Best regards'로 마무리합니다.
+영국은 격식 있는 편지 문화를 가지고 있습니다. 'Dear'로 시작하고 'Yours sincerely' 또는 'Best regards'로 마무리합니다. 펜팔 편지는 이보다 가볍습니다. 레티에서 영어 등 라틴 문자로 쓴 첫 편지 ${LETTER_STATS.openers.latin.n}통 가운데 "Dear"로 시작한 편지는 ${LETTER_STATS.openers.latin.dear}%였고, "Hello"·"Hi"·"Hey"로 시작한 편지가 ${LETTER_STATS.openers.latin.hello + LETTER_STATS.openers.latin.hi + LETTER_STATS.openers.latin.hey}%였습니다([펜팔 편지 통계](/letter-stats)).
 
 ### 프랑스
 프랑스인들은 편지에 감성적이고 시적인 표현을 즐겨 사용합니다. 예술과 문학에 대한 이야기를 나누면 좋은 반응을 얻을 수 있습니다.
@@ -1562,6 +1564,8 @@ For what to say in the letters after the first one, see [What to Write to a Pen 
 ## Lettie로 문화 교류 시작하기
 
 Lettie는 다양한 문화권의 사람들을 연결해줍니다. 서로의 차이를 존중하고 이해하며, 진정한 글로벌 친구를 만들어보세요.
+
+*2026년 12월 20일에 발행일(이 글이 사이트에 처음 실린 2025년 9월 18일)과 일본 여름 안부 엽서의 이름(쇼추미마이)을 바로잡고, 레티 첫 편지의 인사말 통계를 더했습니다.*
     `,
         contentEn: `
 # Understanding Letter Cultures Around the World
@@ -1582,7 +1586,7 @@ In China, red signifies good fortune, so red envelopes or paper are sometimes us
 ## European Letter Traditions
 
 ### United Kingdom
-Britain has a formal letter culture. Letters typically start with 'Dear' and end with 'Yours sincerely' or 'Best regards'.
+Britain has a formal letter culture. Letters typically start with 'Dear' and end with 'Yours sincerely' or 'Best regards'. Pen pal letters are lighter: on Lettie, of ${LETTER_STATS.openers.latin.n} first letters written in English and other Latin-script languages, only ${LETTER_STATS.openers.latin.dear}% opened with "Dear", while ${LETTER_STATS.openers.latin.hello + LETTER_STATS.openers.latin.hi + LETTER_STATS.openers.latin.hey}% opened with "Hello", "Hi" or "Hey" ([pen pal letter statistics](/en/letter-stats)).
 
 ### France
 The French enjoy using emotional and poetic expressions in letters. Discussing art and literature can elicit positive responses.
@@ -1608,6 +1612,8 @@ Brazilians enjoy warm and passionate greetings. They frequently share stories ab
 ## Starting Cultural Exchange with Lettie
 
 Lettie connects people from diverse cultural backgrounds. Respect and understand each other's differences, and create genuine global friendships.
+
+*First published in Korean on September 18, 2025; the English version followed on October 27, 2025. On December 20, 2026 we corrected the publication date and added how first letters on Lettie actually open.*
     `
     },
     'language-exchange-tips': {
