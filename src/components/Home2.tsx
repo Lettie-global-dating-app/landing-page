@@ -24,7 +24,7 @@ import { APP_STORE, PLAY, Brand, Greetings, LanguageMenu, MailboxArt, NightFonts
  * FAQ 는 언어별 페이지가 있으면 그쪽, 없으면 영어. 보이는 FAQ 와 FAQPage JSON-LD 는 같은 배열이다.
  */
 const PRIVACY = 'https://lettie.co.kr/privacy'
-const TERMS = 'https://relic-baboon-412.notion.site/silverithm-13c766a8bb468082b91ddbd2dd6ce45d'
+const TERMS = 'https://lettie.co.kr/privacy#terms'
 
 /** 크리스마스 소원 트리 — 2026-12-27 00:00 KST 에 닫힌다. 웹 트리 글자가 있는 언어에서만 띠를 보인다 */
 const TREE_UNTIL = Date.parse('2026-12-26T15:00:00Z')
