@@ -2,6 +2,9 @@ import { APP_LANGUAGES, FACTS, HOLIDAY_STAMPS, PASSPORT_STATS, PASSPORT_TITLES, 
 import { COMMUNITY, LETTER_MAP } from '@/data/letterMap';
 import { LETTER_ENDINGS, LETTER_LANGS, LETTER_PETS, LETTER_PHOTOS, LETTER_STATS } from '@/data/letterStats';
 
+/** 편지 지도의 나라별 「보내거나 받은 편지」 수 — 글 속 숫자를 정본에서 읽는다. 없는 나라면 빌드가 멈춘다 */
+const mapLetters = (cc: string) => LETTER_MAP.byCountry.find(([c]) => c === cc)![1];
+
 export type BlogPost = {
     id: string;
     title: string;
@@ -3966,6 +3969,7 @@ Start with four short sentences. That's enough.
         descriptionEn: 'Want a pen pal in Korea? Where to find one, what actually makes a good first letter, and the cultural notes worth knowing.',
         date: '2026-07-31',
         updated: '2026-09-30',
+        updatedEn: '2026-12-21',
         readTime: '8분',
         readTimeEn: '8 min',
         category: '문화',
@@ -3989,7 +3993,7 @@ Interest in Korea has outrun the number of people who know how to actually talk 
 
 ## Where Koreans actually are
 
-**Pen pal apps with Korean user bases.** [Lettie](/en/penpal-app) was built in Korea and a large share of its users are Korean, which changes the odds considerably compared to a global platform where Koreans are a small slice. Letters translate across 70+ languages, so you can write in English and they read Korean — useful, since many Korean users are more comfortable reading their own language even when their English is decent.
+**Pen pal apps with Korean user bases.** [Lettie](/en/penpal-app) was built in Korea, and Korea is one of its busiest countries: on the [Lettie letter map](/en/letter-map), people in South Korea sent or received ${mapLetters('KR')} of the ${LETTER_MAP.letters.toLocaleString('en-US')} person-to-person letters counted on ${enDate(LETTER_MAP.asOf)}, third after the United States (${mapLetters('US')}) and India (${mapLetters('IN')}). Letters translate across 70+ languages, so you can write in English and they can read it in Korean — useful, since many Korean users are more comfortable reading their own language even when their English is decent.
 
 **HelloTalk.** Very popular in Korea for language exchange specifically. Expect corrections and study-shaped conversations.
 
@@ -4029,7 +4033,7 @@ But learning even a little changes the tone of the correspondence. Not because t
 - **감사합니다** (gamsahamnida) — thank you
 - **잘 지내세요?** (jal jinaeseyo?) — how have you been?
 
-If you're using an app that shows the original alongside the translation, you'll start absorbing patterns without studying. Seeing 감사합니다 next to "thank you" fifty times does more than a flashcard deck.
+If your app lets you switch between the original and the translation, you'll start absorbing patterns without studying. Seeing 감사합니다 turn into "thank you" fifty times does more than a flashcard deck.
 
 ## Keeping it going
 
@@ -4044,6 +4048,8 @@ Interest in Korea attracts a certain kind of message, and Korean users on these 
 Approach them as a person who happens to live somewhere you're curious about. That's the whole difference.
 
 Write four honest paragraphs about your actual life and ask one real question. That works far more often than anything clever.
+
+*On December 21, 2026 we replaced an unsupported line about how many Lettie users are Korean with counts from the letter map, and reworded the translation tip to match how the app shows translations now: you switch between the original and the translation.*
 `
     },
     'interpals-alternatives': {
