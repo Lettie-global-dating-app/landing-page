@@ -95,6 +95,9 @@ const guideCategories = [
   }
 ];
 
+/** 4단계의 2번 — 화면과 HowTo 구조화 데이터가 같이 쓴다. 레티의 시작은 발견에서 편지 줍기와 하루 몇 장의 소개 카드다 */
+const FIND_PEN_PALS = 'Pick up a letter a stranger released in Discover, or choose someone from the few introduction cards that arrive each day';
+
 const quickTips = [
   {
     title: 'Reply Regularly',
@@ -141,7 +144,8 @@ export default function GuidePage() {
       },
       {
         '@type': 'HowToStep',
-        text: 'Set your interests and languages to find matched pen pals',
+        // 2026-12-22: 발견은 9/27 부터 관심사 순이 아니다(facts.ts) — 화면 2단계와 같은 문장
+        text: FIND_PEN_PALS,
         name: 'Find Pen Pals'
       },
       {
@@ -253,7 +257,7 @@ export default function GuidePage() {
             <div className="space-y-8">
               {[
                 { step: 1, title: 'Set Up Profile', desc: 'Create an attractive profile that expresses yourself', icon: Users },
-                { step: 2, title: 'Find Pen Pals', desc: 'Discover friends worldwide with similar interests', icon: Globe },
+                { step: 2, title: 'Find Pen Pals', desc: FIND_PEN_PALS, icon: Globe },
                 { step: 3, title: 'Write Letters', desc: 'Start a conversation with your heartfelt first letter', icon: Mail },
                 { step: 4, title: 'Build Friendship', desc: 'Become true friends through consistent communication', icon: Heart }
               ].map((item) => {

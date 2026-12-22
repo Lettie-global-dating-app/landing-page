@@ -95,6 +95,9 @@ const guideCategories = [
   }
 ];
 
+/** 4단계의 2번 — 화면과 HowTo 구조화 데이터가 같이 쓴다. 레티의 시작은 발견에서 편지 줍기와 하루 몇 장의 소개 카드다 */
+const FIND_PEN_PALS = '발견에서 남이 띄운 편지를 주워 답장하거나, 하루 몇 장 오는 소개 카드에서 마음에 드는 사람을 고르세요';
+
 const quickTips = [
   {
     title: '정기적으로 답장하기',
@@ -142,7 +145,8 @@ export default function GuidePage() {
       },
       {
         '@type': 'HowToStep',
-        text: '관심사와 언어를 설정하여 맞춤 펜팔을 찾습니다',
+        // 2026-12-22: 발견은 9/27 부터 관심사 순이 아니다(facts.ts) — 화면 2단계와 같은 문장
+        text: FIND_PEN_PALS,
         name: '펜팔 찾기'
       },
       {
@@ -254,7 +258,7 @@ export default function GuidePage() {
             <div className="space-y-8">
               {[
                 { step: 1, title: '프로필 설정', desc: '나를 표현하는 매력적인 프로필을 작성하세요', icon: Users },
-                { step: 2, title: '펜팔 찾기', desc: '관심사가 맞는 전 세계 친구를 찾아보세요', icon: Globe },
+                { step: 2, title: '펜팔 찾기', desc: FIND_PEN_PALS, icon: Globe },
                 { step: 3, title: '편지 작성', desc: '진심을 담은 첫 편지로 대화를 시작하세요', icon: Mail },
                 { step: 4, title: '우정 발전', desc: '꾸준한 소통으로 진정한 친구가 되어보세요', icon: Heart }
               ].map((item) => {
