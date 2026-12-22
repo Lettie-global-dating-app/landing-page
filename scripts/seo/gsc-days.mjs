@@ -1,8 +1,9 @@
 // GSC 실적 날짜별 표(클릭·노출)를 CDP Chrome(9333, 구글 로그인)으로 다음 쪽을 눌러 가며 전부 읽는다 — 읽기 전용. node scripts/seo/gsc-days.mjs [일수]
 // 「최근 24시간」 보기는 잠정치(현지 시각·덜 모인 시간)라 노출이 크게 낮게 나온다. 추세는 이 날짜별 확정치로 본다 (2026-10-20).
+import { GSC_AU } from './daily/cdp.mjs';
 const PORT = 9333; const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const days = process.argv[2] || 90;
-const url = `https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3A${process.env.GSC_SITE || 'lettie-dating.com'}&num_of_days=${days}&breakdown=date`;
+const url = `https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3A${process.env.GSC_SITE || 'lettie-dating.com'}&num_of_days=${days}&breakdown=date${GSC_AU}`;
 const t = await (await fetch(`http://127.0.0.1:${PORT}/json/new?${encodeURIComponent(url)}`, { method: 'PUT' })).json();
 const ws = new WebSocket(t.webSocketDebuggerUrl); let id = 0; const p = new Map();
 await new Promise((r) => (ws.onopen = r));
