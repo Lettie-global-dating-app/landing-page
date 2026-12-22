@@ -7,12 +7,12 @@
 // 함정: 성과 보고서 URL 의 num_of_days 는 화면 보기 값(7·28·90)만 먹고, 그 밖의 값(35 등)은 3개월이다. 기간을 나누려면 days 로 날짜별을 받는다.
 // CTR·순위까지 받으려면 표를 읽지 말고 gsc-export.mjs(내보내기 CSV)를 쓴다.
 // 「최근 24시간」 보기는 잠정치라 쓰지 않는다 — 확정치는 2~3일 늦다.
-import { withTab, sleep } from './cdp.mjs';
+import { withTab, sleep, GSC_AU, assertGscAccess } from './cdp.mjs';
 
 // 12/20 도메인 이전(lettie-dating.com → lettie-penpal.com, 옛 주소도 살아 있고 canonical 은 새 주소): 두 속성을 다 읽어 합친다.
 // 옛 속성에 기록이 있고, 새 속성은 색인이 옮겨 가며 쌓인다. GSC_SITES=lettie-penpal.com 처럼 하나만 읽을 수도 있다.
 export const SITES = (process.env.GSC_SITES || 'lettie-dating.com,lettie-penpal.com').split(',').map((x) => x.trim()).filter(Boolean);
-const RES = (site) => `resource_id=sc-domain%3A${site}`;
+const RES = (site) => `resource_id=sc-domain%3A${site}${GSC_AU}`;
 const PERF = (site, breakdown, days, filter = '') =>
   `https://search.google.com/search-console/performance/search-analytics?${RES(site)}&num_of_days=${days}&breakdown=${breakdown}${filter}`;
 /** 키별 [클릭, 노출] 을 더한다 */
@@ -20,7 +20,7 @@ const addRows = (into, rows) => { for (const [k, [c, i]] of rows) { const o = in
 
 async function readTable(url, rowRe, maxPages = 60) {
   return withTab(url, async ({ ev, click }) => {
-    for (let i = 0; i < 30; i++) { await sleep(1000); if (i > 8 && /총 ?노출수|Total impressions/.test((await ev('document.body.innerText')) || '')) break; }
+    for (let i = 0; i < 30; i++) { await sleep(1000); if (i === 4) await assertGscAccess(ev); if (i > 8 && /총 ?노출수|Total impressions/.test((await ev('document.body.innerText')) || '')) break; }
     const rows = new Map();
     for (let pg = 0; pg < maxPages; pg++) {
       const txt = (await ev('document.body.innerText')) || '';
@@ -85,6 +85,7 @@ export async function gscIndex() {
 async function gscIndexOf(site) {
   return withTab(`https://search.google.com/search-console/index?${RES(site)}`, async ({ ev }) => {
     await sleep(9000);
+    await assertGscAccess(ev);
     const L = ((await ev('document.body.innerText')) || '').split('\n').map((s) => s.trim());
     const after = (label) => { const i = L.indexOf(label); return i >= 0 ? Number((L[i + 1] || '').replace(/,/g, '')) : null; };
     const k = L.findIndex((l) => /생성되지 않는 이유/.test(l));
@@ -107,7 +108,7 @@ export async function gscIssues() {
   // 화면이 늦게 뜨는 날이 있다(11/13 8초로는 보안 화면이 비어 「확인 필요」 오판) — 문구가 나올 때까지 25초까지 기다린다
   const read = (path, site) => withTab(`https://search.google.com/search-console/${path}?${RES(site)}`, async ({ ev }) => {
     let t = '';
-    for (let i = 0; i < 25; i++) { await sleep(1000); t = (await ev('document.body.innerText')) || ''; if (i > 4 && /감지된 문제 없음|No issues detected|문제가 감지|issues? detected/i.test(t)) break; }
+    for (let i = 0; i < 25; i++) { await sleep(1000); if (i === 4) await assertGscAccess(ev); t = (await ev('document.body.innerText')) || ''; if (i > 4 && /감지된 문제 없음|No issues detected|문제가 감지|issues? detected/i.test(t)) break; }
     return t;
   });
   const ok = (t) => /감지된 문제 없음|No issues detected/.test(t);

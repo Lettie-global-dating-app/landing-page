@@ -11,11 +11,11 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync,
 import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { PORT, sleep } from './cdp.mjs';
+import { PORT, sleep, GSC_AU, assertGscAccess } from './cdp.mjs';
 
 // 12/20 도메인 이전: 내보내기 분석은 기록(급락 전후·변경 효과)이 있는 옛 속성에서 한다. 새 속성이 쌓이면 GSC_EXPORT_SITE=lettie-penpal.com
 export const EXPORT_SITE = process.env.GSC_EXPORT_SITE || 'lettie-dating.com';
-const R = `resource_id=sc-domain%3A${EXPORT_SITE}`;
+const R = `resource_id=sc-domain%3A${EXPORT_SITE}${GSC_AU}`;
 const DOWNLOADS = join(homedir(), 'Downloads');
 const PREFIX = `${EXPORT_SITE}-Performance-on-Search-`;
 
@@ -46,7 +46,7 @@ export async function gscExport(days, outDir, filter = '') {
   try {
     // 진행 이벤트를 받으려고 켠다(폴더 지정은 중계기가 무시한다)
     await b.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: DOWNLOADS, eventsEnabled: true });
-    for (let i = 0; i < 40; i++) { await sleep(1000); if (i > 3 && /총 ?노출수|Total impressions/.test((await ev('document.body.innerText')) || '')) break; }
+    for (let i = 0; i < 40; i++) { await sleep(1000); if (i === 4) await assertGscAccess(ev); if (i > 3 && /총 ?노출수|Total impressions/.test((await ev('document.body.innerText')) || '')) break; }
     const exp = await center(`[...document.querySelectorAll('[role=button][aria-label="내보내기"],[role=button][aria-label="Export"]')].filter(e=>e.offsetParent).pop()`);
     if (!exp) throw new Error('내보내기 버튼 없음');
     await click(exp.x, exp.y);
