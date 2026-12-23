@@ -1626,7 +1626,9 @@ Lettie connects people from diverse cultural backgrounds. Respect and understand
         seoTitleEn: 'Language Exchange Through Pen Pals: Methods That Work',
         description: '펜팔과 함께 새로운 언어를 배우는 가장 효과적인 방법들을 소개합니다.',
         descriptionEn: 'Introducing the most effective ways to learn a new language with your penpal.',
-        date: '2025-01-12',
+        date: '2025-09-18',
+        updated: '2026-12-23',
+        updatedEn: '2026-12-23',
         readTime: '6분',
         readTimeEn: '6 min',
         category: '학습',
@@ -1691,11 +1693,13 @@ Lettie connects people from diverse cultural backgrounds. Respect and understand
 - "What does [expression] mean in this context?"
 - "Is this the natural way to say it?"
 
-## Lettie에서 언어 교환 파트너 찾기
+## Lettie에서 다른 언어로 편지 주고받기
 
-Lettie는 언어 학습을 원하는 사용자들을 연결해줍니다. 프로필에 학습 중인 언어를 표시하고, 같은 목표를 가진 펜팔을 만나보세요.
+Lettie에서는 발견에서 다른 사람이 띄운 편지를 주워 답장하거나, 하루 몇 장 오는 소개 카드에서 상대를 골라 편지를 시작합니다. 편지는 70개 넘는 언어로 번역되고(하루 ${FACTS.translateFreePerDay}번 무료, Lettie Plus 무제한), 「번역 보기」를 누르면 그 자리에서 번역으로 바뀌었다가 「원문만 보기」로 돌아옵니다. 나라가 다른 두 사람 사이 편지 ${LETTER_LANGS.cross.n.toLocaleString('en-US')}통 가운데 받는 사람의 나라 말로 쓴 편지는 ${LETTER_LANGS.cross.theirs}%뿐이었고, 대부분 영어(${LETTER_LANGS.cross.english}%)나 쓴 사람의 나라 말(${LETTER_LANGS.cross.own}%)이었습니다(${koDate(LETTER_LANGS.asOf)}, [펜팔은 어떤 말로 편지를 쓸까](/blog/what-language-do-pen-pals-write-in)). 언어 교환을 하고 싶다면 첫 편지에 배우는 언어를 밝히고 위의 50/50 규칙을 제안해 보세요.
 
 언어는 소통의 도구입니다. Lettie와 함께 전 세계 친구들과 소통하며 언어 실력을 키워보세요!
+
+*2026년 12월 23일에 발행일(이 글이 사이트에 처음 실린 2025년 9월 18일)을 바로잡고, 마지막 절을 Lettie에서 실제로 펜팔을 시작하는 방식과 번역 기능에 맞게 고쳤습니다.*
     `,
         contentEn: `
 # Improving Language Skills Through Penpalling
@@ -1753,11 +1757,13 @@ Writing and sending your daily life in diary form helps practice natural express
 - "What does [expression] mean in this context?"
 - "Is this the natural way to say it?"
 
-## Finding Language Exchange Partners on Lettie
+## Writing to Pen Pals in Other Languages on Lettie
 
-Lettie connects users who want to learn languages. Display the language you're learning in your profile and meet penpals with the same goal.
+On Lettie you start by picking up a letter someone released in Discover and replying, or by choosing someone from the few introduction cards that arrive each day. Letters translate across 70+ languages (${FACTS.translateFreePerDay} free translations a day, unlimited with Lettie Plus): the letter turns into your language in place, and one tap switches back to the original. Of ${LETTER_LANGS.cross.n.toLocaleString('en-US')} letters between people in different countries, only ${LETTER_LANGS.cross.theirs}% were written in the recipient's language; most were in English (${LETTER_LANGS.cross.english}%) or the writer's own language (${LETTER_LANGS.cross.own}%) (${enDate(LETTER_LANGS.asOf)}, [what language pen pals write in](/en/blog/what-language-do-pen-pals-write-in)). If you want a language exchange, say which language you're learning in your first letter and suggest the 50/50 rule above.
 
 Language is a tool for communication. Communicate with friends around the world and improve your language skills with Lettie!
+
+*First published in Korean on September 18, 2025; the English version followed on October 27, 2025. On December 23, 2026 we corrected the publication date and rewrote the last section to match how Lettie actually works.*
     `
     },
     'marcus-introduction': {
