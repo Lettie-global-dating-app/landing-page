@@ -3775,6 +3775,7 @@ Write your first letter today. That letter goes to someone while **returning to 
         descriptionEn: 'New to pen pals? Where to find one, what to write in your first letter, and how to keep a correspondence going past the third message.',
         date: '2026-07-31',
         updated: '2026-09-30',
+        updatedEn: '2026-12-24',
         readTime: '8분',
         readTimeEn: '8 min',
         category: '가이드',
@@ -3847,13 +3848,13 @@ This part is not optional.
 - Be wary of anyone who moves fast — declarations of deep feeling within a few messages, or any request involving money. This is the single most common scam pattern in pen pal communities, and it looks like romance before it looks like fraud.
 - Video call before you meet, if it ever gets that far.
 
-Some apps build the delay in for you. [Lettie](/en/penpal-app), for instance, makes each letter take hours to arrive and only lets you write again after a reply, which removes the awkwardness of saying no to an early request.
+Some apps build the delay in for you. On [Lettie](/en/penpal-app), for instance, each letter takes hours to arrive and a conversation takes turns: you write again once your letter has been answered, or send one more if three days pass with no reply (Lettie Plus skips the wait). That pace removes the awkwardness of saying no to an early request.
 
 ## What about the language barrier
 
 You don't need fluent English to have a pen pal, and your pen pal doesn't need it either.
 
-Some apps translate for you. On Lettie every letter translates across 70+ languages, and one tap switches a letter between the translation and the original — which is how a fair number of people end up learning some of their pen pal's language by accident. HelloTalk takes the opposite approach: native speakers correct your writing directly, which is better if practice is the actual goal.
+Some apps translate for you. On Lettie a translate button inside each letter covers 70+ languages (${FACTS.translateFreePerDay} translations a day free, no limit with Lettie Plus), and one tap switches a letter between the translation and the original — which is how a fair number of people end up learning some of their pen pal's language by accident. HelloTalk takes the opposite approach: native speakers correct your writing directly, which is better if practice is the actual goal.
 
 If you're using a platform without translation, writing in short plain sentences does most of the work. Your pen pal is not grading you.
 
@@ -3864,6 +3865,8 @@ You'll write to several people before one sticks. That's normal and not a reflec
 One correspondence that lasts a year is the goal. Not twenty that last a week.
 
 Start with one letter today.
+
+*On December 24, 2026 we corrected two lines about Lettie to match the app: the turn-taking rule (one more letter after three days without a reply) and the free translation limit (${FACTS.translateFreePerDay} a day).*
 `
     },
     'writing-across-languages': {
