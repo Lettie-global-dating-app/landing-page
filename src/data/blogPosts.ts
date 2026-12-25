@@ -4238,6 +4238,7 @@ Then write about your actual life. "What did you eat today" produces more usable
         description: '온라인 펜팔에서 실제로 위험한 신호와, 과하게 걱정할 필요 없는 것들.',
         descriptionEn: 'The scam patterns that actually appear in pen pal communities, what to share and when, and which worries are overblown.',
         date: '2026-08-01',
+        updatedEn: '2026-12-25',
         readTime: '7분',
         readTimeEn: '7 min',
         category: '가이드',
@@ -4286,7 +4287,7 @@ The tell isn't any single step. It's the **speed of intimacy relative to actual 
 
 The mistake isn't sharing — it's sharing on someone else's timeline because saying no felt awkward.
 
-Some apps handle this structurally. Lettie makes each letter take hours to arrive and lets you write again only after a reply, which removes the social pressure entirely — there's nothing to refuse because the option isn't there yet.
+Some apps handle this structurally. On Lettie each letter takes hours to arrive and a conversation takes turns: you write again once your letter has been answered, or send one more if three days pass with no reply (Lettie Plus skips the wait). That slower pace takes much of the pressure off early requests.
 
 ## Warning signs worth acting on
 
@@ -4319,11 +4320,13 @@ Some apps handle this structurally. Lettie makes each letter take hours to arriv
 
 If a teenager wants a pen pal, the useful conversation isn't "don't talk to strangers online." It's the money rule and the address rule, plus an agreement that they can show you anything that feels strange without getting in trouble for it. Fear of losing access is what keeps young people quiet about grooming.
 
-Choose a platform with real moderation and reporting tools, and check the minimum age — most pen pal apps, including Lettie, are 18+.
+Choose a platform with real moderation and reporting tools, and check its minimum age before signing up.
 
 ## The realistic picture
 
 Most pen pal correspondences are exactly what they appear to be: someone in another country who also wanted to write letters. The precautions above cost you almost nothing and remove nearly all of the real risk.
+
+*On December 25, 2026 we corrected two lines about Lettie to match the app: the turn-taking rule (one more letter after three days without a reply; Lettie Plus skips the wait) and an age line that did not match our FAQ.*
 
 Don't send money. Don't share your address early. Everything else is manageable.
 `
@@ -6657,6 +6660,7 @@ Lettie letters take 1–${FACTS.deliveryHours.max} hours depending on distance: 
         description: `펜팔 답장은 보통 편지가 도착한 날 옵니다. 레티 편지 통계로 답장의 ${LETTER_STATS.reply.within24h}%가 도착 24시간 안에 쓰였습니다. 이틀 기다려야 하는 이유, 답이 없을 때 한 통 더 보내는 법과 예시, 하지 말아야 할 것.`,
         descriptionEn: `Most pen pal replies come the day a letter arrives: on Lettie, ${LETTER_STATS.reply.within24h}% were written within 24 hours. Why to wait two days, how to send one gentle follow-up, and what not to do.`,
         date: '2026-10-18',
+        updated: '2026-12-25',
         readTime: '5분',
         readTimeEn: '5 min',
         category: '가이드',
@@ -6709,7 +6713,7 @@ Lettie letters take 1–${FACTS.deliveryHours.max} hours depending on distance: 
 
 ## 하지 말아야 할 것
 
-- **여러 통을 연달아 보내기** — 부담이 됩니다(레티도 답을 기다리는 동안은 한 통만 더 보낼 수 있습니다).
+- **여러 통을 연달아 보내기** — 부담이 됩니다(레티도 기본으로는 답을 기다리는 동안 한 통만 더 보낼 수 있습니다. Lettie Plus 는 기다리지 않고 이어 쓸 수 있지만, 답이 없을 땐 한 통이면 충분합니다).
 - **연락처를 달라고 하기** — 답이 없는 상대에게 메신저 아이디를 묻는 건 대개 대화를 끝냅니다. 안전 이야기는 [펜팔 안전 가이드](/blog/pen-pal-safety-guide)에 있습니다.
 - **한 사람만 기다리기** — 그사이 발견에서 다른 편지에도 답해 보세요. 편지는 여러 통이 오갈 때 덜 외롭습니다.
 
@@ -6720,6 +6724,8 @@ Lettie letters take 1–${FACTS.deliveryHours.max} hours depending on distance: 
 ---
 
 *답장이 온 뒤 대화를 세 통째 넘기는 법은 [펜팔 대화를 이어 가는 법](/blog/keep-a-pen-pal-conversation-going)에, 숫자의 출처는 [레티 편지 통계](/letter-stats)에 있습니다.*
+
+*2026년 12월 25일, 「한 통만 더」 규칙에 Lettie Plus 는 기다리지 않고 이어 쓸 수 있다는 점을 앱대로 더했습니다.*
 `,
         contentEn: `
 # Pen pal not replying?
@@ -6755,7 +6761,7 @@ With a friend far away, more than a day between sending and receiving is normal.
 
 ## What not to do
 
-- **Send several letters in a row** — it feels like pressure (Lettie only allows one extra letter while you wait).
+- **Send several letters in a row** — it feels like pressure (by default Lettie allows one extra letter while you wait; Lettie Plus lets you keep writing without waiting, but one is still enough).
 - **Ask for their contact details** — asking someone who hasn't replied for a messenger ID usually ends things. More in our [pen pal safety guide](/en/blog/pen-pal-safety-guide).
 - **Wait on just one person** — answer other letters in Discover meanwhile. Letters feel less lonely when several are in flight.
 
@@ -6766,6 +6772,8 @@ Lettie's Discover shows **newly floated letters first on their first day**; if a
 ---
 
 *To get past the third letter once they reply, see [keeping a pen pal conversation going](/en/blog/keep-a-pen-pal-conversation-going); the numbers come from [Lettie letter statistics](/en/letter-stats).*
+
+*On December 25, 2026 we added to the one-extra-letter rule that Lettie Plus can keep writing without waiting, to match the app.*
 `,
     },
     'new-year-letter-to-a-pen-pal': {
