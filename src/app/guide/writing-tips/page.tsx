@@ -7,14 +7,30 @@ import ReadNext from '@/components/ReadNext';
 import { ArticleEnd, ArticleHeader, ArticleTitle } from '@/components/night/ArticleChrome';
 
 export const metadata: Metadata = {
-  title: { absolute: '펜팔 편지 쓰는 법과 소재 | Lettie' },
-  description: '매력적이고 의미 있는 편지 작성법을 배워보세요. 흥미로운 주제 선정부터 감정 표현까지 완벽 가이드',
-  keywords: ['편지 작성법', '펜팔 편지', '편지 쓰기', '감정 표현', '스토리텔링'],
+  title: { absolute: '편지 주제 추천 12가지와 편지 쓰는 법 | Lettie' },
+  description: '편지에 쓸 말이 없을 때 고르는 주제 12가지. 오늘 본 장면, 동네, 음식, 요즘 듣는 노래처럼 주제마다 바로 옮겨 쓸 첫 문장을 붙이고, 편지 구성과 예시도 정리했습니다.',
+  keywords: ['편지 주제', '편지 주제 추천', '펜팔 주제', '편지 작성법', '펜팔 편지', '편지 쓰기', '감정 표현', '스토리텔링'],
   alternates: {
     canonical: 'https://lettie-penpal.com/guide/writing-tips',
     languages: { ...koEnAlternates('/guide/writing-tips'), ...localizedArticleAlternatesForPath('/guide/writing-tips') },
   },
 };
+
+/** 편지 주제와 그대로 옮겨 쓸 문장 (2026-12-27: 네이버 「편지 주제」「편지 주제 추천」「펜팔 주제」로 들어오는데 낱말 목록뿐이었다) */
+const TOPICS: [string, string][] = [
+  ['오늘 본 장면', '퇴근길에 붕어빵 줄이 길어서 저도 모르게 섰어요. 오늘 하루에서 한 장면만 고른다면 뭐예요?'],
+  ['지금 창밖', '지금 창밖엔 비가 오고, 우산 없는 사람이 뛰어가요. 거기 창밖에는 뭐가 보여요?'],
+  ['우리 동네', '우리 동네엔 저녁마다 문 앞에 앉아 있는 고양이가 있어요. 그 동네에서 제일 좋아하는 곳은 어디예요?'],
+  ['집에서 먹는 음식', '아플 때 엄마가 끓여 주던 죽이 가끔 생각나요. 집 생각이 나는 음식이 있어요?'],
+  ['요즘 듣는 노래', '이번 주엔 같은 노래만 스무 번쯤 들었어요. 요즘 자주 듣는 노래 한 곡만 알려 주세요.'],
+  ['나라마다 다른 것', '한국에선 새해 첫날 떡국을 먹어요. 거기서는 새해 첫날 무엇을 해요?'],
+  ['어릴 때 이야기', '어릴 때 저는 우체통 안에 사람이 산다고 믿었어요. 어릴 때 엉뚱하게 믿던 게 있어요?'],
+  ['요즘 배우는 것', '요즘 기타를 배우는데 손가락이 아파요. 최근에 새로 시작한 게 있어요?'],
+  ['인상 깊은 책·영화', '어제 본 영화의 마지막 장면이 자꾸 떠올라요. 두 번 본 영화가 있어요?'],
+  ['작은 고민', '쉬는 날에도 자꾸 일을 생각해요. 마음이 복잡할 때는 어떻게 쉬어요?'],
+  ['가 보고 싶은 곳', '언젠가 밤기차를 타 보고 싶어요. 지금 바로 떠난다면 어디로 가고 싶어요?'],
+  ['만약에', '만약 하루 동안 서로의 도시에서 산다면, 저는 시장부터 갈래요. 저에게 어디를 먼저 보여 줄래요?'],
+];
 
 export default function WritingTipsGuidePage() {
   const breadcrumbJsonLd = {
@@ -23,7 +39,7 @@ export default function WritingTipsGuidePage() {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: '홈', item: 'https://lettie-penpal.com' },
       { '@type': 'ListItem', position: 2, name: '가이드', item: 'https://lettie-penpal.com/guide' },
-      { '@type': 'ListItem', position: 3, name: '편지 작성 마스터', item: 'https://lettie-penpal.com/guide/writing-tips' },
+      { '@type': 'ListItem', position: 3, name: '편지 주제와 쓰는 법', item: 'https://lettie-penpal.com/guide/writing-tips' },
     ],
   };
 
@@ -32,7 +48,7 @@ export default function WritingTipsGuidePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       {/* 2026-12-20 리디자인: 홈과 같은 밤하늘 머리 + 제목 띠, 본문은 편지지 */}
       <ArticleHeader lang="ko" back={{ href: '/guide', label: '가이드 메인으로' }} />
-      <ArticleTitle title={'편지 작성 마스터'} subtitle={'매력적이고 의미 있는 편지 작성의 모든 노하우'}>
+      <ArticleTitle title={'편지 주제 추천 12가지와 쓰는 법'} subtitle={'쓸 말이 없을 때는 주제를 하나만 고르세요. 내 이야기 한 줄, 질문 한 줄이면 편지가 시작됩니다.'}>
         <span className="mt-6 inline-grid place-items-center w-12 h-12 rounded-xl bg-sky3 text-star [&_svg]:w-6 [&_svg]:h-6" aria-hidden><BookOpen /></span>
       </ArticleTitle>
 
@@ -45,32 +61,20 @@ export default function WritingTipsGuidePage() {
             <section>
               <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
                 <Sparkles className="w-6 h-6 text-purple-500" />
-                흥미로운 주제 선정법
+                편지 주제 추천 12가지와 첫 문장
               </h2>
               <div className="space-y-4">
-                <div className="bg-purple-50 rounded-xl p-6">
-                  <h3 className="font-semibold text-gray-800 mb-3">대화를 이끄는 주제들</h3>
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div>
-                      <h4 className="font-medium text-purple-700 mb-2">일상 & 문화</h4>
-                      <ul className="space-y-1 text-gray-600 text-sm">
-                        <li>• 오늘 가장 인상 깊었던 순간</li>
-                        <li>• 당신 나라의 독특한 문화</li>
-                        <li>• 좋아하는 음식과 그 이유</li>
-                        <li>• 최근 다녀온 여행지</li>
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="font-medium text-purple-700 mb-2">깊이 있는 대화</h4>
-                      <ul className="space-y-1 text-gray-600 text-sm">
-                        <li>• 인생의 전환점이 된 사건</li>
-                        <li>• 꿈과 목표에 대한 이야기</li>
-                        <li>• 가장 소중한 가치관</li>
-                        <li>• 영감을 준 책이나 영화</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
+                <p className="text-gray-600">
+                  문장은 그대로 옮긴 뒤 내 이야기로 바꾸세요. 앞 문장은 내 이야기, 뒤 문장은 상대가 답하기 쉬운 질문입니다.
+                </p>
+                <ol className="grid md:grid-cols-2 gap-4">
+                  {TOPICS.map(([topic, line], i) => (
+                    <li key={topic} className="bg-purple-50 rounded-xl p-5">
+                      <h3 className="font-semibold text-gray-800 mb-2">{i + 1}. {topic}</h3>
+                      <p className="text-gray-600 text-sm">&ldquo;{line}&rdquo;</p>
+                    </li>
+                  ))}
+                </ol>
 
                 <div className="bg-yellow-50 rounded-xl p-6">
                   <h3 className="font-semibold text-gray-800 mb-3">💡 주제 선정 팁</h3>
