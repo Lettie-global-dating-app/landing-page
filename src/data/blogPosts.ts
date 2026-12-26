@@ -5044,7 +5044,7 @@ One note, because this follows you to the next app: replies die mostly because t
         description: 'Lettie의 편지는 두 나라 사이 거리에 따라 1~24시간 걸려 도착합니다. 서울에서 도쿄 3~6시간, 뉴욕 12~24시간처럼 도시 17곳의 도착 시간과 규칙을 정리했습니다.',
         descriptionEn: 'Letters on Lettie take 1–24 hours depending on the distance between two countries: Seoul to Tokyo 3–6 hours, to New York 12–24 hours. 17 cities and the exact rule.',
         date: '2026-09-21',
-        updated: '2026-09-30',
+        updated: '2026-12-26',
         readTime: '5분',
         readTimeEn: '5 min',
         category: '가이드',
@@ -5094,11 +5094,11 @@ Lettie에서 편지를 보내면 바로 도착하지 않습니다. 봉투가 지
 
 최소 1시간(같은 나라 1~2시간 구간), 최대 24시간입니다. 정확한 값은 보내는 순간 봉투 밑에 "N시간 뒤 도착"으로 표시되고, 지구본에서 봉투가 어디쯤 가는지 볼 수 있습니다.
 
+실제로 걸린 시간도 이 구간 안에 있습니다. 2.0(2026년 9월 15일~) 대화 편지를 세어 보니 다른 나라 사이 ${LETTER_STATS.delivery.international.n.toLocaleString('ko-KR')}통은 중앙값 ${LETTER_STATS.delivery.international.median}시간(가장 짧게 ${LETTER_STATS.delivery.international.min}시간, 가장 길게 ${LETTER_STATS.delivery.international.max}시간), 같은 나라 ${LETTER_STATS.delivery.domestic.n}통은 중앙값 ${LETTER_STATS.delivery.domestic.median}시간이었습니다(${LETTER_STATS.asOf} 집계, [편지 통계](/letter-stats)).
+
 ## 왜 일부러 느리게 만들었나
 
 즉시 도착하는 메시지는 즉시 답을 요구합니다. 그래서 짧아지고, 가벼워지고, 결국 "ㅇㅇ"이 됩니다. 도착까지 14시간이 걸린다는 걸 알면 사람들은 다르게 씁니다. 더 길게, 오늘 있었던 일을 담아서, 상대가 읽을 시간을 상상하며.
-
-이건 저희가 지어낸 이야기가 아니라 실제 편지들에서 본 것입니다. 하노이에서 온 편지는 비가 짧고 굵어서 다들 안장 밑에 우비를 넣어 둔다는 이야기로 시작했습니다. 그런 문장은 채팅에서는 안 나옵니다.
 
 ## 기다리는 동안 할 수 있는 것
 
@@ -5108,7 +5108,9 @@ Lettie에서 편지를 보내면 바로 도착하지 않습니다. 봉투가 지
 
 ## Slowly와 같은가요?
 
-원리는 같습니다 — Slowly도 거리로 지연을 계산합니다. 다른 점은 도착 시간을 지구본 위 봉투의 위치로 보여 주는 것, 그리고 도착한 편지를 70개 넘는 언어로 바로 번역해 읽을 수 있다는 것입니다. 자세한 비교는 [Lettie vs Slowly](/blog/lettie-vs-slowly)에 있습니다.
+원리는 같습니다 — Slowly도 거리로 지연을 계산합니다. Lettie에서는 기다리는 시간을 지구본 위를 나는 봉투로 보고, 도착한 편지는 편지 안의 번역 버튼으로 70개 넘는 언어로 읽을 수 있습니다(하루 ${FACTS.translateFreePerDay}번 무료·Plus 무제한). Slowly가 편지 번역을 어떻게 하는지는 공개된 정보로 확인하지 못했습니다. 자세한 비교는 [Lettie vs Slowly](/blog/lettie-vs-slowly)에 있습니다.
+
+*2026년 12월 26일: 실제 배달 시간(편지 통계)을 더하고, 확인하지 못한 Slowly와의 번역 차이와 출처를 밝힐 수 없는 편지 일화를 뺐습니다.*
 `,
         contentEn: `
 # How long does a letter take to arrive?
@@ -5151,11 +5153,11 @@ The app picks a band from the **distance between the two countries' centre point
 
 Delivery is at least 1 hour (the same-country band is 1–2 hours) and at most 24 hours. The exact time shows under the envelope the moment you send ("lands in N hours"), and you can watch the envelope cross the globe.
 
+Real deliveries stay inside these bands. Counting conversation letters since 2.0 (September 15, 2026), ${LETTER_STATS.delivery.international.n.toLocaleString('en-US')} letters between countries took a median ${LETTER_STATS.delivery.international.median} hours (shortest ${LETTER_STATS.delivery.international.min}, longest ${LETTER_STATS.delivery.international.max}), and ${LETTER_STATS.delivery.domestic.n} letters within a country took a median ${LETTER_STATS.delivery.domestic.median} hours (counted ${LETTER_STATS.asOf}, [letter statistics](/en/letter-stats)).
+
 ## Why we made it slow on purpose
 
 An instant message asks for an instant answer. So messages get shorter, lighter, and eventually become "ok". When you know it takes 14 hours to arrive, you write differently — longer, with the day you actually had, imagining the moment they'll read it.
-
-This isn't a story we made up; it's what the letters look like. One from Hanoi opened with how the rain there is short and heavy, so everyone keeps a poncho under the motorbike seat. Sentences like that don't happen in chat.
 
 ## While you wait
 
@@ -5165,7 +5167,9 @@ This isn't a story we made up; it's what the letters look like. One from Hanoi o
 
 ## Is this the same as Slowly?
 
-Same principle — Slowly also computes delay from distance. What's different is that you see the delay as an envelope moving across a globe, and that a letter that lands can be translated into any of 70+ languages right there. The full comparison is in [Lettie vs Slowly](/en/blog/lettie-vs-slowly).
+Same principle — Slowly also computes delay from distance. On Lettie you watch the wait as an envelope crossing a globe, and when the letter lands, a translate button inside it covers 70+ languages (${FACTS.translateFreePerDay} a day free, no limit with Lettie Plus). We couldn't confirm from public information how Slowly handles letter translation. The full comparison is in [Lettie vs Slowly](/en/blog/lettie-vs-slowly).
+
+*December 26, 2026: added measured delivery times from our letter statistics, and removed a translation difference from Slowly we couldn't confirm and a letter anecdote we couldn't source.*
 `,
     },
     'first-letter-examples-discover': {
