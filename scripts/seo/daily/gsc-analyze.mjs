@@ -7,21 +7,37 @@
 // 분석: 같은 폴더 analysis.md (측정 요약에 그대로 붙는다). 비교 기준은 5~9일 전 내보내기(가장 7일에 가까운 것).
 // 12/16 고침(astra 교차 점검): 홈 필터 주소 끝 「/」, CSV 는 클릭순이라 노출순으로 다시 정렬, 최근 변경 쪽을 먼저 받기,
 //   겹치지 않는 주별 노출, 급락 전 성과 쪽(lost-pages.tsv)·품질 감사(audit.tsv), 변경 효과는 14일 반영 확인·28일+ 겹치지 않는 비교.
+// 12/26 고침: 도메인 이전(12/20) 뒤 노출 대부분이 새 속성에서 나는데 옛 속성만 분석했다 → 두 속성을 받아 경로 기준으로 합친다.
+//   새 속성은 28d-penpal/·90d-penpal/·pages-penpal/. 쪽별 검색어는 노출 상위 쪽 자리를 먼저 주고, 그 속성에서 노출이 있는 쪽만 받는다.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { gscExport, readGscCsv, EXPORT_SITE } from './gsc-export.mjs';
+import { gscExport, readGscCsv } from './gsc-export.mjs';
 
-const SITE = `https://${EXPORT_SITE}`; // 내보내기 속성의 주소 (gsc-export.mjs)
+// 속성 → 폴더 이름 꼬리. 옛 속성은 12/14 부터 쌓인 폴더 이름을 그대로 쓴다
+const PROPS = [{ site: 'lettie-dating.com', tail: '' }, { site: 'lettie-penpal.com', tail: '-penpal' }];
 const STATE = join(homedir(), '.lettie-seo-daily');
 const ROOT = join(STATE, 'measure', 'gsc');
 const TOP_PAGES = 8; // 쪽별 검색어를 받을 28일 노출 상위 쪽 수
-const MAX_PAGES = 16; // 변경 쪽(최근 것부터)을 먼저, 그다음 노출 상위 쪽 — 이만큼까지
+const MAX_PAGES = 16; // 노출 상위 쪽을 먼저, 그다음 변경 쪽(최근 것부터) — 이만큼까지
 const slug = (path) => (path.replace(/^\//, '').replace(/\//g, '_') || '_home');
 const pathOf = (url) => url.replace(/^https:\/\/lettie-(dating|penpal)\.com/, '') || '/';
 const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const byImpr = (rows) => [...rows].sort((a, b) => b.impressions - a.impressions || b.clicks - a.clicks);
 const NOISE_PAGE = '/en/blog/what-is-a-pen-pal'; // 노출 절반·데스크톱 ~50위·클릭 0 — 회복 판단에서 따로 뺀다
+
+/** 두 속성의 같은 줄을 더한다: 클릭·노출은 합, 순위는 노출 가중 평균, CTR 은 다시 계산 */
+function mergeRows(lists, keyOf = (k) => k) {
+  const m = new Map();
+  for (const r of lists.flat()) {
+    const k = keyOf(r.key);
+    const o = m.get(k) || { key: k, clicks: 0, impressions: 0, w: 0 };
+    o.clicks += r.clicks; o.impressions += r.impressions; o.w += r.position * r.impressions;
+    m.set(k, o);
+  }
+  return [...m.values()].map(({ w, ...o }) => ({ ...o, ctr: o.impressions ? (o.clicks / o.impressions) * 100 : 0, position: o.impressions ? w / o.impressions : 0 }));
+}
+const byDate = (rows) => rows.sort((a, b) => a.key.localeCompare(b.key));
 
 /** 탭 구분 상태 파일(첫 줄 머리) */
 function readTsv(name) {
@@ -46,20 +62,27 @@ export function readChanges() {
 export async function collect(date) {
   const dir = join(ROOT, date);
   const errors = [];
-  const tryExport = async (label, days, out, filter = '') => {
+  const tryExport = async (label, days, out, filter, site) => {
     for (let attempt = 1; attempt <= 2; attempt++) {
-      try { return await gscExport(days, out, filter); } catch (e) { if (attempt === 2) errors.push(`${label}: ${e.message}`); }
+      try { return await gscExport(days, out, filter, site); } catch (e) { if (attempt === 2) errors.push(`${label}: ${e.message}`); }
     }
     return null;
   };
-  await tryExport('28일', 28, join(dir, '28d'));
-  await tryExport('3개월', 90, join(dir, '90d'));
-  const top = byImpr(readGscCsv(join(dir, '28d', '페이지.csv'))).slice(0, TOP_PAGES).map((r) => pathOf(r.key));
-  const changed = readChanges().filter((c) => c.page && daysBetween(c.date, date) <= 45).sort((a, b) => b.date.localeCompare(a.date)).map((c) => c.page);
-  const pages = [...new Set([...changed, ...top])].slice(0, MAX_PAGES);
+  for (const { site, tail } of PROPS) {
+    await tryExport(`28일 ${site}`, 28, join(dir, `28d${tail}`), '', site);
+    await tryExport(`3개월 ${site}`, 90, join(dir, `90d${tail}`), '', site);
+  }
+  const perSite = PROPS.map(({ tail }) => readGscCsv(join(dir, `28d${tail}`, '페이지.csv')));
+  const shown = perSite.map((rows) => new Set(rows.map((r) => pathOf(r.key))));
+  const top = byImpr(mergeRows(perSite, pathOf)).slice(0, TOP_PAGES).map((r) => r.key);
+  const changed = readChanges().filter((c) => /^\/[\w/-]*$/.test(c.page || '') && daysBetween(c.date, date) <= 45).sort((a, b) => b.date.localeCompare(a.date)).map((c) => c.page);
+  const pages = [...new Set([...top, ...changed])].slice(0, MAX_PAGES);
   for (const p of pages) {
-    const url = SITE + p; // 홈도 「https://lettie-dating.com/」 — 끝 「/」 가 없으면 정확히 일치 필터가 0 을 준다
-    await tryExport(`쪽 ${p}`, 28, join(dir, 'pages', slug(p)), `&page=!${encodeURIComponent(url)}`);
+    for (const [i, { site, tail }] of PROPS.entries()) {
+      if (!shown[i].has(p)) continue; // 28일 표에 없으면 노출 0 — 받을 것이 없다
+      // 홈도 「https://…com/」 — 끝 「/」 가 없으면 정확히 일치 필터가 0 을 준다
+      await tryExport(`쪽 ${site}${p}`, 28, join(dir, `pages${tail}`, slug(p)), `&page=!${encodeURIComponent(`https://${site}${p}`)}`, site);
+    }
   }
   return { dir, pages, errors };
 }
@@ -67,21 +90,23 @@ export async function collect(date) {
 function load(date) {
   const dir = join(ROOT, date);
   if (!existsSync(join(dir, '28d', '페이지.csv'))) return null;
-  const pagesDir = join(dir, 'pages');
+  const read = (kind, file) => PROPS.map(({ tail }) => readGscCsv(join(dir, `${kind}${tail}`, file)));
+  const slugs = new Set(PROPS.flatMap(({ tail }) => { const d = join(dir, `pages${tail}`); return existsSync(d) ? readdirSync(d) : []; }));
   const perPage = {};
-  if (existsSync(pagesDir)) {
-    for (const s of readdirSync(pagesDir)) {
-      const pg = readGscCsv(join(pagesDir, s, '페이지.csv'))[0];
-      if (pg) perPage[pathOf(pg.key)] = { total: pg, queries: byImpr(readGscCsv(join(pagesDir, s, '검색어 수.csv'))), chart: readGscCsv(join(pagesDir, s, '차트.csv')) };
-    }
+  for (const s of slugs) {
+    const pg = mergeRows(read('pages', join(s, '페이지.csv')), pathOf)[0];
+    if (pg) perPage[pg.key] = { total: pg, queries: byImpr(mergeRows(read('pages', join(s, '검색어 수.csv')))), chart: byDate(mergeRows(read('pages', join(s, '차트.csv')))) };
   }
+  const charts = read('28d', '차트.csv');
   return {
     date,
-    queries: byImpr(readGscCsv(join(dir, '28d', '검색어 수.csv'))),
-    pages: byImpr(readGscCsv(join(dir, '28d', '페이지.csv'))),
-    countries: readGscCsv(join(dir, '28d', '국가.csv')),
-    chart: readGscCsv(join(dir, '28d', '차트.csv')),
-    pages90: readGscCsv(join(dir, '90d', '페이지.csv')),
+    both: existsSync(join(dir, '28d-penpal', '페이지.csv')),
+    queries: byImpr(mergeRows(read('28d', '검색어 수.csv'))),
+    pages: byImpr(mergeRows(read('28d', '페이지.csv'), pathOf)),
+    countries: byImpr(mergeRows(read('28d', '국가.csv'))),
+    chart: byDate(mergeRows(charts)),
+    newChart: charts[1],
+    pages90: mergeRows(read('90d', '페이지.csv'), pathOf),
     perPage,
   };
 }
@@ -116,6 +141,9 @@ export function analyze(date) {
   } else {
     out.push(`- 28일 합: ${t.clicks}클릭·${t.impressions}노출·CTR ${f1(t.ctr)}%·평균 ${f1(t.position)}위 | 비교할 5~9일 전 내보내기 없음(${earlier[0] || date}부터 쌓는 중)`);
   }
+  const nt = totals(cur.newChart);
+  out.push(cur.both ? `- 옛·새 주소 속성을 합친 값이다. 새 주소 몫: ${nt.clicks}클릭·${nt.impressions}노출.` : '- **새 주소 속성 내보내기가 없다 — 옛 주소만의 값이다.** 노출이 준 것처럼 보여도 이전 때문일 수 있다.');
+  if (base && cur.both && !base.both && baseDate >= '2026-12-20') out.push(`- **비교 주의:** ${baseDate} 내보내기는 옛 주소만 받았다. 늘어난 노출·「새로 보이는 검색어」에는 측정 범위가 넓어진 몫이 섞여 있다 — 성과로 쓰지 말 것.`);
   const qShown = cur.queries.reduce((s, r) => s + r.impressions, 0);
   const qClicks = cur.queries.reduce((s, r) => s + r.clicks, 0);
   out.push(`- 검색어가 보이는 행 ${cur.queries.length}개(노출 ${qShown}/${t.impressions}·클릭 ${qClicks}/${t.clicks}) — 나머지는 구글이 익명 처리. 클릭 대부분이 검색어 없이 온다: 검색어 표만 보고 고르지 말 것. 노출 있는 쪽 ${cur.pages.length}개(3개월 ${cur.pages90.length}개), 클릭 낸 쪽 ${cur.pages.filter((r) => r.clicks > 0).length}개.`);

@@ -13,11 +13,9 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { PORT, sleep, GSC_AU, assertGscAccess } from './cdp.mjs';
 
-// 12/20 도메인 이전: 내보내기 분석은 기록(급락 전후·변경 효과)이 있는 옛 속성에서 한다. 새 속성이 쌓이면 GSC_EXPORT_SITE=lettie-penpal.com
+// 기본은 기록(급락 전후)이 있는 옛 속성. 분석(gsc-analyze.mjs)은 12/26 부터 site 를 넘겨 새 속성도 받아 합친다.
 export const EXPORT_SITE = process.env.GSC_EXPORT_SITE || 'lettie-dating.com';
-const R = `resource_id=sc-domain%3A${EXPORT_SITE}${GSC_AU}`;
 const DOWNLOADS = join(homedir(), 'Downloads');
-const PREFIX = `${EXPORT_SITE}-Performance-on-Search-`;
 
 function conn(wsUrl) {
   const ws = new WebSocket(wsUrl);
@@ -30,7 +28,9 @@ function conn(wsUrl) {
 }
 
 /** 내보내기 한 번. 성공하면 outDir 에 CSV 들이 풀리고 { files, range } 를 돌려준다. */
-export async function gscExport(days, outDir, filter = '') {
+export async function gscExport(days, outDir, filter = '', site = EXPORT_SITE) {
+  const R = `resource_id=sc-domain%3A${site}${GSC_AU}`;
+  const PREFIX = `${site}-Performance-on-Search-`;
   mkdirSync(outDir, { recursive: true });
   const started = Date.now();
   const ver = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json();

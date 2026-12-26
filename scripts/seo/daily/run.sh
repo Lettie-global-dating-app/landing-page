@@ -43,7 +43,17 @@ git fetch -q url main || { notify "git fetch 실패"; exit 1; }
 WT=$STATE/wt
 git worktree remove --force "$WT" 2>/dev/null; rm -rf "$WT"; git worktree prune
 git worktree add -q --detach "$WT" url/main || { notify "워크트리 실패"; exit 1; }
-ln -s "$REPO/node_modules" "$WT/node_modules"
+# 의존성은 점검 전용 폴더($STATE/deps)에 따로 둔다 — 원본 node_modules 가 지워져 로컬 검사를 못 돌린 날이 있었다(12/26).
+# package-lock.json 이 바뀐 날만 다시 설치한다.
+DEPS=$STATE/deps
+LOCKSUM=$(shasum -a 256 "$WT/package-lock.json" | cut -d' ' -f1)
+if [[ ! -x $DEPS/node_modules/.bin/next || "$(cat "$DEPS/.locksum" 2>/dev/null)" != "$LOCKSUM" ]]; then
+  echo "의존성 설치 $(date '+%T')"
+  mkdir -p "$DEPS"; rm -f "$DEPS/.locksum"
+  cp "$WT/package.json" "$WT/package-lock.json" "$DEPS/"; [[ -f $WT/.npmrc ]] && cp "$WT/.npmrc" "$DEPS/"
+  if (cd "$DEPS" && npm ci --no-audit --no-fund --loglevel=error); then echo "$LOCKSUM" > "$DEPS/.locksum"; else echo "의존성 설치 실패 — 로컬 검사는 못 돌린다"; fi
+fi
+ln -s "$DEPS/node_modules" "$WT/node_modules"
 cd "$WT" || exit 1
 
 MEASURE=$(node scripts/seo/daily/measure.mjs 2>&1)

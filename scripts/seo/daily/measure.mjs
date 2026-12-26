@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { gscDays, gscIndex, gscIssues, gscPages } from './gsc.mjs';
 import { serp } from './serp.mjs';
 import { sleep } from './cdp.mjs';
+import { naverReport, naverSummary } from './naver.mjs';
 import { collect as gscCollect, analyze as gscAnalyze } from './gsc-analyze.mjs';
 
 const SITE = 'https://lettie-penpal.com'; // 12/20 새 도메인 (옛 주소는 넷리파이에 남아 있다)
@@ -165,6 +166,17 @@ if (!args.has('--no-serp')) {
   }
 }
 
+// 6) 네이버 서치어드바이저(두 주소) · 구글이 가진 사이트 아이콘 — 12/26 대표 「네이버에도」「아이콘도 같이」
+m.naver = await safe('naver', () => naverReport());
+for (const [site, r] of Object.entries(m.naver || {})) if (r.error) errors.push(`네이버 ${site}: ${r.error}`);
+m.favicon = await safe('favicon', async () => {
+  const st = async (u) => (await fetch(u, { signal: AbortSignal.timeout(15000) })).status;
+  return {
+    site: await st('https://lettie-penpal.com/favicon.ico'),
+    google: await st('https://www.google.com/s2/favicons?domain=lettie-penpal.com&sz=32'), // 서치 콘솔 속성 목록이 쓰는 저장소. 404 = 아직 기본 지구본
+  };
+});
+
 m.errors = errors;
 writeFileSync(join(STATE, 'measure', `${today}.json`), JSON.stringify(m, null, 1));
 
@@ -192,6 +204,8 @@ if (m.serp) {
   console.log(m.serp.google.length ? '구글: ' + m.serp.google.map((x) => `「${x.q}」 ${x.skipped ? '건너뜀' : x.error ? '오류' : x.position ?? '없음'}`).join(' · ') : '구글 검색 결과: 자동 조회 안 함(12/16~, 순위는 서치 콘솔 내보내기로)');
   console.log('빙: ' + m.serp.bing.map((x) => `「${x.q}」 ${x.error ? '오류' : x.position ?? '없음'}`).join(' · '));
 }
+if (m.naver) console.log(naverSummary(m.naver));
+if (m.favicon) console.log(`아이콘(lettie-penpal.com): 사이트 ${m.favicon.site} · 구글 저장소 ${m.favicon.google}${m.favicon.google === 404 ? '(아직 반영 전)' : ''}`);
 if (m.pagesTable) console.log(`쪽별 표 저장: ${m.pagesTable}`);
 if (errors.length) console.log(`측정 오류: ${errors.join(' | ')}`);
 
