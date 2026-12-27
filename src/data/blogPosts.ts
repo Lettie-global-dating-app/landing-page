@@ -4340,6 +4340,7 @@ Don't send money. Don't share your address early. Everything else is manageable.
         descriptionEn: 'Stuck on what to say? Concrete prompts for the first letter, the fifth, and the one where you\'ve run out of things to talk about.',
         date: '2026-08-01',
         updated: '2026-09-30',
+        updatedEn: '2026-12-27',
         readTime: '9분',
         readTimeEn: '9 min',
         category: '가이드',
@@ -4446,13 +4447,15 @@ This happens around letter eight or nine and it's normal, not a sign the friends
 
 Keep sentences short and one idea each — machine translation preserves that structure and mangles long clause-stacks. Keep the culturally specific details, but add a line of context so they land.
 
-If your app shows the original beside the translation — Lettie does this across 70+ languages — you can be a bit more natural, since anything the machine garbles is still visible in your own words.
+If your pen pal can switch back to your original — on Lettie the translate button inside a letter covers 70+ languages (${FACTS.translateFreePerDay} free translations a day, unlimited with Lettie Plus), and one tap returns to the original — you can be a bit more natural, since anything the machine garbles can still be checked against your own words.
 
 ## The actual rule
 
 Write the letter you'd want to receive. Specific, a little unguarded, and clearly addressed to *them* rather than to anyone who might be reading.
 
 That's the whole method. The forty prompts are just scaffolding until it's a habit.
+
+*On December 27, 2026 we corrected how Lettie shows translations to match the app (the letter switches to the translation in place; one tap brings the original back) and added the free translation limit.*
 `
     },
     'japanese-pen-pals': {
@@ -4554,6 +4557,7 @@ Write four honest paragraphs about your actual week. Ask one real question. That
         descriptionEn: 'You want friends, not dates. Here\'s what each of the main options is actually built for, and which one fits how you want to talk.',
         date: '2026-08-01',
         updated: '2026-09-30',
+        updatedEn: '2026-12-27',
         readTime: '8분',
         readTimeEn: '8 min',
         category: '가이드',
@@ -4583,7 +4587,7 @@ Apps can help, but most "friendship" apps are dating apps with the romance filed
 
 These optimize for length and thought rather than immediacy. You write something substantial, they reply when they can. It suits people who express themselves better in writing than in conversation, and people whose schedules make live chat impractical.
 
-Slowly adds delivery delay based on real distance. Lettie translates across 70+ languages with the original shown beside the translation, which matters if you want friends outside your language. InterPals has the largest pool but the least moderation.
+Slowly adds delivery delay based on real distance. Lettie puts a translate button inside each letter that covers 70+ languages (${FACTS.translateFreePerDay} free translations a day, unlimited with Lettie Plus): the letter turns into your language in place, and one tap switches back to the original. That matters if you want friends outside your language: of ${LETTER_LANGS.cross.n.toLocaleString('en-US')} Lettie letters between people in different countries, only ${LETTER_LANGS.cross.theirs}% were written in the recipient's language (${enDate(LETTER_LANGS.asOf)}, [what language pen pals write in](/en/blog/what-language-do-pen-pals-write-in)). InterPals has the largest pool but the least moderation.
 
 **Not for you if** you want someone to talk to tonight.
 
@@ -4631,6 +4635,8 @@ Most people download three apps, send a handful of low-effort messages, get low-
 What actually works is picking one, writing one genuinely thoughtful first message, and then — the hard part — replying consistently for two months to someone you don't yet feel close to. Closeness is the output of that process, not the entry requirement.
 
 That's not an app feature. But choosing an app whose format matches how you naturally communicate makes the two months much more likely to happen.
+
+*On December 27, 2026 we corrected how Lettie shows translations to match the app (the letter switches to the translation in place; it no longer shows the original beside it), added the free translation limit, and added one figure from Lettie letters.*
 `
     },
     'keep-a-pen-pal-conversation-going': {
@@ -4642,6 +4648,7 @@ That's not an app feature. But choosing an app whose format matches how you natu
         descriptionEn: 'Most pen pal exchanges die around letter three. Here\'s the specific reason, and what to do differently.',
         date: '2026-08-01',
         updated: '2026-09-30',
+        updatedEn: '2026-12-27',
         readTime: '7분',
         readTimeEn: '7 min',
         category: '가이드',
@@ -4734,13 +4741,15 @@ And if someone stops replying to you, don't over-read it. People get busy, apps 
 
 Writing across languages adds effort to every exchange, which makes the letter-three wall arrive faster.
 
-Short sentences, one idea each, survive translation intact. Long clause-stacked ones don't. And if your app shows the original next to the translation — Lettie does this across 70+ languages — misfires stay visible instead of silently changing your meaning, which prevents the slow accumulation of small misunderstandings that ends a lot of cross-language friendships.
+Short sentences, one idea each, survive translation intact. Long clause-stacked ones don't. And if your app lets the reader switch back to the original — on Lettie the translate button inside a letter covers 70+ languages (${FACTS.translateFreePerDay} free translations a day, unlimited with Lettie Plus), and one tap returns to the original — misfires can be checked instead of silently changing your meaning, which prevents the slow accumulation of small misunderstandings that ends a lot of cross-language friendships.
 
 ## The short version
 
 Say something uncertain. Answer what they wrote. Find the thread. Let gaps be normal.
 
 Get past letter three and the correspondence usually finds its own momentum.
+
+*On December 27, 2026 we corrected how Lettie shows translations to match the app (the letter switches to the translation in place; one tap brings the original back) and added the free translation limit.*
 `
     },
     'lettie-vs-slowly': {
