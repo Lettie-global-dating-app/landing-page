@@ -22,6 +22,8 @@ export const CHANNELS = [
   // 2026-12-19 크리스마스 소원 트리 웹: 공유된 소원·트리 페이지의 설치 버튼(wishtree), 「내 소원도 매달기」(wishtree_hang),
   // 웹의 「이 트리를 친구에게 공유하기」로 퍼진 링크로 들어온 사람(wishtree_web)
   'wishtree', 'wishtree_hang', 'wishtree_web',
+  // 2026-12-28 달토끼 마을 공유 링크(/open/moon)
+  'moon',
 ] as const;
 export type Channel = (typeof CHANNELS)[number] | 'other';
 
@@ -32,7 +34,7 @@ export function channelOf(raw: string | null | undefined): Channel {
 
 /** 우리 사이트에서 온 것(landing·blog·share)은 web, 초대 링크는 referral, 나머지는 social. */
 const mediumOf = (c: Channel) =>
-  c === 'landing' || c === 'blog' || c === 'share' || c === 'naver' || c.startsWith('wishtree') ? 'web' : c === 'email' ? 'email' : c === 'invite' ? 'referral' : 'social';
+  c === 'landing' || c === 'blog' || c === 'share' || c === 'naver' || c.startsWith('wishtree') || c === 'moon' ? 'web' : c === 'email' ? 'email' : c === 'invite' ? 'referral' : 'social';
 
 /**
  * 초대 코드 (2026-11-05, 앱·서버 ReferralService 와 같은 규칙): 6자, 헷갈리는 0·O·1·I·L 을 뺀 31자.
