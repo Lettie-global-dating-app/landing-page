@@ -1,0 +1,294 @@
+{
+ "af": {
+  "t": "Maanhaasdorp",
+  "d": "Skryf een ding wat jy vanjaar wil volhou"
+ },
+ "am": {
+  "t": "የጨረቃ ጥንቸል መንደር",
+  "d": "በዚህ አመት ሊጠብቁት የሚፈልጉትን አንድ ነገር ይጻፉ"
+ },
+ "ar": {
+  "t": "قرية أرنب القمر",
+  "d": "اكتب شيئًا واحدًا تودّ الالتزام به هذا العام"
+ },
+ "az": {
+  "t": "Ay Dovşanı Kəndi",
+  "d": "Bu il əməl etmək istədiyin bir şey yaz"
+ },
+ "be": {
+  "t": "Вёска месячнага труса",
+  "d": "Напішыце адно, што хочаце выконваць у новым годзе"
+ },
+ "bg": {
+  "t": "Селото на лунния заек",
+  "d": "Напиши едно нещо, което искаш да спазваш догодина"
+ },
+ "bn": {
+  "t": "চাঁদের খরগোশ গ্রাম",
+  "d": "এ বছর যা ধরে রাখতে চান, একটি লিখুন"
+ },
+ "ca": {
+  "t": "Vila del Conill Lunar",
+  "d": "Escriu una cosa que vulguis complir aquest any"
+ },
+ "cs": {
+  "t": "Vesnice měsíčního zajíce",
+  "d": "Napiš jednu věc, kterou chceš letos dodržet"
+ },
+ "da": {
+  "t": "Månekaninens landsby",
+  "d": "Skriv én ting, du gerne vil holde i år"
+ },
+ "de": {
+  "t": "Mondhasendorf",
+  "d": "Schreib auf, was du dieses Jahr durchhalten willst"
+ },
+ "el": {
+  "t": "Χωριό του Σεληνοκούνελου",
+  "d": "Γράψε ένα πράγμα που θέλεις να τηρήσεις φέτος"
+ },
+ "en": {
+  "t": "Moon Rabbit Village",
+  "d": "Write one thing you'd like to keep this year"
+ },
+ "es": {
+  "t": "Aldea del Conejo Lunar",
+  "d": "Escribe algo que quieras cumplir este año"
+ },
+ "et": {
+  "t": "Kuujänese küla",
+  "d": "Kirjuta üks asi, millest sel aastal kinni pidada"
+ },
+ "eu": {
+  "t": "Ilargi-untxien herria",
+  "d": "Idatzi aurten bete nahi duzun gauza bat"
+ },
+ "fa": {
+  "t": "دهکدهٔ خرگوش ماه",
+  "d": "یک چیز بنویسید که می‌خواهید امسال به آن پایبند باشید"
+ },
+ "fi": {
+  "t": "Kuupupujen kylä",
+  "d": "Kirjoita yksi asia, jonka haluat pitää tänä vuonna"
+ },
+ "fil": {
+  "t": "Nayon ng Kuneho",
+  "d": "Isulat ang isang gusto mong tuparin ngayong taon"
+ },
+ "fr": {
+  "t": "Village du lapin lunaire",
+  "d": "Écris une chose que tu veux tenir cette année"
+ },
+ "gl": {
+  "t": "Vila do Coello Lunar",
+  "d": "Escribe algo que queiras cumprir este ano"
+ },
+ "gu": {
+  "t": "ચાંદ સસલાંનું ગામ",
+  "d": "આ વર્ષે પાળવાની એક વાત લખો"
+ },
+ "he": {
+  "t": "כפר ארנב הירח",
+  "d": "כתבו דבר אחד שתרצו לשמור עליו השנה"
+ },
+ "hi": {
+  "t": "चाँद खरगोश गाँव",
+  "d": "इस साल निभाने वाली कोई एक बात लिखें"
+ },
+ "hr": {
+  "t": "Selo mjesečevog zeca",
+  "d": "Napiši jednu stvar koje se želiš držati ove godine"
+ },
+ "hu": {
+  "t": "Holdnyúl falu",
+  "d": "Írj le egy dolgot, amit idén be szeretnél tartani"
+ },
+ "hy": {
+  "t": "Լուսնի նապաստակի գյուղ",
+  "d": "Գրիր մի բան, որ ուզում ես պահել այս տարի"
+ },
+ "id": {
+  "t": "Desa Kelinci Bulan",
+  "d": "Tulis satu hal yang ingin kamu jaga tahun ini"
+ },
+ "is": {
+  "t": "Tunglkanínuþorpið",
+  "d": "Skrifaðu eitt sem þú vilt standa við í ár"
+ },
+ "it": {
+  "t": "Villaggio del coniglio lunare",
+  "d": "Scrivi una cosa che vuoi mantenere quest'anno"
+ },
+ "ja": {
+  "t": "月うさぎ村",
+  "d": "今年守りたいことをひとつ書いてみよう"
+ },
+ "ka": {
+  "t": "მთვარის კურდღლის სოფელი",
+  "d": "დაწერე ერთი რამ, რისი შესრულებაც გინდა წელს"
+ },
+ "kk": {
+  "t": "Ай қояны ауылы",
+  "d": "Биыл ұстанғыңыз келетін бір нәрсені жазыңыз"
+ },
+ "km": {
+  "t": "ភូមិទន្សាយព្រះច័ន្ទ",
+  "d": "សរសេររឿងមួយដែលចង់រក្សាក្នុងឆ្នាំនេះ"
+ },
+ "kn": {
+  "t": "ಚಂದಿರ ಮೊಲದ ಹಳ್ಳಿ",
+  "d": "ಈ ವರ್ಷ ಪಾಲಿಸಬೇಕಾದ ಒಂದನ್ನು ಬರೆಯಿರಿ"
+ },
+ "ky": {
+  "t": "Ай коёну айылы",
+  "d": "Быйыл кармангыңыз келген бир нерсени жазыңыз"
+ },
+ "lo": {
+  "t": "ໝູ່ບ້ານກະຕ່າຍເດືອນ",
+  "d": "ຂຽນສິ່ງໜຶ່ງທີ່ຢາກຮັກສາໄວ້ໃນປີນີ້"
+ },
+ "lt": {
+  "t": "Mėnulio zuikio kaimas",
+  "d": "Parašyk vieną dalyką, kurio šiemet nori laikytis"
+ },
+ "lv": {
+  "t": "Mēness zaķa ciems",
+  "d": "Uzraksti vienu lietu, ko šogad gribi ievērot"
+ },
+ "mk": {
+  "t": "Селото на месечевиот зајак",
+  "d": "Напиши едно нешто што сакаш да го одржиш годинава"
+ },
+ "ml": {
+  "t": "ചന്ദ്രമുയൽ ഗ്രാമം",
+  "d": "ഈ വർഷം പാലിക്കാൻ ഒരു കാര്യം എഴുതൂ"
+ },
+ "mn": {
+  "t": "Сарны туулайн тосгон",
+  "d": "Энэ жил биелүүлэхийг хүсэх нэг зүйлээ бичээрэй"
+ },
+ "mr": {
+  "t": "चंद्रसशांचे गाव",
+  "d": "यंदा पाळायची एक गोष्ट लिहा"
+ },
+ "ms": {
+  "t": "Kampung Arnab Bulan",
+  "d": "Tulis satu perkara yang anda mahu jaga tahun ini"
+ },
+ "my": {
+  "t": "လယုန်ရွာ",
+  "d": "ဒီနှစ် ထိန်းချင်တဲ့ အရာတစ်ခု ရေးပါ"
+ },
+ "nb": {
+  "t": "Månekaninlandsbyen",
+  "d": "Skriv én ting du vil holde fast ved i år"
+ },
+ "ne": {
+  "t": "जून खरायोको गाउँ",
+  "d": "यो वर्ष पालना गर्ने एउटा कुरा लेख्नुहोस्"
+ },
+ "nl": {
+  "t": "Maankonijndorp",
+  "d": "Schrijf iets op dat je dit jaar wilt volhouden"
+ },
+ "or": {
+  "t": "ଜହ୍ନ ଠେକୁଆ ଗାଁ",
+  "d": "ଏ ବର୍ଷ ପାଳିବାକୁ ଚାହୁଁଥିବା ଗୋଟିଏ କଥା ଲେଖନ୍ତୁ"
+ },
+ "pa": {
+  "t": "ਚੰਨ ਖਰਗੋਸ਼ ਪਿੰਡ",
+  "d": "ਇਸ ਸਾਲ ਨਿਭਾਉਣ ਵਾਲੀ ਇੱਕ ਗੱਲ ਲਿਖੋ"
+ },
+ "pl": {
+  "t": "Wioska Księżycowego Królika",
+  "d": "Napisz jedną rzecz, której chcesz się trzymać w tym roku"
+ },
+ "pt": {
+  "t": "Vila do Coelho Lunar",
+  "d": "Escreva algo que você quer cumprir este ano"
+ },
+ "ro": {
+  "t": "Satul iepurelui lunar",
+  "d": "Scrie un lucru pe care vrei să-l ții anul acesta"
+ },
+ "ru": {
+  "t": "Деревня лунного кролика",
+  "d": "Напишите одно, что хотите соблюдать в новом году"
+ },
+ "si": {
+  "t": "සඳ හාවා ගම්මානය",
+  "d": "මේ අවුරුද්දේ ඉටු කරන්න එක දෙයක් ලියන්න"
+ },
+ "sk": {
+  "t": "Dedina mesačného zajaca",
+  "d": "Napíš jednu vec, ktorú chceš tento rok dodržať"
+ },
+ "sl": {
+  "t": "Vas luninega zajca",
+  "d": "Napiši eno stvar, ki se je želiš držati letos"
+ },
+ "sq": {
+  "t": "Fshati i lepurit të hënës",
+  "d": "Shkruaj një gjë që do ta mbash këtë vit"
+ },
+ "sr": {
+  "t": "Село месечевог зеца",
+  "d": "Напиши једну ствар које желиш да се држиш ове године"
+ },
+ "sv": {
+  "t": "Månkaninbyn",
+  "d": "Skriv en sak du vill hålla i år"
+ },
+ "sw": {
+  "t": "Kijiji cha Sungura wa Mwezi",
+  "d": "Andika jambo moja ungependa kulitimiza mwaka huu"
+ },
+ "ta": {
+  "t": "நிலா முயல் கிராமம்",
+  "d": "இவ்வாண்டு கடைப்பிடிக்க ஒன்றை எழுதுங்கள்"
+ },
+ "te": {
+  "t": "చందమామ కుందేలు ఊరు",
+  "d": "ఈ ఏడాది పాటించాలనుకునేది ఒకటి రాయండి"
+ },
+ "th": {
+  "t": "หมู่บ้านกระต่ายจันทร์",
+  "d": "เขียนหนึ่งเรื่องที่อยากทำให้ได้ในปีนี้"
+ },
+ "tr": {
+  "t": "Ay Tavşanı Köyü",
+  "d": "Bu yıl tutmak istediğin bir şeyi yaz"
+ },
+ "uk": {
+  "t": "Село місячного кролика",
+  "d": "Напишіть одну річ, яку хочете виконувати цього року"
+ },
+ "ur": {
+  "t": "چاند خرگوش گاؤں",
+  "d": "ایک بات لکھیں جسے اس سال نبھانا چاہیں"
+ },
+ "uz": {
+  "t": "Oy quyoni qishlog'i",
+  "d": "Bu yil amal qilmoqchi bo'lgan bitta narsani yozing"
+ },
+ "vi": {
+  "t": "Làng Thỏ Ngọc",
+  "d": "Viết một điều bạn muốn giữ trong năm nay"
+ },
+ "zh": {
+  "t": "月兔村",
+  "d": "写下一件今年想坚持的事"
+ },
+ "zh_tw": {
+  "t": "月兔村",
+  "d": "寫下一件今年想堅持的事"
+ },
+ "zu": {
+  "t": "Idolobha Lonogwaja",
+  "d": "Bhala into eyodwa ofuna ukuyigcina kulo nyaka"
+ },
+ "ko": {
+  "t": "달토끼 마을",
+  "d": "새해에 지켜 보고 싶은 것 하나를 적어 보세요"
+ }
+}

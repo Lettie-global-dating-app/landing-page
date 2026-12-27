@@ -72,9 +72,20 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // 달토끼 마을(앱 안 화면, 2026-12-28): 검색에 내보내지 않는다. 캐릭터 그림은 하루만 기억한다
+      { source: '/moon/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/moon/ch/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] },
     ];
   },
-  
+
+  // 달토끼 마을은 그림을 캔버스에 찍어야 해서 캐릭터 그림을 같은 주소로 받는다 (S3 에 CORS 가 없다)
+  async rewrites() {
+    return [
+      { source: '/moon', destination: '/moon/index.html' },
+      { source: '/moon/ch/:key([A-Za-z0-9_-]+\\.png)', destination: 'https://dearglobe.s3.ap-northeast-2.amazonaws.com/characters/:key' },
+    ];
+  },
+
   // 리다이렉트 설정
   async redirects() {
     return [
