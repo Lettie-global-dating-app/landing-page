@@ -7169,13 +7169,15 @@ The same holiday goes by different names. Call it what your friend calls it: "Se
     },
     'how-to-end-a-letter-to-a-pen-pal': {
         id: 'how-to-end-a-letter-to-a-pen-pal',
-        title: '맺음말·끝인사 쓰는 법 — 편지 끝맺음 상황별 예시와 영어 맺음말 25개',
+        title: '편지 마지막 문구·끝맺음 쓰는 법 — 상황별 끝인사·맺음말과 영어 표현',
         titleEn: 'How to end a letter to a pen pal: 25 sign-offs and how real letters end',
-        seoTitle: '맺음말·끝인사 예시: 편지 끝맺음 문장과 서명, 영어 25개',
+        seoTitle: '편지 마지막 문구·맺음말 예시 — 상황별 끝인사와 영어 표현',
         seoTitleEn: 'How to End a Letter to a Pen Pal: 25 Sign-offs',
-        description: `맺음말은 편지를 끝맺는 마지막 인사와 이름입니다. 친구에겐 "또 편지할게! 민지가", 부모님께는 "늘 건강하세요. 딸 민지 올림"처럼 받는 사람에 맞춰 씁니다. 상황별 예시, 올림·드림·씀 쓰는 법, 메일 맺음말, 영어 맺음말 25개. 레티 한글 편지 ${LETTER_ENDINGS.ko.n}통의 ${LETTER_ENDINGS.ko.none}%는 끝인사 없이 끝났습니다.`,
+        description: `편지 마지막 문구는 친구에겐 "또 편지할게! 민지가", 부모님께는 "늘 건강하세요. 딸 민지 올림"처럼 씁니다. 상황별 끝인사와 영어 마지막 문장 12개·맺음말 25개. 올림·드림 쓰는 법과 메일 맺음말도 있습니다. 레티 한글 편지 ${LETTER_ENDINGS.ko.n}통의 ${LETTER_ENDINGS.ko.none}%는 끝인사 없이 끝났습니다.`,
         descriptionEn: `${LETTER_ENDINGS.en.none}% of ${LETTER_ENDINGS.en.n} English letters on Lettie ended with no sign-off at all. How to close with three lines (a question, a warm line, a sign-off), 25 sign-offs by tone, and what to avoid.`,
         date: '2026-10-20',
+        updated: '2026-12-28',
+        updatedEn: '2026-10-20',
         readTime: '5분',
         readTimeEn: '5 min',
         category: '편지 쓰기',
@@ -7200,7 +7202,7 @@ The same holiday goes by different names. Call it what your friend calls it: "Se
 
 편지 끝맺음은 **질문 하나 → 따뜻한 한 줄 → 맺음말과 이름**, 이 세 줄이면 됩니다. 받는 사람에 따라 말만 바꾸면 됩니다. 친구에게는 "또 편지할게! 민지가", 부모님께는 "늘 건강하세요. 딸 민지 올림"처럼 씁니다. 레티(Lettie) 편지를 세어 보니 끝인사를 쓰는 사람은 생각보다 적었습니다. 마지막 세 줄만 챙겨도 편지가 눈에 띄게 편지다워집니다.
 
-## 상황별 한국어 끝인사 예시
+## 상황별 편지 마지막 문구·끝인사 예시
 
 | 받는 사람 | 끝인사·맺음말 예시 | 이름 쓰는 법 |
 |---|---|---|
@@ -7221,6 +7223,7 @@ The same holiday goes by different names. Call it what your friend calls it: "Se
 - **드림**: 윗사람이나 처음 편지하는 사람에게 두루 쓰는 높임입니다. "민지 드림".
 - **씀·가**: 친구나 동생처럼 편한 사이에 씁니다. "민지 씀", "민지가".
 - **날짜**는 이름 위나 아래에 "2026년 11월 26일"처럼 적습니다.
+- **영어 편지**에는 올림·드림에 딱 맞는 말이 없어서, 맺음말 다음 줄에 이름만 씁니다. 부모님께는 "Love,", 선생님께는 "Best wishes,"나 "With gratitude,", 격식 있는 편지에는 "Sincerely,"처럼 맺음말로 거리와 격식을 나타냅니다.
 
 ## 실제 편지는 어떻게 끝날까
 
@@ -7244,6 +7247,27 @@ The same holiday goes by different names. Call it what your friend calls it: "Se
 1. **질문 하나** — 상대가 답장을 시작할 자리를 남깁니다. "너희 동네는 지금 무슨 계절이야?"
 2. **따뜻한 한 줄** — "오늘도 좋은 하루 보내", "감기 조심해".
 3. **맺음말과 이름** — "Take care, 민지". 이름 한 단어가 편지를 편지로 만듭니다.
+
+## 영어 편지 마지막 문구 12개
+
+맺음말(아래 25개) 바로 앞에 쓰는 한 줄입니다. 레티 영어 편지 ${LETTER_ENDINGS.en.n}통에서 가장 많이 쓰인 마지막 인사는 답장을 기다린다는 말(looking forward·hear from you·write back 등, ${LETTER_ENDINGS.en.lookingForward}%)이었습니다.
+
+| 영어 문장 | 뜻 | 쓰기 좋은 때 |
+|---|---|---|
+| I hope to hear from you soon. | 곧 소식 듣길 바라. | 답장을 부드럽게 청할 때 |
+| Write back whenever you can. | 시간 날 때 답장해 줘. | 재촉하지 않고 |
+| No rush, take your time. | 천천히 답해도 돼. | 상대가 바쁘다고 했을 때 |
+| I can't wait to read your next letter. | 다음 편지가 벌써 기다려져. | 몇 통 주고받은 뒤 |
+| Thanks again for your lovely letter. | 다정한 편지 다시 한번 고마워. | 답장 끝에 |
+| Let me know what you think! | 네 생각도 알려 줘! | 질문을 던진 뒤 |
+| Say hi to your family for me. | 가족들에게 안부 전해 줘. | 가족 이야기가 나왔을 때 |
+| Take care of yourself. | 몸 잘 챙겨. | 언제나, 상대가 아팠다면 특히 |
+| Stay warm! | 따뜻하게 지내! | 겨울 |
+| Have a great weekend! | 즐거운 주말 보내! | 주말 앞 |
+| Good luck with your exams! | 시험 잘 봐! | 상대가 말한 일정이 있을 때 |
+| Happy New Year! | 새해 복 많이 받아! | 연말연시 — [새해 편지 예시](/blog/new-year-letter-to-a-pen-pal) |
+
+예: "Good luck with your exams! I hope to hear from you soon. / Take care, / Minji"
 
 ## 영어 맺음말 25개
 
