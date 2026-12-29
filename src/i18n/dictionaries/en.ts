@@ -46,7 +46,7 @@ export const en = {
       'Reinterpreting the analog sensibility of letter writing into a digital experience',
     translation: {
       title: 'Letters That Translate Themselves',
-      body: 'Write in your own language. Every letter and reply translates across 70+ languages, and you can read the original next to the translation.',
+      body: 'Write in your own language. Every letter has a translate button for 70+ languages, and one tap switches back to the original.',
     },
     letters: {
       title: 'Letter Exchange System',

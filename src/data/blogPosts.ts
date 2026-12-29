@@ -4069,6 +4069,7 @@ Write four honest paragraphs about your actual life and ask one real question. T
         descriptionEn: 'Tired of sifting through low-effort messages on InterPals? Here\'s where else people are finding pen pals in 2026, and what each place is actually good at.',
         date: '2026-08-01',
         updated: '2026-09-30',
+        updatedEn: '2026-12-29',
         readTime: '8분',
         readTimeEn: '8 min',
         category: '가이드',
@@ -4102,11 +4103,9 @@ So where else can you go? Here's what each alternative is actually good at.
 
 **Slowly.** Messages take real time to arrive based on physical distance. That delay filters out people who wanted a chat app, which is most of the problem on InterPals. What arrives tends to be considered.
 
-The tradeoff: translation is a paid feature, consumed per use. If your correspondence crosses languages, that cost recurs.
+**[Lettie](/en/penpal-app).** Full disclosure, this is ours. The relevant difference for someone leaving InterPals: every letter has a translate button covering 70+ languages (${FACTS.translateFreePerDay} free translations a day, unlimited with Lettie Plus); the letter turns into your language in place, and one tap switches back to the original. Profiles are pixel characters instead of photos, so looks come last as you exchange letters.
 
-**[Lettie](/en/penpal-app).** Full disclosure, this is ours. The relevant difference for someone leaving InterPals: letters and replies translate across 70+ languages without metering, and you can see the original next to the translation. Profiles are pixel characters instead of photos, so looks come last as you exchange letters, and contact details don't unlock until five letters in.
-
-That last part removes the InterPals pattern where someone asks for your WhatsApp in the first message.
+There is no fixed number of letters before you swap contact details, but each letter takes ${FACTS.deliveryHours.min} to ${FACTS.deliveryHours.max} hours to arrive depending on distance, so a few exchanges already span days. You can report or block anyone at any time.
 
 The tradeoff: a smaller pool. InterPals will beat us on finding someone in a specific small country tonight.
 
@@ -4144,6 +4143,8 @@ The tradeoff: you're sharing a mailing address. Decide how you feel about that f
 Most pen pal correspondences die at message three regardless of where they started. The usual cause is that both people wrote a version of "hi, what are your hobbies?" and neither had anything to answer.
 
 Whichever platform you move to, the first letter does most of the work. Write four honest paragraphs about your actual week, ask one question you genuinely want the answer to, and you'll outperform 90% of what lands in anyone's inbox.
+
+*On December 29, 2026 we corrected the Lettie section to match the app: translation has a daily free limit, the letter switches to the translation in place instead of showing the original beside it, and the old five-letter rule for sharing contact details no longer exists. We also removed a description of Slowly's translation pricing that we could not confirm.*
 `
     },
     'pen-pal-for-language-learning': {
@@ -4467,6 +4468,7 @@ That's the whole method. The forty prompts are just scaffolding until it's a hab
         descriptionEn: 'Where Japanese users actually are, what makes a first letter get answered, and the cultural notes that matter in practice.',
         date: '2026-08-01',
         updated: '2026-09-30',
+        updatedEn: '2026-12-29',
         readTime: '8분',
         readTimeEn: '8 min',
         category: '문화',
@@ -4496,7 +4498,7 @@ Here's how not to be one of them.
 
 **HelloTalk and Tandem.** The largest Japanese presence for language exchange specifically. Expect corrections and study-shaped conversation.
 
-**Pen pal apps.** Slowly and [Lettie](/en/penpal-app) both have Japanese users. If you don't speak Japanese and they don't speak much English, the translation matters — on Lettie every letter translates across 70+ languages with the original shown alongside, which removes the usual bottleneck where both people give up after two stilted exchanges.
+**Pen pal apps.** Slowly and [Lettie](/en/penpal-app) both have Japanese users. If you don't speak Japanese and they don't speak much English, the translation matters — on Lettie every letter has a translate button covering 70+ languages (${FACTS.translateFreePerDay} free translations a day, unlimited with Lettie Plus), and one tap switches back to the original, which removes the usual bottleneck where both people give up after two stilted exchanges.
 
 **Interest communities.** Hobby forums, game communities, Discord servers around specific interests. Slower to break into, but the people there already share something with you.
 
@@ -4534,7 +4536,7 @@ But even a little goes a long way, because it signals the exchange runs both dir
 - **ありがとうございます** (arigatō gozaimasu) — thank you
 - **よろしくお願いします** (yoroshiku onegaishimasu) — hard to translate; roughly "I look forward to this." Ends a first letter well.
 
-Writing your letter in English and letting it translate is completely normal. If your app shows the original alongside the translation, you'll also start absorbing patterns — seeing よろしくお願いします in context fifty times teaches you more than a definition does.
+Writing your letter in English and letting it translate is completely normal. If you switch back to the Japanese original after reading the translation of their letters, you'll also start absorbing patterns — seeing よろしくお願いします in context fifty times teaches you more than a definition does.
 
 ## Seasonal letters are a real thing
 
@@ -4547,6 +4549,8 @@ You don't have to follow the formal templates. But sending a short New Year note
 Interest in Japan attracts a certain kind of approach, and Japanese users on these platforms have seen all of it. The people who get long-term correspondences are the ones who write like they're talking to a person who happens to live in Japan — not to Japan itself.
 
 Write four honest paragraphs about your actual week. Ask one real question. That's more effective than anything clever.
+
+*On December 29, 2026 we corrected how Lettie shows translations to match the app (the letter switches to the translation in place; it no longer shows the original beside it) and added the free translation limit.*
 `
     },
     'apps-to-make-friends-online': {

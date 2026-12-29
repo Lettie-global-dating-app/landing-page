@@ -3,7 +3,7 @@ import { Shield, AlertTriangle, Lock, Eye } from 'lucide-react';
 import { Metadata } from 'next';
 import GuideArticle, { GuideSection, GuideTable, GuideCallout } from '@/components/GuideArticle';
 
-const UPDATED = '2026-08-28';
+const UPDATED = '2026-12-29';
 
 export const metadata: Metadata = {
   title: { absolute: 'Is Pen Palling Safe? Privacy Rules That Work | Lettie' },
@@ -133,7 +133,7 @@ export default function SafetyPrivacyPage() {
         </p>
       </GuideSection>
 
-      <GuideSection title="Why a letter threshold helps" icon={<Eye className="w-6 h-6 text-emerald-500" />}>
+      <GuideSection title="Why slow letters help" icon={<Eye className="w-6 h-6 text-emerald-500" />}>
         <p>
           Most platforms let two people exchange contact details in the first minute. That speed is precisely
           what fraud depends on, because a scripted operator’s story survives a short conversation but not a
