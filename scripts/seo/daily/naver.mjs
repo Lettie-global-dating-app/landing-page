@@ -14,7 +14,7 @@ async function read(path, site, ready) {
     for (let i = 0; i < 12; i++) {
       await sleep(1000);
       t = (await ev('document.body.innerText')) || '';
-      if (/nidlogin/.test((await ev('location.href')) || '') || /로그인에 문제가/.test(t)) throw new Error('네이버 로그인 풀림');
+      if (/nid\.naver\.com|nidlogin/.test((await ev('location.href')) || '') || /로그인에 문제가/.test(t)) throw new Error('네이버 로그인 풀림');
       if (/접근권한이 없습니다/.test(t)) throw new Error('서치어드바이저에 등록·소유확인 안 됨');
       if (i > 3 && ready.test(t)) break;
     }
