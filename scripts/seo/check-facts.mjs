@@ -18,6 +18,12 @@ const STALE = [
   ['홈 하단 "진짜 사람" (발견에 AI 계정 편지가 섞인다)', /tag: '[^']*(진짜 사람|real people|personas reales|pessoas reais|本物の人|vraies personnes|真人|echte Menschen|असली लोग|orang sungguhan|настоящие люди|persone vere)/],
   // 2.0.31 부터 번역은 그 자리에서 바뀐다(예전엔 원문 아래 상자). "나란히"는 둘 다 틀린 말이다 (2026-10-18)
   ['번역을 원문과 나란히 (그 자리에서 바뀐다)', /(원문과 번역(문)?을 나란히|원문과 나란히 보|original and (the )?translation (are )?(shown )?side by side|both versions sit (side by side|next to each other)|shown beside the original|with the original shown beside it|you can read the original alongside the translation)/i],
+  // 같은 옛 표시의 영어 꼴 — 2026-12-27·29 글 6편에서 고쳤다. 일반 조언("Read the original next to the translation")은 걸지 않는다
+  ['번역 원문을 옆에 (그 자리에서 바뀐다)', /(you can (see|read) the original (next to|beside|alongside) the translation|with the original shown (alongside|beside|next to)|original (is )?shown (alongside|beside|next to) the translation)/i],
+  // 무료 번역은 하루 3번이고 Plus 가 무제한이다 (FACTS.translateFreePerDay, 2026-10-26)
+  ['번역 무제한 무료 (무료 하루 3번·Plus 무제한)', /(translat[a-z]*[^.]{0,60}without metering|unmetered translation)/i],
+  // 「5통 뒤 연락처 교환」은 1.x 규칙이고 2.0 에서 없어졌다 (2026-09-24 4곳, 2026-12-29 interpals 대안 글)
+  ['5통 뒤 연락처 (2.0 에서 없어짐)', /(contact[^.]{0,40}(until|after) (five|5) letters|(until|after) (we exchange )?(five|5) letters[^.]{0,40}contact|(five|5) letters[^.]{0,30}before contact|연락처[^.]{0,20}(편지 )?5통 ?(이후|뒤|후)|5통[^.]{0,20}(뒤|후|이후|지나)[^.]{0,10}연락처)/i],
   // 나라 우표는 여권 도장(5통·각자 2통)과 함께 온다. 편지가 닿기만 해서 모이지 않는다 (2026-10-18)
   ['나라마다 우표가 모인다 (여권 규칙: 5통·각자 2통)', /(편지가 닿은 나라마다 우표|나라마다 모이는 우표|그 나라의 우표가 우표첩에 모입니다|adds its stamp to your album|A stamp for every country you reach)/],
   // 젬으로 여는 무제한 대화는 없어졌다(2026-10-07 「한 번 더 보내기」, Plus 는 기다림 없음) (2026-10-18)
@@ -27,8 +33,8 @@ const STALE = [
   // 레티는 펜팔 앱이다 (2026-09-21 대표 지시). 홈·FAQ 문구에 데이팅·연애 매칭 표현을 쓰지 않는다
   ['홈·FAQ 에 데이팅 표현 (펜팔 앱이다)', /(데이팅|소개팅|\bdating\b|\bflört|hẹn hò|หาคู่|\bdaten\b|seznamk|randk[ai]|побачен|γνωριμί|întâlniri romantice|kencan|cita romántica|encontro amoroso|rencontres amoureuses|出会い系|约会)/i, /src[\/](i18n[\/]home|data[\/](faq|articles))[\/]/],
 ];
-// 과거 시점을 설명하는 문장은 허용 (예: llms.txt 의 "every eight hours until 2026-09-21")
-const ALLOW = [/until 2026-09-21/];
+// 과거 시점을 설명하는 문장은 허용 (예: llms.txt 의 "every eight hours until 2026-09-21", 「없어진 기능」 목록)
+const ALLOW = [/until 2026-09-21/, /that feature was removed/];
 
 const files = [];
 (function walk(dir) {
