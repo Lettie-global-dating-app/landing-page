@@ -26,7 +26,7 @@ const faqCategories = [
       },
       {
         q: 'How do I get started?',
-        a: 'Download the app and create a simple profile to get started right away. Set your interests and languages you want to learn, and you\'ll receive personalized pen pal recommendations.'
+        a: 'Download the app and create a simple profile to get started right away. Then pick up a letter someone released in Discover and reply, or choose someone from the few introduction cards that arrive each day and write the first letter.'
       },
       {
         q: 'Is it free to use?',
@@ -134,7 +134,7 @@ const faqCategories = [
       },
       {
         q: 'How do I find pen pals with similar interests?',
-        a: 'Pick up to three interests in your profile. Letters that share an interest with you come first in Discover, and the Matching tab brings you a few cards a day, drawn from people who have been active recently.'
+        a: 'You can pick interests for your profile, but they do not set the order of letters in Discover: new letters and letters still waiting for a first reply come first. Read what people wrote and answer someone you think you would get along with. The Matching tab brings you a few cards a day, drawn from people who have been active recently.'
       },
       {
         q: 'Is there an age restriction?',
