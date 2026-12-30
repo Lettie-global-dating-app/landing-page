@@ -24,6 +24,11 @@ const STALE = [
   ['번역 무제한 무료 (무료 하루 3번·Plus 무제한)', /(translat[a-z]*[^.]{0,60}without metering|unmetered translation)/i],
   // 「5통 뒤 연락처 교환」은 1.x 규칙이고 2.0 에서 없어졌다 (2026-09-24 4곳, 2026-12-29 interpals 대안 글)
   ['5통 뒤 연락처 (2.0 에서 없어짐)', /(contact[^.]{0,40}(until|after) (five|5) letters|(until|after) (we exchange )?(five|5) letters[^.]{0,40}contact|(five|5) letters[^.]{0,30}before contact|연락처[^.]{0,20}(편지 )?5통 ?(이후|뒤|후)|5통[^.]{0,20}(뒤|후|이후|지나)[^.]{0,10}연락처)/i],
+  // 발견 편지 순서는 2026-09-27 부터 관심사 점수가 아니다(facts.ts 발견 순서). 학습 언어로 펜팔을 추천하는 기능도 없다 (2026-12-22 가이드, 12-30 FAQ)
+  ['발견 관심사 순·학습 언어 추천 (9/27 부터 아님)', /(발견에서 관심사가 겹치는 편지|share an interest with you come first|관심사와 배우고 싶은 언어를 설정|languages you want to learn, and you\\?'ll receive)/i],
+  // 편지는 번갈아 쓰고 새 편지 띄우기는 무료 하루 1통이다. 신고 「24시간 안 검토」는 근거 없는 약속 (영어 FAQ 2026-11-26, 한국어 12-30)
+  ['편지 무제한 전송 (번갈아 쓰기·띄우기 하루 1통)', /(편지 전송에는 제한이 없|no limit on sending letters|send as many letters as you like)/i],
+  ['신고 24시간 안 검토 (근거 없는 약속)', /(24 ?시간 ?(내|안)에 검토|review within 24 hours)/i],
   // 나라 우표는 여권 도장(5통·각자 2통)과 함께 온다. 편지가 닿기만 해서 모이지 않는다 (2026-10-18)
   ['나라마다 우표가 모인다 (여권 규칙: 5통·각자 2통)', /(편지가 닿은 나라마다 우표|나라마다 모이는 우표|그 나라의 우표가 우표첩에 모입니다|adds its stamp to your album|A stamp for every country you reach)/],
   // 젬으로 여는 무제한 대화는 없어졌다(2026-10-07 「한 번 더 보내기」, Plus 는 기다림 없음) (2026-10-18)
