@@ -29,6 +29,8 @@ const STALE = [
   // 편지는 번갈아 쓰고 새 편지 띄우기는 무료 하루 1통이다. 신고 「24시간 안 검토」는 근거 없는 약속 (영어 FAQ 2026-11-26, 한국어 12-30)
   ['편지 무제한 전송 (번갈아 쓰기·띄우기 하루 1통)', /(편지 전송에는 제한이 없|no limit on sending letters|send as many letters as you like)/i],
   ['신고 24시간 안 검토 (근거 없는 약속)', /(24 ?시간 ?(내|안)에 검토|review within 24 hours)/i],
+  // Slowly 가 편지 번역을 어떻게 하는지는 공개 정보로 확인 못 했다(lettie-vs-slowly 12-18, 번역 비교 글 12-17). 「별도·유료·가장 잦은 불만」 단정은 근거가 없다 (2026-12-31 비교 글 2편)
+  ['Slowly 번역 별도·유료 단정 (확인 못 함)', /(번역은 별도[.,]|translation is separate[.,;]|most common complaint about Slowly is translation|Slowly에서 가장 자주 나오는 아쉬움이 번역|\| (외부·유료|External \/ paid) \|)/],
   // 나라 우표는 여권 도장(5통·각자 2통)과 함께 온다. 편지가 닿기만 해서 모이지 않는다 (2026-10-18)
   ['나라마다 우표가 모인다 (여권 규칙: 5통·각자 2통)', /(편지가 닿은 나라마다 우표|나라마다 모이는 우표|그 나라의 우표가 우표첩에 모입니다|adds its stamp to your album|A stamp for every country you reach)/],
   // 젬으로 여는 무제한 대화는 없어졌다(2026-10-07 「한 번 더 보내기」, Plus 는 기다림 없음) (2026-10-18)
