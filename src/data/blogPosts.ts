@@ -4924,7 +4924,7 @@ Lettie is smaller than Slowly. If you need to find someone in a specific small c
         description: 'Slowly가 아쉬웠던 이유별로 고른 대안 5가지. Lettie, InterPals, HelloTalk, Tandem, Penpal World를 목적·번역·안전·비용 축으로 비교합니다.',
         descriptionEn: 'Apps like Slowly in 2026: Lettie, InterPals, HelloTalk, Tandem and Penpal World, compared on purpose, translation, safety and cost.',
         date: '2026-09-21',
-        updated: '2026-12-16',
+        updated: '2026-12-31',
         readTime: '9분',
         readTimeEn: '9 min',
         category: '비교',
@@ -4954,7 +4954,7 @@ Slowly를 쓰다가 다른 앱을 찾는 이유는 대개 셋 중 하나입니�
 
 | 앱 | 한 줄 요약 | 번역 | 편지 지연 | 목적 |
 |---|---|---|---|---|
-| **Slowly** | 느린 편지의 원조, 사람이 많다 | 외부·유료 | 거리 기준 | 펜팔 |
+| **Slowly** | 느린 편지의 원조, 사람이 많다 | 공개 정보로 확인하지 못함 | 거리 기준 | 펜팔 |
 | **InterPals** | 가장 큰 펜팔 커뮤니티(웹 중심) | 없음 | 즉시 | 펜팔·언어 |
 | **HelloTalk** | 원어민 교정 채팅 | 내장 | 즉시 | 언어 교환 |
 | **Tandem** | 화상·음성 언어 교환 | 내장 | 즉시 | 언어 교환 |
@@ -4963,7 +4963,7 @@ Slowly를 쓰다가 다른 앱을 찾는 이유는 대개 셋 중 하나입니�
 
 ## 1. 언어가 벽이었다면 → HelloTalk, Lettie
 
-Slowly에서 가장 자주 나오는 아쉬움이 번역입니다. 편지를 복사해 번역기에 붙였다가 다시 돌아오는 왕복이 편지 한 통마다 반복됩니다.
+언어가 다른 펜팔과는 편지 한 통마다 번역이 필요합니다. Slowly가 편지 번역을 어떻게 하는지는 공개된 정보로 확인하지 못했습니다.
 
 - **HelloTalk**는 채팅이지만 문장 단위 교정과 번역이 붙어 있어 언어 학습 목적이면 가장 효율이 좋습니다. 대신 "편지"의 호흡은 없습니다.
 - **[Lettie](/penpal-app)**(저희 앱)는 편지를 열면 번역 버튼이 그 자리에 있습니다. 70개 넘는 언어, 버튼 하나로 번역과 원문을 오갑니다(무료 하루 3번, Plus 무제한). 편지가 거리만큼 시간이 걸려 도착하는 느린 구조는 Slowly와 같습니다. 다만 사람이 적어 상대를 고르는 폭은 Slowly보다 좁습니다.
@@ -4993,7 +4993,7 @@ Slowly에서 가장 자주 나오는 아쉬움이 번역입니다. 편지를 복
 - 언어 학습이면 **HelloTalk**, 말하기 연습이면 **Tandem**
 - 언어가 다른 사람과 편지를 쓰고 싶고 작은 곳도 괜찮다면 **Lettie**(저희 앱)
 
-*2026년 10월 기준 공개 정보로 썼습니다. 12월 16일에 2022년 9월 서비스를 끝낸 Ablo를 목록에서 뺐습니다. 틀린 부분이 있으면 알려 주세요.*
+*2026년 10월 기준 공개 정보로 썼습니다. 12월 16일에 2022년 9월 서비스를 끝낸 Ablo를 목록에서 뺐습니다. 12월 31일에 확인하지 못한 Slowly 번역 설명(「외부·유료」, 「가장 자주 나오는 아쉬움」)을 뺐습니다. 틀린 부분이 있으면 알려 주세요.*
 `,
         contentEn: `
 # 5 Slowly alternatives compared (2026)
@@ -5006,7 +5006,7 @@ People leave Slowly for one of three reasons: **the language gap**, **finding so
 
 | App | One line | Translation | Letter delay | Purpose |
 |---|---|---|---|---|
-| **Slowly** | The original slow-letter app, lots of people | External / paid | By distance | Pen pals |
+| **Slowly** | The original slow-letter app, lots of people | Couldn't confirm from public information | By distance | Pen pals |
 | **InterPals** | The biggest pen-pal community (web-first) | None | Instant | Pen pals · languages |
 | **HelloTalk** | Chat with native-speaker corrections | Built in | Instant | Language exchange |
 | **Tandem** | Voice & video language exchange | Built in | Instant | Language exchange |
@@ -5015,7 +5015,7 @@ People leave Slowly for one of three reasons: **the language gap**, **finding so
 
 ## 1. If language was the wall → HelloTalk, Lettie
 
-The most common complaint about Slowly is translation: copy the letter out to a translator, paste it back, repeat for every letter.
+With a pen pal in another language, every letter needs translating. We couldn't confirm from public information how Slowly handles letter translation.
 
 - **HelloTalk** is chat, but sentence-level corrections and translation make it the most efficient tool if learning is the goal. No letter rhythm, though.
 - **[Lettie](/en/penpal-app)** (ours) puts the translate button inside the letter — 70+ languages, one tap switches between the translation and the original (3 free a day, unlimited with Plus). The slow, distance-based delivery is the same idea as Slowly. With far fewer people, though, you have less choice of who to write to.
@@ -5045,7 +5045,7 @@ One note, because this follows you to the next app: replies die mostly because t
 - Language learning → **HelloTalk**; speaking practice → **Tandem**
 - You want letters with people in other languages and don't mind a small place → **Lettie** (ours)
 
-*Based on public information as of October 2026. On December 16 we removed Ablo, which shut down in September 2022. Corrections welcome.*
+*Based on public information as of October 2026. On December 16 we removed Ablo, which shut down in September 2022. On December 31 we removed claims about Slowly's translation ("external / paid", "the most common complaint") that we couldn't confirm. Corrections welcome.*
 `,
     },
     'letter-delivery-time-by-distance': {
@@ -5547,7 +5547,7 @@ If that's you, open one envelope in Discover tonight. You won't know the writer'
         description: '느린 편지, 언어 교환, 말하기 연습, 익명 대화 — 목적이 다르면 맞는 펜팔 앱도 다릅니다. Lettie, Slowly, InterPals, HelloTalk, Tandem, Penpal World를 무료 범위 기준으로 정리했습니다.',
         descriptionEn: 'The 6 best pen pal apps in 2026: Lettie, Slowly, InterPals, HelloTalk, Tandem and Penpal World, compared on what each free tier gives you.',
         date: '2026-09-21',
-        updated: '2026-12-16',
+        updated: '2026-12-31',
         readTime: '8분',
         readTimeEn: '8 min',
         category: '비교',
@@ -5585,9 +5585,9 @@ If that's you, open one envelope in Discover tonight. You won't know the writer'
 
 ## 1. Slowly — 느린 편지의 원조
 
-2017년부터 이 장르를 만든 앱. 거리 기준 배달, 우표 수집, 아바타. 데이팅 요소는 의도적으로 없습니다. 오래된 만큼 사람이 많고, 관심사로 상대를 찾기 쉽습니다. **무료 범위**: 편지·우표 대부분 무료, 번역은 별도.
+2017년부터 이 장르를 만든 앱. 거리 기준 배달, 우표 수집, 아바타. 데이팅 요소는 의도적으로 없습니다. 오래된 만큼 사람이 많고, 관심사로 상대를 찾기 쉽습니다. **무료 범위**: 편지·우표 대부분 무료. 편지 번역을 어떻게 하는지는 공개된 정보로 확인하지 못했습니다.
 
-맞는 사람: 취미가 맞는 펜팔과 오래 편지를 주고받고 싶고, 언어가 같거나 번역기 왕복이 괜찮은 사람.
+맞는 사람: 취미가 맞는 펜팔과 오래 편지를 주고받고 싶은 사람.
 
 ## 2. InterPals — 가장 큰 펜팔 커뮤니티
 
@@ -5621,7 +5621,7 @@ If that's you, open one envelope in Discover tonight. You won't know the writer'
 
 어느 앱이든 첫 편지는 자기소개가 아니라 상대 글에 대한 반응이어야 답장이 옵니다. [첫 편지 예문 7가지](/blog/first-letter-examples-discover)를 보고 시작하세요.
 
-*2026년 10월 기준 공개 정보. 12월 16일에 2022년 9월 서비스를 끝낸 Ablo를 목록에서 빼고 Lettie 번역 무료 범위(하루 3번)를 바로잡았습니다. 각 앱의 무료 범위는 바뀔 수 있습니다. 틀린 부분이 있으면 알려 주세요.*
+*2026년 10월 기준 공개 정보. 12월 16일에 2022년 9월 서비스를 끝낸 Ablo를 목록에서 빼고 Lettie 번역 무료 범위(하루 3번)를 바로잡았습니다. 12월 31일에 확인하지 못한 Slowly 번역 설명(「번역은 별도」)을 뺐습니다. 각 앱의 무료 범위는 바뀔 수 있습니다. 틀린 부분이 있으면 알려 주세요.*
 `,
         contentEn: `
 # Best pen-pal apps in 2026 — by what you actually want
@@ -5642,9 +5642,9 @@ There's no single answer to "which pen-pal app is best" — the person who wants
 
 ## 1. Slowly — the original slow-letter app
 
-Defined the genre since 2017. Distance-based delivery, stamp collecting, avatars. Deliberately no dating layer. Years of users mean it's easy to find someone by interest. **Free tier**: most letters and stamps; translation is separate.
+Defined the genre since 2017. Distance-based delivery, stamp collecting, avatars. Deliberately no dating layer. Years of users mean it's easy to find someone by interest. **Free tier**: most letters and stamps. We couldn't confirm from public information how it handles letter translation.
 
-For: a long correspondence with someone who shares your hobbies, when you share a language or don't mind round-tripping a translator.
+For: a long correspondence with someone who shares your hobbies.
 
 ## 2. InterPals — the biggest pen-pal community
 
@@ -5678,7 +5678,7 @@ For: people who want to write with someone in another language and would rather 
 
 Whichever app, a first letter that gets a reply is a reaction to what they wrote, not a bio. Start with [7 first-letter examples](/en/blog/first-letter-examples-discover).
 
-*Public information as of October 2026. On December 16 we removed Ablo, which shut down in September 2022, and corrected Lettie's free translation limit (3 a day). Free tiers change. Tell us if something is wrong.*
+*Public information as of October 2026. On December 16 we removed Ablo, which shut down in September 2022, and corrected Lettie's free translation limit (3 a day). On December 31 we removed a claim about Slowly's translation ("translation is separate") that we couldn't confirm. Free tiers change. Tell us if something is wrong.*
 `,
     },
     'what-is-a-pen-pal': {
